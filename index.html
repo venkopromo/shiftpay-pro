@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Finanční Kompas Pro / Финансов Компас Pro</title>
+  <title>ShiftPay Pro / ShiftPay Pro</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -216,7 +216,26 @@
       padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
       box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none;
     }
-  </style>
+  
+.wh-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+.wh-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.wh-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.wh-kpi { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.wh-kpi small { display: block; color: var(--muted); font-size: 11px; }
+.wh-kpi b { font-size: 18px; color: #f8fafc; }
+.wh-week { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+.wh-wk-head { background: rgba(56,189,248,0.14); padding: 9px 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.wh-wk-ctl { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 12px; background: var(--card2); border-bottom: 1px solid var(--border); }
+.wh-day { display: grid; grid-template-columns: 36px 52px minmax(0,1fr) minmax(0,1fr) 64px 72px; gap: 6px; align-items: center; padding: 7px 12px; border-top: 1px solid rgba(148,163,184,0.12); }
+.wh-mark { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: #f8fafc; font-weight: 700; cursor: pointer; }
+.wh-mark.yes { background: #16a34a; border-color: #16a34a; color: #fff; }
+.wh-mark.no { border-color: #ef4444; color: #f87171; }
+.wh-adv { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px dashed var(--border); background: rgba(245,158,11,0.08); }
+.wh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.wh-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--card2); border: 1px solid var(--border); font-size: 12px; }
+.wh-chip button { background: none; border: none; color: #f87171; font-weight: 700; cursor: pointer; padding: 0; }
+
+</style>
 
 <script>
 window.onerror = function(msg, url, line) {
@@ -237,7 +256,7 @@ function safeRenderChart(ctx, cfg) {
     <div class="brand">
       <div class="logo">🧭</div>
       <div>
-        <h1 id="appTitle">Finanční Kompas Pro</h1>
+        <h1 id="appTitle">ShiftPay Pro</h1>
         <small id="cloudStatus">Lokální režim • Připraveno pro Firebase</small>
       </div>
     </div>
@@ -284,11 +303,15 @@ function safeRenderChart(ctx, cfg) {
 
   <!-- TAB 1: DASHBOARD -->
   <section id="tab-dashboard" class="tab-pane active">
+    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
+      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Табло)</h3>
+      <p class="hint" style="margin:0;">Показва обобщените приходи, разходи, баланс и прогнозен остатък за избрания период и потребител. Можеш да превключваш език (BG/CZ), валута (CZK/EUR), курс, пренос на остатък и да отвориш бързите действия за ново движение, заплата или профил.</p>
+    </div>
     <div class="card" style="background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(99,102,241,0.16),rgba(16,185,129,0.12));border:1px solid rgba(56,189,248,0.35);padding:18px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
         <div>
-          <span class="badge badge-blue" style="margin-bottom:6px;">🧭 Finanční Kompas Pro • v5</span>
-          <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;" id="welcomeHeading">Добре дошли във Финансов Компас Pro</h2>
+          <span class="badge badge-blue" style="margin-bottom:6px;">🧭 ShiftPay Pro • v5</span>
+          <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;" id="welcomeHeading">Добре дошли във ShiftPay Pro</h2>
           <p class="hint" style="margin:0;color:#cbd5e1;" id="welcomeSub">Личен и семеен бюджет, заплати и смени, цели и прогнози до 2050 г. — на български и чешки.</p>
           <div style="margin-top:8px;font-size:12px;color:#e2e8f0;">
             Създадено от <strong>Venelin Kolev</strong> • <a href="mailto:venelinkolev7@gmail.com" style="color:#38bdf8;text-decoration:none;">venelinkolev7@gmail.com</a>
@@ -373,6 +396,10 @@ function safeRenderChart(ctx, cfg) {
 
   <!-- TAB 2: TRANSACTIONS -->
   <section id="tab-transactions" class="tab-pane">
+    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
+      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Движения)</h3>
+      <p class="hint" style="margin:0;">Тук въвеждаш приходи и разходи (еднократни, месечни или годишни), избираш категория, дата, потребител и статус, търсиш по запис или изтриваш всички показани движения наведнъж. Заплатата от предния месец и приспаднатите аванси също се отразяват автоматично.</p>
+    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" id="txFormTitle" data-t="addMoveTitle">➕ Přidat příjem nebo výdaj</h3>
@@ -452,6 +479,10 @@ function safeRenderChart(ctx, cfg) {
 
   <!-- TAB 3: SALARY, HOURS & ADVANCES -->
   <section id="tab-salary" class="tab-pane">
+    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
+      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Заплата)</h3>
+      <p class="hint" style="margin:0;">Избираш начин на заплащане (включително нетна ставка на час с избор дали да се изчислява бруто по закона), часове, нощни/уикенд/извънредни надбавки, бонуси и ваучери. Заплатата се движи с 1 месец назад при изплащането, а добавените аванси с описание се приспадат от нея.</p>
+    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" data-t="salaryCalcTitle">💼 Výpočet Mzdy, Hodin & Záloh (2026)</h3>
@@ -599,6 +630,10 @@ function safeRenderChart(ctx, cfg) {
 
   <!-- TAB 4: OPTIMIZATION & SAVING POTS -->
   <section id="tab-optimization" class="tab-pane">
+    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
+      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Цели и оптимизация)</h3>
+      <p class="hint" style="margin:0;">Помага да планираш спестовни касички, целеви суми и месечни вноски, да следиш напредъка в проценти и прогнозен срок за постигане на всяка цел.</p>
+    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" data-t="potsTitle">🎯 Spořicí obálky / Cíle (Saving Pots)</h3>
@@ -643,6 +678,10 @@ function safeRenderChart(ctx, cfg) {
 
   <!-- TAB 5: FORECASTS TO 2050 -->
   <section id="tab-forecasts" class="tab-pane">
+    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
+      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Прогнози до 2050)</h3>
+      <p class="hint" style="margin:0;">Изчислява дългосрочна прогноза за приходите, разходите, чистите спестявания и натрупания капитал до 2050 г. според зададените параметри и позволява експорт в CSV.</p>
+    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" data-t="fcTitle">🔮 Prognózy a Růst Kapitálu do r. 2050</h3>
@@ -693,6 +732,117 @@ function safeRenderChart(ctx, cfg) {
     </div>
   </section>
 
+    <!-- TAB: РАБОТНИ ЧАСОВЕ -->
+  <section id="tab-workhours" class="tab-pane">
+    <div class="wh-card" style="border-left:4px solid #38bdf8;">
+      <h3 style="margin:0 0 6px;">ℹ️ Как работи тази страница (Работни часове)</h3>
+      <p class="hint" style="margin:0;">Следи ежедневните и седмичните работни часове за Venelin и Emilia, смени (1/2/3), участъци/отдели (включително добавяне и премахване), часове на ден, почасова ставка, аванси, наем и екстра за колата, с превключване между месечен и годишен изглед.</p>
+    </div>
+    <div class="wh-card">
+      <div class="wh-bar">
+        <div>
+          <h3 style="margin:0;">⏱️ Работни часове (Venelin &amp; Emilia)</h3>
+          <p class="hint" style="margin:2px 0 0;">Смени 1/2/3, участъци/отдели, часове на ден (7–12 ч), ставки, аванси, наем и екстра за колата. Парола по подразбиране: <strong>1234</strong>.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn-sm" onclick="whOpenPasswordModal()">🔑 Парола / Смяна (1234)</button>
+          <button type="button" class="btn-sm" onclick="whSyncSalaryNow()">📥 Обнови заплата от часовете</button>
+          <select id="whAccSelect" onchange="whChangeAccount(this.value)">
+            <option value="venelin">Venelin</option>
+            <option value="emilia">Emilia</option>
+          </select>
+          <button type="button" class="btn-sm" onclick="whShiftMonth(-1)">‹ Месец</button>
+          <strong id="whMonthLabel"></strong>
+          <button type="button" class="btn-sm" onclick="whShiftMonth(1)">Месец ›</button>
+          <button type="button" class="btn-sm" id="whYearToggleBtn" onclick="whToggleYear()">Година</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:12px;">
+        <div class="field">
+          <label>Часове на ден</label>
+          <select id="whDayHours" onchange="whUpdatePrefs()"></select>
+        </div>
+        <div class="field">
+          <label>Валута</label>
+          <select id="whCur" onchange="whUpdatePrefs()">
+            <option value="Kč">Kč</option>
+            <option value="€">€</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ставка на час</label>
+          <select id="whRate" onchange="whUpdatePrefs()"></select>
+        </div>
+        <div class="field">
+          <label>Фирма</label>
+          <input type="text" id="whFirm" value="Plakor Czech s.r.o." onchange="whUpdatePrefs()">
+        </div>
+      </div>
+
+      <div class="wh-grid-2" id="whKpiRow" style="margin-bottom:12px;"></div>
+
+      <div>
+        <strong style="font-size:13px;">Участъци / Отдели</strong>
+        <div class="wh-chips" id="whDeptChips"></div>
+        <div style="display:flex;gap:8px;max-width:420px;">
+          <input type="text" id="whNewDept" placeholder="Добави отдел (напр. Headlamp housing)...">
+          <button type="button" class="btn-sm" onclick="whAddDept()">+ Добави</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="whMonthContainer">
+      <div id="whWeeks"></div>
+      <div class="wh-card">
+        <h3 style="margin:0 0 8px;">🏠 Наем квартира и 🚗 Екстра за колата</h3>
+        <div class="grid-3">
+          <div class="field">
+            <label><input type="checkbox" id="whRentPaid" onchange="whUpdateRentCar()" style="width:auto;margin-right:6px;">Платен наем за месеца</label>
+          </div>
+          <div class="field">
+            <label>Наем сума</label>
+            <input type="number" id="whRentAmt" min="0" step="1" oninput="whUpdateRentCar()">
+          </div>
+          <div class="field">
+            <label>Екстра за колата</label>
+            <input type="number" id="whCarAmt" min="0" step="1" oninput="whUpdateRentCar()">
+          </div>
+        </div>
+      </div>
+      <div class="wh-card" id="whSummaryBox"></div>
+    </div>
+    <div id="whYearContainer" class="wh-card" style="display:none;"></div>
+  </section>
+
+  
+<div id="whPassModalBox" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:999;align-items:center;justify-content:center;padding:14px;">
+  <div style="background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:420px;width:100%;padding:18px;color:#f8fafc;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 id="whPassModalTitle" style="margin:0;">🔑 Парола (по подразбиране: 1234)</h3>
+      <button type="button" class="btn-sm" onclick="whClosePasswordModal()">✕</button>
+    </div>
+    <p class="hint" style="margin:0 0 10px;">По подразбиране паролата за въвеждане на работни часове е <strong>1234</strong>. Можеш да я смениш по всяко време.</p>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Текуща парола (по подразбиране 1234)</label>
+      <input type="password" id="whCurPassInp" placeholder="1234">
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Нова парола</label>
+      <input type="password" id="whNewPassInp1" placeholder="Нова парола (мин. 4 знака)">
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Потвърди новата парола</label>
+      <input type="password" id="whNewPassInp2" placeholder="Повтори новата парола">
+    </div>
+    <div id="whPassFeedback" style="font-size:12px;min-height:18px;margin-bottom:10px;color:#f87171;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn-sm" onclick="whClosePasswordModal()">Отказ</button>
+      <button type="button" class="btn-primary" onclick="whSavePasswordChange()">💾 Запази паролата</button>
+    </div>
+  </div>
+</div>
+
   <footer style="margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(15,23,42,0.75);border:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);">
     <div>Създадено от <strong style="color:#f1f5f9;">Venelin Kolev</strong></div>
     <div>Имейл за контакт: <a href="mailto:venelinkolev7@gmail.com" style="color:#38bdf8;text-decoration:none;">venelinkolev7@gmail.com</a></div>
@@ -704,6 +854,7 @@ function safeRenderChart(ctx, cfg) {
   <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span><span data-t="navDash">Přehled</span></button>
   <button class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')"><span class="ico">💳</span><span data-t="navMoves">Pohyby</span></button>
   <button class="nav-btn" data-tab="salary" onclick="switchTab('salary')"><span class="ico">💼</span><span data-t="navSalary">Mzda</span></button>
+  <button class="nav-btn" data-tab="workhours" onclick="switchTab('workhours')"><span class="ico">⏱️</span><span data-t="navHours">Работни часове</span></button>
   <button class="nav-btn" data-tab="optimization" onclick="switchTab('optimization')"><span class="ico">🎯</span><span data-t="navOpt">Cíle</span></button>
   <button class="nav-btn" data-tab="forecasts" onclick="switchTab('forecasts')"><span class="ico">🔮</span><span data-t="navFc">Do 2050</span></button>
 </nav>
@@ -917,7 +1068,7 @@ const STORAGE_KEY = 'finansov_kompas_pro_v4';
 
 const I18N = {
   CZ: {
-    title: 'Finanční Kompas Pro',
+    title: 'ShiftPay Pro',
     cloud: 'Cloud',
     install: 'Instalovat',
     byMonth: '📅 Měsíčně',
@@ -1031,11 +1182,12 @@ const I18N = {
     navMoves: 'Pohyby',
     navSalary: 'Mzda',
     navOpt: 'Cíle',
+    navHours: 'Работни часове',
     navFc: 'Do 2050',
     months: ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec']
   },
   BG: {
-    title: 'Финансов Компас Pro',
+    title: 'ShiftPay Pro',
     cloud: 'Облак',
     install: 'Инсталирай',
     byMonth: '📅 По Месец',
@@ -2789,6 +2941,420 @@ initDateSelectors();
 applyTranslations();
 if (state.cloud && state.cloud.dbUrl) pullFromCloud(false);
 renderAll();
+
+(function() {
+  const WH_DEFAULT_DEPTS = ['M Montáže', 'L Lakovna', 'V Vstrikovna', 'Headlamp housing', 'Logistics'];
+  const WH_SHIFTS = [['', '–'], ['1', '1 първа'], ['2', '2 втора'], ['3', '3 нощна']];
+  const WH_MONTHS = ['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
+  const WH_DAYS = ['Пон','Вт','Ср','Чт','Пет','Съб','Нед'];
+  let whAcc = 'venelin';
+  let whDate = new Date();
+  let whYearView = false;
+
+  function whStorageKey(acc) { return 'fin_kompas_workhours_' + acc; }
+  function whGetData(acc) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(whStorageKey(acc)));
+      if (raw && raw.days) {
+        if (!Array.isArray(raw.depts) || !raw.depts.length) raw.depts = WH_DEFAULT_DEPTS.slice();
+        return raw;
+      }
+    } catch (e) {}
+    return {
+      cur: 'Kč', rate: '165', dayHours: '8',
+      firm: 'Plakor Czech s.r.o.',
+      depts: WH_DEFAULT_DEPTS.slice(),
+      days: {}, weeks: {}, rent: {}
+    };
+  }
+  function whSaveData(acc, d) {
+    try { localStorage.setItem(whStorageKey(acc), JSON.stringify(d)); } catch (e) {}
+  }
+  function whYmd(dt) {
+    return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0');
+  }
+  function whRebuildRates(cur, selectedVal) {
+    const sel = document.getElementById('whRate');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">–</option>';
+    if (cur === '€') {
+      for (let i = 50; i <= 100; i++) {
+        const val = String(i / 10);
+        sel.add(new Option((i / 10).toFixed(2) + ' €', val));
+      }
+    } else {
+      for (let k = 150; k <= 190; k += 5) {
+        sel.add(new Option(k + ' Kč', String(k)));
+      }
+    }
+    if (selectedVal) sel.value = selectedVal;
+  }
+  function whFillDayHours(selectedVal) {
+    const sel = document.getElementById('whDayHours');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">–</option>';
+    for (let h = 7; h <= 12; h += 0.5) {
+      sel.add(new Option(String(h).replace('.', ',') + ' ч', String(h)));
+    }
+    if (selectedVal) sel.value = selectedVal;
+  }
+
+  window.whChangeAccount = function(acc) {
+    whAcc = acc;
+    renderWorkHours();
+  };
+  window.whShiftMonth = function(delta) {
+    whDate = new Date(whDate.getFullYear(), whDate.getMonth() + delta, 1);
+    renderWorkHours();
+  };
+  window.whToggleYear = function() {
+    whYearView = !whYearView;
+    renderWorkHours();
+  };
+  window.whUpdatePrefs = function() {
+    const d = whGetData(whAcc);
+    const prevCur = d.cur;
+    d.cur = document.getElementById('whCur').value || 'Kč';
+    if (prevCur !== d.cur) {
+      whRebuildRates(d.cur, '');
+      d.rate = '';
+    } else {
+      d.rate = document.getElementById('whRate').value;
+    }
+    d.dayHours = document.getElementById('whDayHours').value;
+    d.firm = document.getElementById('whFirm').value;
+    whSaveData(whAcc, d);
+    renderWorkHours();
+  };
+  window.whAddDept = function() {
+    const inp = document.getElementById('whNewDept');
+    const name = (inp.value || '').trim();
+    if (!name) return;
+    const d = whGetData(whAcc);
+    if (!d.depts.includes(name)) d.depts.push(name);
+    inp.value = '';
+    whSaveData(whAcc, d);
+    renderWorkHours();
+  };
+  window.whRemoveDept = function(idx) {
+    const d = whGetData(whAcc);
+    d.depts.splice(idx, 1);
+    if (!d.depts.length) d.depts = ['M Montáže'];
+    whSaveData(whAcc, d);
+    renderWorkHours();
+  };
+  window.whUpdateRentCar = function() {
+    const d = whGetData(whAcc);
+    const key = whDate.getFullYear() + '-' + String(whDate.getMonth()+1).padStart(2,'0');
+    d.rent[key] = d.rent[key] || {};
+    d.rent[key].paid = !!document.getElementById('whRentPaid').checked;
+    d.rent[key].amt = document.getElementById('whRentAmt').value;
+    d.rent[key].car = document.getElementById('whCarAmt').value;
+    whSaveData(whAcc, d);
+    renderWorkHours();
+  };
+
+  window.renderWorkHours = function() {
+    const d = whGetData(whAcc);
+    document.getElementById('whAccSelect').value = whAcc;
+    document.getElementById('whCur').value = d.cur || 'Kč';
+    whFillDayHours(d.dayHours || '8');
+    whRebuildRates(d.cur || 'Kč', d.rate || '165');
+    document.getElementById('whFirm').value = d.firm || '';
+
+    const y = whDate.getFullYear(), m = whDate.getMonth();
+    document.getElementById('whMonthLabel').textContent = whYearView ? String(y) : (WH_MONTHS[m] + ' ' + y);
+    document.getElementById('whYearToggleBtn').textContent = whYearView ? 'Месец' : 'Година';
+    document.getElementById('whMonthContainer').style.display = whYearView ? 'none' : 'block';
+    document.getElementById('whYearContainer').style.display = whYearView ? 'block' : 'none';
+
+    const chips = document.getElementById('whDeptChips');
+    chips.innerHTML = '';
+    d.depts.forEach((dep, idx) => {
+      const sp = document.createElement('span');
+      sp.className = 'wh-chip';
+      sp.innerHTML = `<span>${dep}</span><button type="button" onclick="whRemoveDept(${idx})">×</button>`;
+      chips.appendChild(sp);
+    });
+
+    if (whYearView) {
+      let rowsHtml = '';
+      let totH = 0, totEarn = 0, totAdv = 0, totRem = 0;
+      const rate = parseFloat(d.rate) || 0;
+      for (let mo = 0; mo < 12; mo++) {
+        const dim = new Date(y, mo + 1, 0).getDate();
+        let mh = 0, madv = 0, mex = 0;
+        for (let day = 1; day <= dim; day++) {
+          const k = y + '-' + String(mo+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+          const r = d.days[k] || {};
+          mh += (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
+          madv += parseFloat(r.advAmt) || 0;
+          mex += parseFloat(r.ex) || 0;
+        }
+        const mr = d.rent[y + '-' + String(mo+1).padStart(2,'0')] || {};
+        const earn = mh * rate + mex;
+        const rem = earn + (parseFloat(mr.car) || 0) - madv - (parseFloat(mr.amt) || 0);
+        totH += mh; totEarn += earn; totAdv += madv; totRem += rem;
+        rowsHtml += `<tr><td>${WH_MONTHS[mo]}</td><td>${mh} ч</td><td>${Math.round(earn)} ${d.cur}</td><td>${Math.round(madv)} ${d.cur}</td><td><b>${Math.round(rem)} ${d.cur}</b></td></tr>`;
+      }
+      document.getElementById('whYearContainer').innerHTML =
+        `<h3 style="margin:0 0 10px;">Годишен отчет ${y} (${whAcc === 'venelin' ? 'Venelin' : 'Emilia'})</h3>
+         <div class="table-wrap"><table><thead><tr><th>Месец</th><th>Часове</th><th>Заработка</th><th>Аванси</th><th>Остава</th></tr></thead>
+         <tbody>${rowsHtml}</tbody><tfoot><tr><td>Общо</td><td>${totH} ч</td><td>${Math.round(totEarn)} ${d.cur}</td><td>${Math.round(totAdv)} ${d.cur}</td><td>${Math.round(totRem)} ${d.cur}</td></tr></tfoot></table></div>`;
+      return;
+    }
+
+    const first = new Date(y, m, 1), last = new Date(y, m + 1, 0);
+    const startMon = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
+    const weeksWrap = document.getElementById('whWeeks');
+    weeksWrap.innerHTML = '';
+
+    let mh = 0, madv = 0, mex = 0, wdays = 0;
+    const rate = parseFloat(d.rate) || 0;
+    let wkIdx = 0;
+
+    for (let s = new Date(startMon); s <= last; s = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 7)) {
+      wkIdx++;
+      const wkKey = whYmd(s);
+      const wkDef = d.weeks[wkKey] || {};
+      const wkCard = document.createElement('div');
+      wkCard.className = 'wh-week';
+      let wh = 0, wa = 0, we = 0;
+      let daysHtml = '';
+
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
+        if (dt.getMonth() !== m) continue;
+        const k = whYmd(dt);
+        const r = d.days[k] || {};
+        const hrs = (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
+        const ex = parseFloat(r.ex) || 0;
+        const adv = parseFloat(r.advAmt) || 0;
+        wh += hrs; wa += adv; we += ex;
+        if (r.w === 'yes') wdays++;
+
+        const shOpts = WH_SHIFTS.map(o => `<option value="${o[0]}" ${r.s === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('');
+        const depOpts = ['<option value="">–</option>'].concat(d.depts.map(dp => `<option value="${dp}" ${r.sec === dp ? 'selected' : ''}>${dp}</option>`)).join('');
+        const markCls = r.w === 'yes' ? 'yes' : (r.w === 'no' ? 'no' : '');
+        const markTxt = r.w === 'yes' ? '✓' : (r.w === 'no' ? '✗' : '');
+
+        daysHtml += `
+          <div class="wh-day">
+            <button type="button" class="wh-mark ${markCls}" data-wh-mark="${k}">${markTxt}</button>
+            <div><b>${WH_DAYS[(dt.getDay()+6)%7]}</b> <span>${dt.getDate()}</span></div>
+            <select data-wh-s="${k}">${shOpts}</select>
+            <select data-wh-sec="${k}">${depOpts}</select>
+            <input type="number" step="0.5" min="0" max="24" placeholder="ч" value="${r.h ?? ''}" data-wh-h="${k}">
+            <input type="number" step="1" min="0" placeholder="+ ${d.cur}" value="${r.ex ?? ''}" data-wh-ex="${k}">
+          </div>`;
+        if (dt.getDay() === 5) {
+          daysHtml += `
+            <div class="wh-adv">
+              <label><input type="checkbox" ${r.adv ? 'checked' : ''} data-wh-advcb="${k}"> Взех аванс</label>
+              <input type="number" step="1" min="0" placeholder="сума ${d.cur}" value="${r.advAmt ?? ''}" data-wh-advamt="${k}" style="max-width:130px;">
+            </div>`;
+        }
+      }
+
+      mh += wh; madv += wa; mex += we;
+      const shWeekOpts = WH_SHIFTS.map(o => `<option value="${o[0]}" ${wkDef.s === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('');
+      const secWeekOpts = ['<option value="">–</option>'].concat(d.depts.map(dp => `<option value="${dp}" ${wkDef.sec === dp ? 'selected' : ''}>${dp}</option>`)).join('');
+
+      wkCard.innerHTML = `
+        <div class="wh-wk-head"><span>Седмица ${wkIdx}</span><span>${wh} ч · ${Math.round(wh * rate + we)} ${d.cur}${wa ? ' · аванс ' + Math.round(wa) + ' ' + d.cur : ''}</span></div>
+        <div class="wh-wk-ctl">
+          <label>Смяна: <select data-wh-wks="${wkKey}">${shWeekOpts}</select></label>
+          <label>Участък: <select data-wh-wksec="${wkKey}">${secWeekOpts}</select></label>
+        </div>
+        ${daysHtml}`;
+      weeksWrap.appendChild(wkCard);
+    }
+
+    const rKey = y + '-' + String(m+1).padStart(2,'0');
+    const mr = d.rent[rKey] || {};
+    document.getElementById('whRentPaid').checked = !!mr.paid;
+    document.getElementById('whRentAmt').value = mr.amt ?? '';
+    document.getElementById('whCarAmt').value = mr.car ?? '';
+
+    const earn = mh * rate + mex;
+    const rentAmt = parseFloat(mr.amt) || 0;
+    const carAmt = parseFloat(mr.car) || 0;
+    const rem = earn + carAmt - madv - rentAmt;
+
+    document.getElementById('whKpiRow').innerHTML = `
+      <div class="wh-kpi"><small>Часове за месеца</small><b>${mh} ч</b></div>
+      <div class="wh-kpi"><small>Работни дни</small><b>${wdays}</b></div>
+      <div class="wh-kpi"><small>Заработка</small><b>${Math.round(earn)} ${d.cur}</b></div>
+      <div class="wh-kpi"><small>Остава за получаване</small><b>${Math.round(rem)} ${d.cur}</b></div>`;
+
+    document.getElementById('whSummaryBox').innerHTML = `
+      <h3 style="margin:0 0 8px;">Обобщение за ${WH_MONTHS[m]} ${y}</h3>
+      <div class="wh-grid-2">
+        <div class="wh-kpi"><small>Заработка</small><b>${Math.round(earn)} ${d.cur}</b></div>
+        <div class="wh-kpi"><small>Аванси</small><b>− ${Math.round(madv)} ${d.cur}</b></div>
+        <div class="wh-kpi"><small>Наем квартира</small><b>${rentAmt ? '− ' + Math.round(rentAmt) + ' ' + d.cur : '–'}</b></div>
+        <div class="wh-kpi"><small>Екстра за колата</small><b>${carAmt ? '+ ' + Math.round(carAmt) + ' ' + d.cur : '–'}</b></div>
+      </div>`;
+
+    weeksWrap.querySelectorAll('[data-wh-mark]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.getAttribute('data-wh-mark');
+        const recD = d.days[k] || (d.days[k] = {});
+        recD.w = recD.w === 'yes' ? 'no' : (recD.w === 'no' ? '' : 'yes');
+        if (recD.w === 'yes' && !recD.h && d.dayHours) recD.h = d.dayHours;
+        whSaveData(whAcc, d);
+        renderWorkHours();
+      });
+    });
+    weeksWrap.querySelectorAll('[data-wh-s]').forEach(el => {
+      el.addEventListener('change', () => { const k = el.getAttribute('data-wh-s'); (d.days[k] || (d.days[k] = {})).s = el.value; whSaveData(whAcc, d); });
+    });
+    weeksWrap.querySelectorAll('[data-wh-sec]').forEach(el => {
+      el.addEventListener('change', () => { const k = el.getAttribute('data-wh-sec'); (d.days[k] || (d.days[k] = {})).sec = el.value; whSaveData(whAcc, d); });
+    });
+    weeksWrap.querySelectorAll('[data-wh-h]').forEach(el => {
+      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-h'); (d.days[k] || (d.days[k] = {})).h = el.value; whSaveData(whAcc, d); renderWorkHours(); });
+    });
+    weeksWrap.querySelectorAll('[data-wh-ex]').forEach(el => {
+      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-ex'); (d.days[k] || (d.days[k] = {})).ex = el.value; whSaveData(whAcc, d); renderWorkHours(); });
+    });
+    weeksWrap.querySelectorAll('[data-wh-advcb]').forEach(el => {
+      el.addEventListener('change', () => { const k = el.getAttribute('data-wh-advcb'); (d.days[k] || (d.days[k] = {})).adv = el.checked; whSaveData(whAcc, d); renderWorkHours(); });
+    });
+    weeksWrap.querySelectorAll('[data-wh-advamt]').forEach(el => {
+      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-advamt'); (d.days[k] || (d.days[k] = {})).advAmt = el.value; whSaveData(whAcc, d); renderWorkHours(); });
+    });
+    weeksWrap.querySelectorAll('[data-wh-wks]').forEach(el => {
+      el.addEventListener('change', () => {
+        const wk = el.getAttribute('data-wh-wks');
+        d.weeks[wk] = d.weeks[wk] || {};
+        d.weeks[wk].s = el.value;
+        if (el.value) {
+          const parts = wk.split('-').map(Number);
+          for (let i = 0; i < 7; i++) {
+            const dt = new Date(parts[0], parts[1]-1, parts[2]+i);
+            const x = d.days[whYmd(dt)] || (d.days[whYmd(dt)] = {});
+            if (x.w !== 'no') x.s = el.value;
+          }
+        }
+        whSaveData(whAcc, d);
+        renderWorkHours();
+      });
+    });
+    weeksWrap.querySelectorAll('[data-wh-wksec]').forEach(el => {
+      el.addEventListener('change', () => {
+        const wk = el.getAttribute('data-wh-wksec');
+        d.weeks[wk] = d.weeks[wk] || {};
+        d.weeks[wk].sec = el.value;
+        if (el.value) {
+          const parts = wk.split('-').map(Number);
+          for (let i = 0; i < 7; i++) {
+            const dt = new Date(parts[0], parts[1]-1, parts[2]+i);
+            const x = d.days[whYmd(dt)] || (d.days[whYmd(dt)] = {});
+            if (x.w !== 'no') x.sec = el.value;
+          }
+        }
+        whSaveData(whAcc, d);
+        renderWorkHours();
+      });
+    });
+  };
+
+  const origSwitchTab = window.switchTab;
+  window.switchTab = function(tabName) {
+    if (typeof origSwitchTab === 'function') origSwitchTab(tabName);
+    if (tabName === 'workhours') renderWorkHours();
+  };
+})();
+
+
+(function() {
+  function whPassKey(acc) { return 'shiftpay_wh_pass_' + acc; }
+  window.whGetPass = function(acc) {
+    try { return localStorage.getItem(whPassKey(acc)) || '1234'; } catch (e) { return '1234'; }
+  };
+  window.whOpenPasswordModal = function() {
+    const sel = document.getElementById('whAccSelect');
+    const acc = (sel && sel.value) || 'venelin';
+    document.getElementById('whPassModalTitle').textContent = `🔑 Парола (${acc === 'venelin' ? 'Venelin' : 'Emilia'}) • По подразбиране: 1234`;
+    document.getElementById('whCurPassInp').value = '';
+    document.getElementById('whNewPassInp1').value = '';
+    document.getElementById('whNewPassInp2').value = '';
+    document.getElementById('whPassFeedback').textContent = '';
+    document.getElementById('whPassModalBox').style.display = 'flex';
+  };
+  window.whClosePasswordModal = function() {
+    document.getElementById('whPassModalBox').style.display = 'none';
+  };
+  window.whSavePasswordChange = function() {
+    const sel = document.getElementById('whAccSelect');
+    const acc = (sel && sel.value) || 'venelin';
+    const curPass = whGetPass(acc);
+    const entered = (document.getElementById('whCurPassInp').value || '').trim();
+    const p1 = (document.getElementById('whNewPassInp1').value || '').trim();
+    const p2 = (document.getElementById('whNewPassInp2').value || '').trim();
+    const fb = document.getElementById('whPassFeedback');
+    if (entered !== curPass) {
+      fb.style.color = '#f87171';
+      fb.textContent = 'Грешна текуща парола! По подразбиране е 1234.';
+      return;
+    }
+    if (p1.length < 4) {
+      fb.style.color = '#f87171';
+      fb.textContent = 'Новата парола трябва да е поне 4 символа.';
+      return;
+    }
+    if (p1 !== p2) {
+      fb.style.color = '#f87171';
+      fb.textContent = 'Паролите не съвпадат.';
+      return;
+    }
+    try { localStorage.setItem(whPassKey(acc), p1); } catch (e) {}
+    fb.style.color = '#4ade80';
+    fb.textContent = 'Паролата е сменена успешно!';
+    setTimeout(whClosePasswordModal, 600);
+  };
+
+  window.whSyncSalaryNow = function() {
+    const sel = document.getElementById('whAccSelect');
+    const acc = (sel && sel.value) || 'venelin';
+    let whData = null;
+    try { whData = JSON.parse(localStorage.getItem('fin_kompas_workhours_' + acc)); } catch (e) {}
+    if (!whData || !whData.days) {
+      alert('Няма записани работни часове за ' + (acc === 'venelin' ? 'Venelin' : 'Emilia'));
+      return;
+    }
+    const now = new Date();
+    const prefix = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-';
+    const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    let totalH = 0, totalEx = 0, totalAdv = 0;
+    for (let d = 1; d <= dim; d++) {
+      const k = prefix + String(d).padStart(2, '0');
+      const r = whData.days[k] || {};
+      totalH += (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
+      totalEx += parseFloat(r.ex) || 0;
+      totalAdv += parseFloat(r.advAmt) || 0;
+    }
+    const rate = parseFloat(whData.rate) || 0;
+    const cur = whData.cur || 'Kč';
+    const earn = totalH * rate + totalEx;
+    const rem = earn - totalAdv;
+    alert(
+      `Данни от Работни часове (${acc === 'venelin' ? 'Venelin' : 'Emilia'}):
+` +
+      `• Часове: ${totalH} ч
+` +
+      `• Ставка: ${rate} ${cur}/ч
+` +
+      `• Начислена сума: ${Math.round(earn)} ${cur}
+` +
+      `• Аванси: ${Math.round(totalAdv)} ${cur}
+` +
+      `• Остава: ${Math.round(rem)} ${cur}`
+    );
+  };
+})();
+
 </script>
 </body>
 </html>
