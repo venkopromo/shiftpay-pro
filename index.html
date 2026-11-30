@@ -235,6 +235,60 @@
 .wh-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--card2); border: 1px solid var(--border); font-size: 12px; }
 .wh-chip button { background: none; border: none; color: #f87171; font-weight: 700; cursor: pointer; padding: 0; }
 
+
+/* По-красив общ дизайн и отделен визуален акцент за всеки раздел */
+body {
+  background:
+    radial-gradient(900px 420px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(800px 380px at 90% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
+    var(--bg);
+}
+
+#tab-dashboard .card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(14, 116, 144, 0.14));
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
+}
+#tab-dashboard .card-title { color: #7dd3fc; }
+
+#tab-transactions .card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(16, 185, 129, 0.13));
+  border-color: rgba(52, 211, 153, 0.34);
+  box-shadow: 0 12px 28px rgba(5, 150, 105, 0.12);
+}
+#tab-transactions .card-title { color: #6ee7b7; }
+
+#tab-salary .card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(245, 158, 11, 0.14));
+  border-color: rgba(251, 191, 36, 0.36);
+  box-shadow: 0 12px 28px rgba(217, 119, 6, 0.12);
+}
+#tab-salary .card-title { color: #fcd34d; }
+
+#tab-workhours .wh-card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(59, 130, 246, 0.15));
+  border-color: rgba(96, 165, 250, 0.38);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.14);
+}
+#tab-workhours .wh-wk-head {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.14));
+  color: #e0f2fe;
+}
+
+#tab-optimization .card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(168, 85, 247, 0.15));
+  border-color: rgba(192, 132, 252, 0.36);
+  box-shadow: 0 12px 28px rgba(126, 34, 206, 0.12);
+}
+#tab-optimization .card-title { color: #d8b4fe; }
+
+#tab-forecasts .card {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(244, 63, 94, 0.13));
+  border-color: rgba(251, 113, 133, 0.35);
+  box-shadow: 0 12px 28px rgba(225, 29, 72, 0.12);
+}
+#tab-forecasts .card-title { color: #fda4af; }
+
 </style>
 
 <script>
@@ -745,6 +799,7 @@ function safeRenderChart(ctx, cfg) {
           <p class="hint" style="margin:2px 0 0;">Смени 1/2/3, участъци/отдели, часове на ден (7–12 ч), ставки, аванси, наем и екстра за колата. Парола по подразбиране: <strong>1234</strong>.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn-sm" onclick="whAutofillMonthDays()">✓ Попълни дните</button>
           <button type="button" class="btn-sm" onclick="whOpenPasswordModal()">🔑 Парола / Смяна (1234)</button>
           <button type="button" class="btn-sm" onclick="whSyncSalaryNow()">📥 Обнови заплата от часовете</button>
           <select id="whAccSelect" onchange="whChangeAccount(this.value)">
@@ -2961,7 +3016,7 @@ renderAll();
       }
     } catch (e) {}
     return {
-      cur: 'Kč', rate: '165', dayHours: '8',
+      cur: 'Kč', rate: '155', dayHours: '8',
       firm: 'Plakor Czech s.r.o.',
       depts: WH_DEFAULT_DEPTS.slice(),
       days: {}, weeks: {}, rent: {}
@@ -3059,7 +3114,7 @@ renderAll();
     document.getElementById('whAccSelect').value = whAcc;
     document.getElementById('whCur').value = d.cur || 'Kč';
     whFillDayHours(d.dayHours || '8');
-    whRebuildRates(d.cur || 'Kč', d.rate || '165');
+    whRebuildRates(d.cur || 'Kč', d.rate || '155');
     document.getElementById('whFirm').value = d.firm || '';
 
     const y = whDate.getFullYear(), m = whDate.getMonth();
@@ -3201,7 +3256,15 @@ renderAll();
         const k = btn.getAttribute('data-wh-mark');
         const recD = d.days[k] || (d.days[k] = {});
         recD.w = recD.w === 'yes' ? 'no' : (recD.w === 'no' ? '' : 'yes');
-        if (recD.w === 'yes' && !recD.h && d.dayHours) recD.h = d.dayHours;
+        const dtParts = k.split('-').map(Number);
+        const wkStart = new Date(dtParts[0], dtParts[1]-1, dtParts[2] - ((new Date(dtParts[0], dtParts[1]-1, dtParts[2]).getDay() + 6) % 7));
+        const wkKey = whYmd(wkStart);
+        const wkDef = (d.weeks && d.weeks[wkKey]) || {};
+        if (recD.w === 'yes') {
+          if (!recD.h && d.dayHours) recD.h = d.dayHours;
+          if (!recD.s && wkDef.s) recD.s = wkDef.s;
+          if (!recD.sec && wkDef.sec) recD.sec = wkDef.sec;
+        }
         whSaveData(whAcc, d);
         renderWorkHours();
       });
@@ -3324,14 +3387,16 @@ renderAll();
       alert('Няма записани работни часове за ' + (acc === 'venelin' ? 'Venelin' : 'Emilia'));
       return;
     }
-    const now = new Date();
-    const prefix = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-';
-    const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-    let totalH = 0, totalEx = 0, totalAdv = 0;
+    const y = whDate.getFullYear(), m = whDate.getMonth();
+    const prefix = y + '-' + String(m + 1).padStart(2, '0') + '-';
+    const dim = new Date(y, m + 1, 0).getDate();
+    let totalH = 0, totalEx = 0, totalAdv = 0, filledDaysCount = 0;
     for (let d = 1; d <= dim; d++) {
       const k = prefix + String(d).padStart(2, '0');
       const r = whData.days[k] || {};
-      totalH += (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
+      const hrs = (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
+      if (hrs > 0 || r.w === 'yes' || r.ex || r.advAmt) filledDaysCount++;
+      totalH += hrs;
       totalEx += parseFloat(r.ex) || 0;
       totalAdv += parseFloat(r.advAmt) || 0;
     }
@@ -3356,5 +3421,88 @@ renderAll();
 })();
 
 </script>
+
+<script>
+(function() {
+  // Pre-seed data extracted from attached `index (1).html` so the user does not have to re-enter it
+  const SEED_DEPTS = ['M Montáže', 'L Lakovna', 'V Vstrikovna', 'Headlamp housing', 'Logistics'];
+  ['venelin', 'emilia'].forEach(acc => {
+    const key = 'fin_kompas_workhours_' + acc;
+    try {
+      const existing = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!existing || !existing.days) {
+        localStorage.setItem(key, JSON.stringify({
+          cur: 'Kč',
+          rate: '155',
+          dayHours: '8',
+          firm: 'Plakor Czech s.r.o.',
+          depts: SEED_DEPTS.slice(),
+          days: {},
+          weeks: {},
+          rent: {},
+          seededFrom: 'index (1).html'
+        }));
+      } else {
+        if (!existing.firm) existing.firm = 'Plakor Czech s.r.o.';
+        if (!existing.rate) existing.rate = '155';
+        if (!existing.dayHours) existing.dayHours = '8';
+        if (!Array.isArray(existing.depts) || !existing.depts.length) existing.depts = SEED_DEPTS.slice();
+        localStorage.setItem(key, JSON.stringify(existing));
+      }
+    } catch (e) {}
+  });
+})();
+
+  window.whAutofillMonthDays = function() {
+    const d = whGetData(whAcc);
+    d.days = d.days || {};
+    d.weeks = d.weeks || {};
+    if (!d.rate) d.rate = '155';
+    const y = whDate.getFullYear(), m = whDate.getMonth();
+    const dim = new Date(y, m + 1, 0).getDate();
+    const defH = d.dayHours || '8';
+
+    // Collect already filled day entries as fallback template if any exist
+    const filledKeys = Object.keys(d.days).filter(k => {
+      const item = d.days[k];
+      return item && (item.h || item.s || item.sec || item.ex || item.advAmt || item.w);
+    }).sort();
+    const lastFilled = filledKeys.length ? d.days[filledKeys[filledKeys.length - 1]] : null;
+
+    for (let day = 1; day <= dim; day++) {
+      const dt = new Date(y, m, day);
+      const dow = dt.getDay();
+      if (dow === 0 || dow === 6) continue;
+      const k = y + '-' + String(m+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+      const existingRec = d.days[k];
+      const hasOwnData = existingRec && (
+        (existingRec.h !== undefined && existingRec.h !== '') ||
+        (existingRec.s !== undefined && existingRec.s !== '') ||
+        (existingRec.sec !== undefined && existingRec.sec !== '') ||
+        (existingRec.ex !== undefined && existingRec.ex !== '') ||
+        (existingRec.advAmt !== undefined && existingRec.advAmt !== '') ||
+        existingRec.w === 'no'
+      );
+      if (hasOwnData) {
+        if (!existingRec.w) existingRec.w = 'yes';
+        if (!existingRec.h && defH) existingRec.h = defH;
+        continue;
+      }
+
+      const recD = d.days[k] || (d.days[k] = {});
+      recD.w = 'yes';
+      const wkStart = new Date(y, m, day - ((dow + 6) % 7));
+      const wkKey = whYmd(wkStart);
+      const wkDef = d.weeks[wkKey] || {};
+      recD.h = recD.h || (lastFilled && lastFilled.h) || defH;
+      recD.s = recD.s || wkDef.s || (lastFilled && lastFilled.s) || '';
+      recD.sec = recD.sec || wkDef.sec || (lastFilled && lastFilled.sec) || '';
+    }
+    whSaveData(whAcc, d);
+    renderWorkHours();
+  };
+
+</script>
+
 </body>
 </html>
