@@ -1110,7 +1110,7 @@ function safeRenderChart(ctx, cfg) {
     <p class="hint" data-t="cloudHint">Zadej URL své Firebase Realtime Database pro synchronizaci v reálném čase mezi dvěma telefony (Venko a Emilia).</p>
     <div class="field" style="margin-bottom:8px;">
       <label>Firebase Realtime Database URL</label>
-      <input type="url" id="fbDbUrl" placeholder="https://tvuj-projekt-default-rtdb.europe-west1.firebasedatabase.app" />
+      <input type="url" id="fbDbUrl" placeholder="https://tvuj-projekt-default-rtdb.firebasedatabase.app" />
     </div>
     <div class="field" style="margin-bottom:8px;">
       <label>Room ID (Rodinný kód)</label>
@@ -1394,7 +1394,7 @@ const DEFAULT_STATE = {
   activeUserId: 'all',
   rollover: true,
   splitMode: 'income',
-  cloud: { dbUrl: 'https://rabotni-chasove-882da-default-rtdb.europe-west1.firebasedatabase.app', roomId: 'venko-emilia-2026' },
+  cloud: { dbUrl: 'https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app', roomId: 'venko-emilia-2026' },
   forecastParams: { incomeGrowth: 3, inflation: 2.5, useOpt: 'yes' },
   users: [
     { id: 'u1', name: 'Venko', color: '#38bdf8' },
@@ -3608,7 +3608,7 @@ renderAll();
 
 
 (function() {
-  const DEFAULT_RTDB_URL = 'https://rabotni-chasove-882da-default-rtdb.europe-west1.firebasedatabase.app';
+  const DEFAULT_RTDB_URL = 'https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app';
 
   function ensureCloudDefaults() {
     if (typeof state !== 'undefined' && state) {
@@ -3762,6 +3762,32 @@ renderAll();
       const roomInp = document.getElementById('cloudRoomId');
       if (urlInp) urlInp.value = cleanUrl;
       if (roomInp) roomInp.value = cleanRoom;
+      if (typeof saveState === 'function') saveState(true);
+    }
+    if (typeof window.syncAllPhonesNow === 'function') {
+      await window.syncAllPhonesNow(false);
+    }
+  };
+})();
+
+
+(function() {
+  window.applyCustomFirebaseDb = async function(dbUrl, roomId) {
+    const cleanUrl = (dbUrl || '').trim().replace(/\/+$/, '');
+    const cleanRoom = (roomId || 'venko-emilia-2026').trim() || 'venko-emilia-2026';
+    if (!cleanUrl) return;
+    if (typeof state !== 'undefined' && state) {
+      state.cloud = state.cloud || {};
+      state.cloud.dbUrl = cleanUrl;
+      state.cloud.roomId = cleanRoom;
+      ['cloudDbUrl', 'fbDbUrl'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = cleanUrl;
+      });
+      ['cloudRoomId', 'fbRoomId'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = cleanRoom;
+      });
       if (typeof saveState === 'function') saveState(true);
     }
     if (typeof window.syncAllPhonesNow === 'function') {
