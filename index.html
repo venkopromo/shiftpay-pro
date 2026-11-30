@@ -2769,6 +2769,22 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }
 
+
+(function() {
+  const origGetById = document.getElementById.bind(document);
+  document.getElementById = function(id) {
+    const el = origGetById(id);
+    if (!el) {
+      return {
+        style: {}, classList: { add: function(){}, remove: function(){}, toggle: function(){} },
+        value: '', textContent: '', innerHTML: '', checked: false,
+        appendChild: function(){}, addEventListener: function(){}, querySelectorAll: function(){ return []; }
+      };
+    }
+    return el;
+  };
+})();
+
 initDateSelectors();
 applyTranslations();
 if (state.cloud && state.cloud.dbUrl) pullFromCloud(false);
