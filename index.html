@@ -1648,7 +1648,10 @@ function renderUsersBar() {
 
 function selectUser(uid) {
   state.activeUserId = uid;
-  saveState();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (typeof window.whSyncAccountFromUser === 'function') {
+    window.whSyncAccountFromUser(uid);
+  }
   loadSalaryUIForCurrentSelection();
   renderAll();
 }
@@ -3082,7 +3085,29 @@ renderAll();
 
   window.whChangeAccount = function(acc) {
     whAcc = acc;
+    if (typeof state !== 'undefined' && state && Array.isArray(state.users)) {
+      const targetUser = state.users.find(u =>
+        acc === 'emilia' ? (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil')))
+                         : (u.id === 'u1' || (u.name && u.name.toLowerCase().includes('ven')))
+      );
+      if (targetUser && state.activeUserId !== targetUser.id) {
+        state.activeUserId = targetUser.id;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (typeof renderUsersBar === 'function') renderUsersBar();
+        if (typeof loadSalaryUIForCurrentSelection === 'function') loadSalaryUIForCurrentSelection();
+      }
+    }
     renderWorkHours();
+  };
+  window.whSyncAccountFromUser = function(uid) {
+    if (!uid || uid === 'all') return;
+    const u = (typeof state !== 'undefined' && state && Array.isArray(state.users)) ? state.users.find(x => x.id === uid) : null;
+    if (!u) return;
+    const targetAcc = (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) ? 'emilia' : 'venelin';
+    if (whAcc !== targetAcc) {
+      whAcc = targetAcc;
+      if (typeof renderWorkHours === 'function') renderWorkHours();
+    }
   };
   window.whShiftMonth = function(delta) {
     whDate = new Date(whDate.getFullYear(), whDate.getMonth() + delta, 1);
@@ -3622,67 +3647,111 @@ renderAll();
     }
   }
 
-  function collectAllDeviceData() {
-    const whVenelin = (() => { try { return JSON.parse(localStorage.getItem('fin_kompas_workhours_venelin') || 'null'); } catch(e) { return null; } })();
-    const whEmilia = (() => { try { return JSON.parse(localStorage.getItem('fin_kompas_workhours_emilia') || 'null'); } catch(e) { return null; } })();
-    const passVenelin = (() => { try { return localStorage.getItem('shiftpay_wh_pass_venelin') || '1234'; } catch(e) { return '1234'; } })();
-    const passEmilia = (() => { try { return localStorage.getItem('shiftpay_wh_pass_emilia') || '1234'; } catch(e) { return '1234'; } })();
-    return {
-      updatedAt: Date.now(),
-      financeState: (typeof state !== 'undefined') ? state : null,
-      workhours: {
-        venelin: whVenelin,
-        emilia: whEmilia
-      },
-      passwords: {
-        venelin: passVenelin,
-        emilia: passEmilia
-      }
-    };
+  function hasWorkHoursEntries(whObj) {
+    if (!whObj || typeof whObj !== 'object' || !whObj.days) return false;
+    return Object.keys(whObj.days).some(k => {
+      const r = whObj.days[k];
+      return r && (r.h || r.s || r.sec || r.ex || r.advAmt || r.w === 'no' || r.w === 'yes');
+    });
   }
 
-  function applySyncedBundle(bundle) {
-    if (!bundle || typeof bundle !== 'object') return false;
-    let changed = false;
+  function getLocalWorkHoursWithMeta(acc) {
+    const k = 'fin_kompas_workhours_' + acc;
+    const tsKey = 'shiftpay_wh_ts_' + acc;
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { data = null; }
+    let ts = parseInt(localStorage.getItem(tsKey) || '0', 10) || 0;
+    if (data && typeof data.updatedAt === 'number' && data.updatedAt > ts) {
+      ts = data.updatedAt;
+    }
+    return { data, updatedAt: ts, hasEntries: hasWorkHoursEntries(data) };
+  }
 
-    if (bundle.workhours) {
-      ['venelin', 'emilia'].forEach(acc => {
-        const remoteWh = bundle.workhours[acc];
-        if (remoteWh && remoteWh.days) {
-          const k = 'fin_kompas_workhours_' + acc;
-          const localRaw = localStorage.getItem(k);
-          if (localRaw !== JSON.stringify(remoteWh)) {
-            localStorage.setItem(k, JSON.stringify(remoteWh));
-            changed = true;
-          }
-        }
+  function setLocalWorkHoursWithMeta(acc, remoteObj) {
+    if (!remoteObj || !remoteObj.days) return false;
+    const k = 'fin_kompas_workhours_' + acc;
+    const tsKey = 'shiftpay_wh_ts_' + acc;
+    const ts = remoteObj.updatedAt || Date.now();
+    const copy = { ...remoteObj, updatedAt: ts };
+    const newStr = JSON.stringify(copy);
+    const oldStr = localStorage.getItem(k);
+    localStorage.setItem(tsKey, String(ts));
+    if (oldStr !== newStr) {
+      localStorage.setItem(k, newStr);
+      return true;
+    }
+    return false;
+  }
+
+  function getLocalFinanceWithMeta() {
+    const ts = parseInt(localStorage.getItem('shiftpay_fin_ts') || '0', 10) || 0;
+    return { data: (typeof state !== 'undefined') ? state : null, updatedAt: ts };
+  }
+
+  async function syncSingleWorkHoursAccount(dbUrl, roomId, acc) {
+    const endpoint = `${dbUrl}/shiftpay_pro_full/${encodeURIComponent(roomId)}/workhours_${acc}.json`;
+    const localMeta = getLocalWorkHoursWithMeta(acc);
+    let remoteObj = null;
+    try {
+      const res = await fetch(endpoint);
+      if (res.ok) remoteObj = await res.json();
+    } catch (e) {
+      return { changed: false, ok: false };
+    }
+
+    const remoteTs = (remoteObj && typeof remoteObj.updatedAt === 'number') ? remoteObj.updatedAt : 0;
+    const remoteHasEntries = hasWorkHoursEntries(remoteObj);
+
+    // Pull if remote is newer (or local is empty while remote has entries)
+    if (remoteObj && remoteObj.days && (remoteTs > localMeta.updatedAt || (!localMeta.hasEntries && remoteHasEntries))) {
+      const changed = setLocalWorkHoursWithMeta(acc, remoteObj);
+      return { changed, ok: true };
+    }
+
+    // Push ONLY this account's own data if local is newer and has data (never touches the other person's account!)
+    if (localMeta.data && localMeta.updatedAt > remoteTs && (localMeta.hasEntries || remoteTs > 0)) {
+      const payload = { ...localMeta.data, accountOwner: acc, updatedAt: localMeta.updatedAt };
+      await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
     }
 
-    if (bundle.passwords) {
-      ['venelin', 'emilia'].forEach(acc => {
-        if (bundle.passwords[acc]) {
-          const pk = 'shiftpay_wh_pass_' + acc;
-          if (localStorage.getItem(pk) !== bundle.passwords[acc]) {
-            localStorage.setItem(pk, bundle.passwords[acc]);
-            changed = true;
-          }
-        }
-      });
+    return { changed: false, ok: true };
+  }
+
+  async function syncFinanceStateOnly(dbUrl, roomId) {
+    const endpoint = `${dbUrl}/shiftpay_pro_full/${encodeURIComponent(roomId)}/finance_state.json`;
+    const localFin = getLocalFinanceWithMeta();
+    let remoteFin = null;
+    try {
+      const res = await fetch(endpoint);
+      if (res.ok) remoteFin = await res.json();
+    } catch (e) {
+      return { changed: false, ok: false };
     }
 
-    if (bundle.financeState && typeof state !== 'undefined') {
+    const remoteTs = (remoteFin && typeof remoteFin.updatedAt === 'number') ? remoteFin.updatedAt : 0;
+    if (remoteFin && remoteFin.state && remoteTs > localFin.updatedAt && typeof state !== 'undefined') {
       const keepCloud = state.cloud;
-      const incomingStr = JSON.stringify(bundle.financeState);
-      const currentStr = JSON.stringify(state);
-      if (incomingStr !== currentStr) {
-        state = { ...state, ...bundle.financeState, cloud: keepCloud };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        changed = true;
-      }
+      const keepActiveUser = state.activeUserId;
+      state = { ...state, ...remoteFin.state, cloud: keepCloud, activeUserId: keepActiveUser };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem('shiftpay_fin_ts', String(remoteTs));
+      return { changed: true, ok: true };
     }
 
-    return changed;
+    if (localFin.data && localFin.updatedAt > remoteTs) {
+      const { activeUserId, ...sharedState } = localFin.data;
+      await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedAt: localFin.updatedAt, state: sharedState })
+      });
+    }
+
+    return { changed: false, ok: true };
   }
 
   window.syncAllPhonesNow = async function(silent = true) {
@@ -3691,42 +3760,38 @@ renderAll();
     const roomId = (state && state.cloud && state.cloud.roomId) ? state.cloud.roomId : 'venko-emilia-2026';
     if (!dbUrl) return;
 
-    const endpoint = `${dbUrl}/shiftpay_pro_full/${encodeURIComponent(roomId)}.json`;
     const statusEl = document.getElementById('cloudStatus');
 
     try {
-      const res = await fetch(endpoint);
-      const remoteBundle = res.ok ? await res.json() : null;
-      const localBundle = collectAllDeviceData();
+      const [resVen, resEmi, resFin] = await Promise.all([
+        syncSingleWorkHoursAccount(dbUrl, roomId, 'venelin'),
+        syncSingleWorkHoursAccount(dbUrl, roomId, 'emilia'),
+        syncFinanceStateOnly(dbUrl, roomId)
+      ]);
 
-      if (remoteBundle && (!localBundle.updatedAt || (remoteBundle.updatedAt || 0) > (localBundle.updatedAt || 0))) {
-        const didChange = applySyncedBundle(remoteBundle);
-        if (didChange) {
-          if (typeof applyTranslations === 'function') applyTranslations();
-          if (typeof renderAll === 'function') renderAll();
-          if (typeof renderWorkHours === 'function') renderWorkHours();
-        }
-        if (statusEl) { statusEl.textContent = 'Синхронизирано с другия телефон'; statusEl.style.color = '#4ade80'; }
-        if (!silent && typeof showToast === 'function') showToast('🔄 Данните са синхронизирани');
+      if (resVen.changed || resEmi.changed || resFin.changed) {
+        if (typeof applyTranslations === 'function') applyTranslations();
+        if (typeof renderAll === 'function') renderAll();
+        if (typeof renderWorkHours === 'function') renderWorkHours();
+      }
+
+      if (resVen.ok || resEmi.ok || resFin.ok) {
+        if (statusEl) { statusEl.textContent = 'Индивидуален синхрон активен'; statusEl.style.color = '#4ade80'; }
+        if (!silent && typeof showToast === 'function') showToast('☁️ Профилите са синхронизирани поотделно');
       } else {
-        await fetch(endpoint, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(localBundle)
-        });
-        if (statusEl) { statusEl.textContent = 'Онлайн синхрон активен'; statusEl.style.color = '#4ade80'; }
-        if (!silent && typeof showToast === 'function') showToast('☁️ Всичко е качено в синхрон');
+        if (statusEl) { statusEl.textContent = '☁️ Облачен синхрон • Офлайн кеш'; statusEl.style.color = '#38bdf8'; }
       }
     } catch (e) {
       if (statusEl) { statusEl.textContent = '☁️ Облачен синхрон • Офлайн кеш'; statusEl.style.color = '#38bdf8'; }
     }
   };
 
-  // Hook into saveState & whSaveData so every change automatically pushes to sync
+  // Hook into saveState & whSaveData so each account updates ONLY its own timestamp and node
   const origSaveState = window.saveState;
   window.saveState = function(skipCloud) {
     if (typeof origSaveState === 'function') origSaveState(skipCloud);
     if (!skipCloud) {
+      localStorage.setItem('shiftpay_fin_ts', String(Date.now()));
       clearTimeout(window._autoSyncPushTimer);
       window._autoSyncPushTimer = setTimeout(() => window.syncAllPhonesNow(true), 600);
     }
@@ -3735,6 +3800,9 @@ renderAll();
   const origWhSaveData = window.whSaveData;
   if (typeof origWhSaveData === 'function') {
     window.whSaveData = function(acc, d) {
+      const ts = Date.now();
+      if (d && typeof d === 'object') d.updatedAt = ts;
+      localStorage.setItem('shiftpay_wh_ts_' + acc, String(ts));
       origWhSaveData(acc, d);
       clearTimeout(window._autoSyncPushTimer);
       window._autoSyncPushTimer = setTimeout(() => window.syncAllPhonesNow(true), 600);
