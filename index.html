@@ -2735,7 +2735,7 @@ function exportCSV() {
   a.click();
 }
 
-async async function clearAppCache() {
+async function clearAppCache() {
   if ('serviceWorker' in navigator) {
     const regs = await navigator.serviceWorker.getRegistrations();
     for (let r of regs) await r.unregister();
