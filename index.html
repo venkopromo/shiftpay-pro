@@ -828,7 +828,7 @@ function safeRenderChart(ctx, cfg) {
       </div>
 
       <div id="salLagInfo" class="hint" style="margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fde68a;">
-        ⏳ Заплатата се изплаща с <strong>1 месец назад</strong>: въведените/изтеглените часове от предходния отработен месец се попълват автоматично за избрания месец на изплащане.
+        ⏳ Логиката е <strong>1 месец назад</strong>: например заплатата за <strong>ноември</strong> се взима на <strong>16 декември</strong>, а за <strong>декември</strong> — през <strong>януари</strong>. При избор на месец на изплащане автоматично се взимат часовете от предходния отработен месец.
       </div>
       <div class="grid-4" style="margin-bottom:12px;">
         <div class="field">
@@ -3571,8 +3571,9 @@ renderAll();
     const lagBanner = document.getElementById('salLagInfo');
     const mNames = ['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
     if (lagBanner) {
+      const payDayNote = (payM === 11) ? ' (напр. за ноември на 16 декември)' : (payM === 0 ? ' (напр. за декември през януари)' : '');
       lagBanner.innerHTML =
-        `⏳ Месец на изплащане: <strong>${mNames[payM]} ${payY}</strong> → автоматично се взимат отработените часове за <strong>1 месец назад (${mNames[worked.m]} ${worked.y})</strong>` +
+        `⏳ Месец на изплащане: <strong>${mNames[payM]} ${payY}</strong>${payDayNote} → взимат се часовете от <strong>1 месец назад (${mNames[worked.m]} ${worked.y})</strong>` +
         (whHours > 0 ? ` (намерени <strong>${whHours} ч</strong> от Работни часове).` : '.');
     }
 
@@ -3745,6 +3746,28 @@ renderAll();
     setTimeout(() => window.syncAllPhonesNow(true), 400);
     setInterval(() => window.syncAllPhonesNow(true), 15000);
   });
+})();
+
+
+(function() {
+  window.useNewFirebaseDatabase = async function(newDbUrl, newRoomId) {
+    const cleanUrl = (newDbUrl || '').trim().replace(/\/+$/, '');
+    const cleanRoom = (newRoomId || 'shiftpay-pro-db-2026').trim() || 'shiftpay-pro-db-2026';
+    if (!cleanUrl) return;
+    if (typeof state !== 'undefined' && state) {
+      state.cloud = state.cloud || {};
+      state.cloud.dbUrl = cleanUrl;
+      state.cloud.roomId = cleanRoom;
+      const urlInp = document.getElementById('cloudDbUrl');
+      const roomInp = document.getElementById('cloudRoomId');
+      if (urlInp) urlInp.value = cleanUrl;
+      if (roomInp) roomInp.value = cleanRoom;
+      if (typeof saveState === 'function') saveState(true);
+    }
+    if (typeof window.syncAllPhonesNow === 'function') {
+      await window.syncAllPhonesNow(false);
+    }
+  };
 })();
 
 </script>
