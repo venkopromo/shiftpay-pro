@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ShiftPay Pro / ShiftPay Pro</title>
+  <title>ShiftPay Pro</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -33,7 +33,10 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 15% 0%, #152544 0%, var(--bg) 52%, #040812 100%);
+      background:
+        radial-gradient(900px 420px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(800px 380px at 90% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 92px;
@@ -180,7 +183,7 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: rgba(9, 15, 30, 0.95); backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(6, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
     .nav-btn {
@@ -216,33 +219,26 @@
       padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600;
       box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none;
     }
-  
+
 .wh-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
 .wh-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
 .wh-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-.wh-kpi { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.wh-kpi { background: var(--card-solid); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
 .wh-kpi small { display: block; color: var(--muted); font-size: 11px; }
 .wh-kpi b { font-size: 18px; color: #f8fafc; }
 .wh-week { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
 .wh-wk-head { background: rgba(56,189,248,0.14); padding: 9px 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-.wh-wk-ctl { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 12px; background: var(--card2); border-bottom: 1px solid var(--border); }
+.wh-wk-ctl { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 12px; background: var(--card-solid); border-bottom: 1px solid var(--border); }
 .wh-day { display: grid; grid-template-columns: 36px 52px minmax(0,1fr) minmax(0,1fr) 64px 72px; gap: 6px; align-items: center; padding: 7px 12px; border-top: 1px solid rgba(148,163,184,0.12); }
 .wh-mark { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: #f8fafc; font-weight: 700; cursor: pointer; }
 .wh-mark.yes { background: #16a34a; border-color: #16a34a; color: #fff; }
 .wh-mark.no { border-color: #ef4444; color: #f87171; }
 .wh-adv { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px dashed var(--border); background: rgba(245,158,11,0.08); }
 .wh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-.wh-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--card2); border: 1px solid var(--border); font-size: 12px; }
+.wh-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--card-solid); border: 1px solid var(--border); font-size: 12px; }
 .wh-chip button { background: none; border: none; color: #f87171; font-weight: 700; cursor: pointer; padding: 0; }
-
-
-/* По-красив общ дизайн и отделен визуален акцент за всеки раздел */
-body {
-  background:
-    radial-gradient(900px 420px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
-    radial-gradient(800px 380px at 90% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
-    var(--bg);
-}
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 
 #tab-dashboard .card {
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(14, 116, 144, 0.14));
@@ -250,21 +246,18 @@ body {
   box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
 }
 #tab-dashboard .card-title { color: #7dd3fc; }
-
 #tab-transactions .card {
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(16, 185, 129, 0.13));
   border-color: rgba(52, 211, 153, 0.34);
   box-shadow: 0 12px 28px rgba(5, 150, 105, 0.12);
 }
 #tab-transactions .card-title { color: #6ee7b7; }
-
 #tab-salary .card {
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(245, 158, 11, 0.14));
   border-color: rgba(251, 191, 36, 0.36);
   box-shadow: 0 12px 28px rgba(217, 119, 6, 0.12);
 }
 #tab-salary .card-title { color: #fcd34d; }
-
 #tab-workhours .wh-card {
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(59, 130, 246, 0.15));
   border-color: rgba(96, 165, 250, 0.38);
@@ -274,22 +267,19 @@ body {
   background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.14));
   color: #e0f2fe;
 }
-
 #tab-optimization .card {
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(168, 85, 247, 0.15));
   border-color: rgba(192, 132, 252, 0.36);
   box-shadow: 0 12px 28px rgba(126, 34, 206, 0.12);
 }
 #tab-optimization .card-title { color: #d8b4fe; }
-
 #tab-forecasts .card {
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(244, 63, 94, 0.13));
   border-color: rgba(251, 113, 133, 0.35);
   box-shadow: 0 12px 28px rgba(225, 29, 72, 0.12);
 }
 #tab-forecasts .card-title { color: #fda4af; }
-
-</style>
+  </style>
 
 <script>
 window.onerror = function(msg, url, line) {
@@ -330,8 +320,8 @@ function safeRenderChart(ctx, cfg) {
     </div>
     <div class="top-actions">
       <div class="pill-toggle" title="Jazyk / Език">
-        <button id="langCZ" class="active" onclick="setLang('CZ')">🇨🇿 CZ</button>
-        <button id="langBG" onclick="setLang('BG')">🇧🇬 BG</button>
+        <button id="langCZ" onclick="setLang('CZ')">🇨🇿 CZ</button>
+        <button id="langBG" class="active" onclick="setLang('BG')">🇧🇬 BG</button>
       </div>
       <div class="pill-toggle" title="Měna / Валута">
         <button id="curCZK" class="active" onclick="setCurrency('CZK')">CZK Kč</button>
@@ -353,18 +343,18 @@ function safeRenderChart(ctx, cfg) {
   <div class="period-bar">
     <div class="period-controls">
       <select id="viewGranularity" onchange="renderAll()">
-        <option value="month" data-t="byMonth">📅 Měsíčně</option>
-        <option value="day" data-t="byDay">📆 Denně</option>
-        <option value="year" data-t="byYear">🗓️ Ročně</option>
+        <option value="month" data-t="byMonth">📅 По Месец</option>
+        <option value="day" data-t="byDay">📆 По Ден</option>
+        <option value="year" data-t="byYear">🗓️ По Година</option>
       </select>
       <select id="selYear" onchange="onDateChange()"></select>
       <select id="selMonth" onchange="onDateChange()"></select>
       <select id="selDay" onchange="onDateChange()" style="display:none;"></select>
-      <button class="btn-sm" onclick="goToday()" data-t="today">Dnes</button>
+      <button class="btn-sm" onclick="goToday()" data-t="today">Днес</button>
     </div>
     <div style="display:flex;align-items:center;gap:6px;">
       <label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
-        <input type="checkbox" id="rolloverToggle" onchange="toggleRollover()" /> <span data-t="rollover">Převod zůstatku</span>
+        <input type="checkbox" id="rolloverToggle" onchange="toggleRollover()" /> <span data-t="rollover">Пренос на остатък</span>
       </label>
     </div>
   </div>
@@ -373,51 +363,35 @@ function safeRenderChart(ctx, cfg) {
   <section id="tab-dashboard" class="tab-pane active">
     <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
       <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Табло)</h3>
-      <p class="hint" style="margin:0;">Показва обобщените приходи, разходи, баланс и прогнозен остатък за избрания период и потребител. Можеш да превключваш език (BG/CZ), валута (CZK/EUR), курс, пренос на остатък и да отвориш бързите действия за ново движение, заплата или профил.</p>
+      <p class="hint" style="margin:0;">Показва общите ви заплати за предходния отработен месец (напр. при избран Декември — заплатите от Ноември) и разходите за избрания месец, баланс и дневен лимит.</p>
     </div>
-    <div class="card" style="background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(99,102,241,0.16),rgba(16,185,129,0.12));border:1px solid rgba(56,189,248,0.35);padding:18px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-        <div>
-          <span class="badge badge-blue" style="margin-bottom:6px;">🧭 ShiftPay Pro • v5</span>
-          <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;" id="welcomeHeading">Добре дошли във ShiftPay Pro</h2>
-          <p class="hint" style="margin:0;color:#cbd5e1;" id="welcomeSub">Личен и семеен бюджет, заплати и смени, цели и прогнози до 2050 г. — на български и чешки.</p>
-          <div style="margin-top:8px;font-size:12px;color:#e2e8f0;">
-            Създадено от <strong>Venelin Kolev</strong> • <a href="mailto:venelinkolev7@gmail.com" style="color:#38bdf8;text-decoration:none;">venelinkolev7@gmail.com</a>
-          </div>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn-primary" onclick="switchTab('transactions')">➕ Ново движение</button>
-          <button class="btn-sm" onclick="switchTab('salary')">💼 Заплата</button>
-          <button class="btn-sm" onclick="openUserModal()">👤 + Потребител</button>
-        </div>
-      </div>
-    </div>
+
     <div class="kpi-grid">
       <div class="kpi">
-        <div class="kpi-label" data-t="totalIncome">Celkové Příjmy</div>
+        <div class="kpi-label" data-t="totalIncome">Общо Приходи</div>
         <div class="kpi-val c-green" id="kpiIncome">0 Kč</div>
-        <div class="kpi-sub" data-t="inclSalary">vč. čisté mzdy</div>
+        <div class="kpi-sub" data-t="inclSalary">заплати от предния месец</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label" data-t="totalExpense">Celkové Výdaje</div>
+        <div class="kpi-label" data-t="totalExpense">Общо Разходи</div>
         <div class="kpi-val c-red" id="kpiExpense">0 Kč</div>
-        <div class="kpi-sub" data-t="fixedAndVar">fixní + běžné</div>
+        <div class="kpi-sub" data-t="fixedAndVar">разходи за избрания месец</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label" data-t="netBalance">Čistý Zůstatek</div>
+        <div class="kpi-label" data-t="netBalance">Чист Баланс</div>
         <div class="kpi-val c-blue" id="kpiBalance">0 Kč</div>
-        <div class="kpi-sub" id="kpiRolloverSub">bez převodu</div>
+        <div class="kpi-sub" id="kpiRolloverSub">без пренос</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label" data-t="safeDaily">Denní Limit (Safe-to-Spend)</div>
+        <div class="kpi-label" data-t="safeDaily">Дневен Лимит (Safe-to-Spend)</div>
         <div class="kpi-val c-amber" id="kpiSafeDaily">0 Kč</div>
-        <div class="kpi-sub" id="kpiSafeSub">na den do konce měsíce</div>
+        <div class="kpi-sub" id="kpiSafeSub">на ден до края на месеца</div>
       </div>
     </div>
 
     <div class="card" style="padding:10px 12px;">
       <div class="card-header" style="margin-bottom:6px;">
-        <h3 class="card-title" data-t="dayCalendar">📆 Kalendář po dnech (klikni na den)</h3>
+        <h3 class="card-title" data-t="dayCalendar">📆 Календар по дни (кликни ден)</h3>
         <span class="hint" id="selectedDayLabel"></span>
       </div>
       <div class="days-strip" id="daysStrip"></div>
@@ -425,18 +399,18 @@ function safeRenderChart(ctx, cfg) {
 
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title" data-t="quickTemplates">⚡ Rychlé šablony (1 klik)</h3>
-        <button class="btn-sm" onclick="openTemplateModal()" data-t="editTemplates">✏️ Upravit šablony</button>
+        <h3 class="card-title" data-t="quickTemplates">⚡ Бързи шаблони (1 клик)</h3>
+        <button class="btn-sm" onclick="openTemplateModal()" data-t="editTemplates">✏️ Редактирай шаблони</button>
       </div>
       <div class="templates-wrap" id="quickTemplates"></div>
     </div>
 
     <div class="card" id="familySplitCard">
       <div class="card-header">
-        <h3 class="card-title" data-t="familySplit">🤝 Rodinný Split & Vyrovnání</h3>
+        <h3 class="card-title" data-t="familySplit">🤝 Семеен Split & Изравняване</h3>
         <select id="splitMode" onchange="saveState();renderAll();" style="padding:4px 8px;font-size:12px;">
-          <option value="income" data-t="splitByIncome">Poměrně dle příjmů (%)</option>
-          <option value="equal" data-t="splitEqual">Rovným dílem (50% / 50%)</option>
+          <option value="income" data-t="splitByIncome">Пропорционално по доходи (%)</option>
+          <option value="equal" data-t="splitEqual">По равно (50% / 50%)</option>
         </select>
       </div>
       <div id="familySplitContent" class="hint"></div>
@@ -444,19 +418,19 @@ function safeRenderChart(ctx, cfg) {
 
     <div class="grid-2">
       <div class="card">
-        <div class="card-header"><h3 class="card-title" data-t="chartIncExp">📊 Příjmy vs. Výdaje</h3></div>
+        <div class="card-header"><h3 class="card-title" data-t="chartIncExp">📊 Приходи срещу Разходи</h3></div>
         <canvas id="barChart" height="200"></canvas>
       </div>
       <div class="card">
-        <div class="card-header"><h3 class="card-title" data-t="chartCat">🍩 Výdaje dle kategorií</h3></div>
+        <div class="card-header"><h3 class="card-title" data-t="chartCat">🍩 Разходи по категории</h3></div>
         <canvas id="doughnutChart" height="200"></canvas>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title" data-t="periodMoves">🧾 Pohyby za období</h3>
-        <button class="btn-sm" onclick="switchTab('transactions')" data-t="newMove">+ Nový pohyb</button>
+        <h3 class="card-title" data-t="periodMoves">🧾 Движения за периода</h3>
+        <button class="btn-sm" onclick="switchTab('transactions')" data-t="newMove">+ Ново движение</button>
       </div>
       <div id="dashboardTxList"></div>
     </div>
@@ -466,68 +440,68 @@ function safeRenderChart(ctx, cfg) {
   <section id="tab-transactions" class="tab-pane">
     <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
       <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Движения)</h3>
-      <p class="hint" style="margin:0;">Тук въвеждаш приходи и разходи (еднократни, месечни или годишни), избираш категория, дата, потребител и статус, търсиш по запис или изтриваш всички показани движения наведнъж. Заплатата от предния месец и приспаднатите аванси също се отразяват автоматично.</p>
+      <p class="hint" style="margin:0;">Тук въвеждаш разходи (еднократни, месечни или годишни) и следиш заплатите от предходния месец.</p>
     </div>
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title" id="txFormTitle" data-t="addMoveTitle">➕ Přidat příjem nebo výdaj</h3>
-        <button class="btn-sm" onclick="openCategoryModal()" data-t="categoriesBtn">🏷️ Kategorie</button>
+        <h3 class="card-title" id="txFormTitle" data-t="addMoveTitle">➕ Добави приход или разход</h3>
+        <button class="btn-sm" onclick="openCategoryModal()" data-t="categoriesBtn">🏷️ Категории</button>
       </div>
       <form id="txForm" onsubmit="saveTransaction(event)">
         <input type="hidden" id="txEditId" />
         <div class="form-grid">
           <div class="field">
-            <label data-t="type">Typ</label>
+            <label data-t="type">Тип</label>
             <select id="txType" onchange="populateCategorySelect()">
-              <option value="expense" data-t="expenseOpt">🔴 Výdaj</option>
-              <option value="income" data-t="incomeOpt">🟢 Příjem</option>
+              <option value="expense" data-t="expenseOpt">🔴 Разход</option>
+              <option value="income" data-t="incomeOpt">🟢 Приход</option>
             </select>
           </div>
           <div class="field">
-            <label data-t="user">Uživatel</label>
+            <label data-t="user">Потребител</label>
             <select id="txUser"></select>
           </div>
           <div class="field">
-            <label data-t="category">Kategorie</label>
+            <label data-t="category">Категория</label>
             <select id="txCategory"></select>
           </div>
           <div class="field">
-            <label data-t="amount">Částka</label>
+            <label data-t="amount">Сума</label>
             <input type="number" step="0.01" id="txAmount" required placeholder="0.00" />
           </div>
           <div class="field">
-            <label data-t="currency">Měna</label>
+            <label data-t="currency">Валута</label>
             <select id="txCurrency">
               <option value="CZK">CZK (Kč)</option>
               <option value="EUR">EUR (€)</option>
             </select>
           </div>
           <div class="field">
-            <label data-t="date">Datum</label>
+            <label data-t="date">Дата</label>
             <input type="date" id="txDate" required />
           </div>
           <div class="field">
-            <label data-t="repeatLabel">Opakování (do r. 2050)</label>
+            <label data-t="repeatLabel">Повторение (до 2050 г.)</label>
             <select id="txRepeat">
-              <option value="once" data-t="repOnce">Jednorázově</option>
-              <option value="monthly" data-t="repMonthly">Každý měsíc (do 2050)</option>
-              <option value="yearly" data-t="repYearly">Každý rok (do 2050)</option>
+              <option value="once" data-t="repOnce">Еднократно</option>
+              <option value="monthly" data-t="repMonthly">Всеки месец (do 2050)</option>
+              <option value="yearly" data-t="repYearly">Всяка година (do 2050)</option>
             </select>
           </div>
           <div class="field">
-            <label data-t="status">Stav</label>
+            <label data-t="status">Статус</label>
             <select id="txStatus">
-              <option value="paid" data-t="stPaid">✅ Zaplaceno / Přijato</option>
-              <option value="planned" data-t="stPlanned">⏳ Plánováno / Splatnost</option>
+              <option value="paid" data-t="stPaid">✅ Платено / Получено</option>
+              <option value="planned" data-t="stPlanned">⏳ Планирано / Падеж</option>
             </select>
           </div>
           <div class="field">
-            <label data-t="note">Popis / Poznámka</label>
+            <label data-t="note">Описание / Бележка</label>
             <input type="text" id="txNote" placeholder="Kaufland, Nájem, Benzín..." />
           </div>
           <div class="full" style="display:flex;gap:8px;margin-top:4px;">
-            <button type="submit" class="btn-primary" id="txSubmitBtn" data-t="saveMove">💾 Uložit pohyb</button>
-            <button type="button" class="btn-sm" id="txCancelEdit" style="display:none;" onclick="resetTxForm()" data-t="cancel">Zrušit</button>
+            <button type="submit" class="btn-primary" id="txSubmitBtn" data-t="saveMove">💾 Запази движението</button>
+            <button type="button" class="btn-sm" id="txCancelEdit" style="display:none;" onclick="resetTxForm()" data-t="cancel">Отказ</button>
           </div>
         </div>
       </form>
@@ -535,9 +509,9 @@ function safeRenderChart(ctx, cfg) {
 
     <div class="card">
       <div class="card-header" style="flex-wrap:wrap;">
-        <h3 class="card-title" data-t="allRecords">📋 Všechny záznamy za období</h3>
+        <h3 class="card-title" data-t="allRecords">📋 Всички записи за периода</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <input type="text" id="txSearch" oninput="renderTransactionsList()" placeholder="🔍 Hledat..." style="max-width:170px;" />
+          <input type="text" id="txSearch" oninput="renderTransactionsList()" placeholder="🔍 Търси..." style="max-width:170px;" />
           <button type="button" class="btn-red" onclick="deleteAllFilteredTransactions()">🗑️ Изтрий всички</button>
         </div>
       </div>
@@ -549,36 +523,34 @@ function safeRenderChart(ctx, cfg) {
   <section id="tab-salary" class="tab-pane">
     <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
       <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Заплата)</h3>
-      <p class="hint" style="margin:0;">Избираш начин на заплащане (включително нетна ставка на час с избор дали да се изчислява бруто по закона), часове, нощни/уикенд/извънредни надбавки, бонуси и ваучери. Заплатата се движи с 1 месец назад при изплащането, а добавените аванси с описание се приспадат от нея.</p>
+      <p class="hint" style="margin:0;">Изчислява заплатата за избрания отработен месец (която се изплаща в следващия месец — напр. за Ноември се изплаща през Декември).</p>
     </div>
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title" data-t="salaryCalcTitle">💼 Výpočet Mzdy, Hodin & Záloh (2026)</h3>
+        <h3 class="card-title" data-t="salaryCalcTitle">💼 Калкулатор Заплата, Часове & Аванси (2026)</h3>
         <span class="badge badge-blue" id="salaryUserBadge">Venko</span>
       </div>
-      <p class="hint" style="margin-top:0;" data-t="salaryHint">Nastavení se ukládá zvlášť pro vybraného uživatele a daný měsíc. Sazby, hodiny, příplatky, slevy na dani i zálohy lze kdykoli upravit.</p>
-
       <div class="form-grid">
         <div class="field">
-          <label data-t="countryTax">Země (Daňový systém)</label>
+          <label data-t="countryTax">Държава (Данъчна система)</label>
           <select id="salCountry" onchange="onCountryChange()">
             <option value="CZ">🇨🇿 Česko (CZ 2026)</option>
             <option value="BG">🇧🇬 Bulharsko (BG 2026)</option>
           </select>
         </div>
         <div class="field">
-          <label data-t="contractType">Typ smlouvy</label>
+          <label data-t="contractType">Тип договор</label>
           <select id="salContract" onchange="calcSalaryPreview()">
-            <option value="HPP">HPP (Pracovní poměr)</option>
-            <option value="DPP">DPP / DPČ / Dohoda</option>
+            <option value="HPP">HPP</option>
+            <option value="DPP">DPP / DPČ</option>
           </select>
         </div>
         <div class="field">
-          <label data-t="payMode">Způsob odměňování</label>
+          <label data-t="payMode">Начин на плащане</label>
           <select id="salPayMode" onchange="togglePayModeUI()">
-            <option value="net_hourly" data-t="netHourlyOpt">Čistá hodinová mzda (Neto / hod)</option>
-            <option value="hourly" data-t="hourlyOpt">Hrubá hodinová mzda (Brutto / hod)</option>
-            <option value="monthly" data-t="monthlyOpt">Fixní hrubá měsíční mzda</option>
+            <option value="net_hourly" data-t="netHourlyOpt">Нетна ставка на час (Нето / ч)</option>
+            <option value="hourly" data-t="hourlyOpt">Брутна ставка на час (Бруто / ч)</option>
+            <option value="monthly" data-t="monthlyOpt">Фиксирана месечна брутна</option>
           </select>
         </div>
         <div class="field">
@@ -588,22 +560,20 @@ function safeRenderChart(ctx, cfg) {
             <option value="no" data-t="lawNo">Не — само чисто нето (без бруто)</option>
           </select>
         </div>
-
         <div class="field" id="hourlyRateWrap">
-          <label id="hourlyRateLabel">Hrubá hodinová sazba (Kč/hod)</label>
+          <label id="hourlyRateLabel">Нетна ставка на час (Kč/ч)</label>
           <input type="number" step="0.01" id="salHourlyRate" oninput="calcSalaryPreview()" />
         </div>
         <div class="field" id="monthlyGrossWrap" style="display:none;">
-          <label id="monthlyGrossLabel">Hrubá měsíční mzda (Kč)</label>
+          <label id="monthlyGrossLabel">Месечна брутна заплата (Kč)</label>
           <input type="number" step="0.01" id="salMonthlyGross" oninput="calcSalaryPreview()" />
         </div>
-
         <div class="field">
-          <label data-t="workedHours">Odpracované hodiny (základ)</label>
+          <label data-t="workedHours">Отработени часове (основни)</label>
           <input type="number" step="0.5" id="salHours" oninput="calcSalaryPreview()" />
         </div>
         <div class="field">
-          <label data-t="quickHours">Rychlé směny / hodiny</label>
+          <label data-t="quickHours">Бързи смени / часове</label>
           <div style="display:flex;gap:4px;flex-wrap:wrap;">
             <button type="button" class="btn-sm" onclick="addSalHours(8)">+8h</button>
             <button type="button" class="btn-sm" onclick="addSalHours(12)">+12h</button>
@@ -611,30 +581,28 @@ function safeRenderChart(ctx, cfg) {
             <button type="button" class="btn-sm" onclick="setSalHours(176)">176h</button>
           </div>
         </div>
-
         <div class="field">
-          <label data-t="nightHours">Noční hodiny (+10%)</label>
+          <label data-t="nightHours">Нощни часове (+10%)</label>
           <input type="number" step="0.5" id="salNightHours" oninput="calcSalaryPreview()" />
         </div>
         <div class="field">
-          <label data-t="weekendHours">Víkendové hodiny (+10%)</label>
+          <label data-t="weekendHours">Уикенд часове (+10%)</label>
           <input type="number" step="0.5" id="salWeekendHours" oninput="calcSalaryPreview()" />
         </div>
         <div class="field">
-          <label data-t="overtimeHours">Přesčasy / Svátek (+25%)</label>
+          <label data-t="overtimeHours">Извънредни / Празник (+25%)</label>
           <input type="number" step="0.5" id="salOvertimeHours" oninput="calcSalaryPreview()" />
         </div>
-
         <div class="field">
-          <label data-t="bonusGross">Hrubé prémie / Bonus</label>
+          <label data-t="bonusGross">Бруто бонус / Премия</label>
           <input type="number" step="0.01" id="salBonus" oninput="calcSalaryPreview()" />
         </div>
         <div class="field">
-          <label data-t="mealVoucher">Stravenkový paušál (čisté)</label>
+          <label data-t="mealVoucher">Необлагаеми ваучери (Stravenky)</label>
           <input type="number" step="0.01" id="salMealVoucher" oninput="calcSalaryPreview()" />
         </div>
         <div class="field">
-          <label data-t="taxDiscount">Sleva na poplatníka / Děti</label>
+          <label data-t="taxDiscount">Данъчна отстъпка (Sleva / Деца)</label>
           <input type="number" step="0.01" id="salTaxDiscount" oninput="calcSalaryPreview()" />
         </div>
       </div>
@@ -642,33 +610,33 @@ function safeRenderChart(ctx, cfg) {
       <div style="margin-top:14px;padding:13px;border-radius:14px;background:rgba(15,23,42,0.9);border:1px solid var(--border);">
         <div class="kpi-grid" style="margin-bottom:8px;">
           <div>
-            <div class="kpi-label" data-t="grossSalary">Hrubá mzda</div>
+            <div class="kpi-label" data-t="grossSalary">Брутна заплата</div>
             <div class="kpi-val" id="resGross" style="font-size:16px;">0 Kč</div>
           </div>
           <div>
-            <div class="kpi-label" data-t="deductions">Pojištění a Daň</div>
+            <div class="kpi-label" data-t="deductions">Осигуровки и Данък</div>
             <div class="kpi-val c-red" id="resDeductions" style="font-size:16px;">-0 Kč</div>
           </div>
           <div>
-            <div class="kpi-label" data-t="netSalary">Čistá mzda celkem</div>
+            <div class="kpi-label" data-t="netSalary">Чисто Нето общо</div>
             <div class="kpi-val c-green" id="resNet" style="font-size:17px;">0 Kč</div>
           </div>
           <div>
-            <div class="kpi-label" data-t="remainingPay">Doplatek po zálohách</div>
+            <div class="kpi-label" data-t="remainingPay">Остатък след аванси</div>
             <div class="kpi-val c-blue" id="resRemaining" style="font-size:17px;">0 Kč</div>
           </div>
         </div>
         <div class="hint" id="salBreakdownText"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-          <button type="button" class="btn-green" onclick="saveAndSyncSalary(false)" data-t="saveSyncMonth">✅ Uložit do rozpočtu</button>
-          <button type="button" class="btn-sm" onclick="saveAndSyncSalary(true)" data-t="saveSync2050">🔁 Kopírovat do Prosinec 2050</button>
+          <button type="button" class="btn-green" onclick="saveAndSyncSalary(false)" data-t="saveSyncMonth">✅ Запази в бюджета</button>
+          <button type="button" class="btn-sm" onclick="saveAndSyncSalary(true)" data-t="saveSync2050">🔁 Копирай до Декември 2050</button>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-header">
-        <h3 class="card-title" data-t="advancesTitle">💸 Vyplacené Zálohy za měsíc</h3>
+        <h3 class="card-title" data-t="advancesTitle">💸 Изплатени Аванси за месеца</h3>
         <div style="display:flex;gap:5px;">
           <button class="btn-sm" onclick="quickAdvance(5000)">+5 000 Kč</button>
           <button class="btn-sm" onclick="quickAdvance(10000)">+10 000 Kč</button>
@@ -677,147 +645,43 @@ function safeRenderChart(ctx, cfg) {
       </div>
       <div class="form-grid" style="margin-bottom:10px;">
         <div class="field">
-          <label data-t="advAmount">Částka zálohy</label>
+          <label data-t="advAmount">Сума на аванса</label>
           <input type="number" step="0.01" id="advAmount" placeholder="5000" />
         </div>
         <div class="field">
-          <label data-t="date">Datum</label>
+          <label data-t="date">Дата</label>
           <input type="date" id="advDate" />
         </div>
         <div class="field">
-          <label data-t="note">Poznámka</label>
-          <input type="text" id="advNote" placeholder="Záloha 15. den v měsíci" />
+          <label data-t="note">Описание / Бележка</label>
+          <input type="text" id="advNote" placeholder="Аванс 15-ти" />
         </div>
         <div class="full">
-          <button type="button" class="btn-primary" onclick="addAdvance()" data-t="addAdvanceBtn">+ Přidat zálohu</button>
+          <button type="button" class="btn-primary" onclick="addAdvance()" data-t="addAdvanceBtn">+ Добави аванс</button>
         </div>
       </div>
       <div id="advancesList"></div>
     </div>
   </section>
 
-  <!-- TAB 4: OPTIMIZATION & SAVING POTS -->
-  <section id="tab-optimization" class="tab-pane">
-    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
-      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Цели и оптимизация)</h3>
-      <p class="hint" style="margin:0;">Помага да планираш спестовни касички, целеви суми и месечни вноски, да следиш напредъка в проценти и прогнозен срок за постигане на всяка цел.</p>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <h3 class="card-title" data-t="potsTitle">🎯 Spořicí obálky / Cíle (Saving Pots)</h3>
-        <button class="btn-primary" onclick="openPotModal()" data-t="newPot">+ Nový cíl</button>
-      </div>
-      <div id="potsList"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3 class="card-title" data-t="optTitle">⚡ Chytrá Optimalizace Výdajů</h3>
-        <div style="display:flex;gap:5px;">
-          <button class="btn-sm" onclick="applyOptPreset('normal')" data-t="optNormal">Normální</button>
-          <button class="btn-sm" onclick="applyOptPreset('moderate')" data-t="optMod">Střední (-15%)</button>
-          <button class="btn-sm" onclick="applyOptPreset('aggressive')" data-t="optAgg">Agresivní (-30%)</button>
-        </div>
-      </div>
-      <p class="hint" data-t="optHint">Sniž plánované výdaje podle kategorií pomocí posuvníků a sleduj extra úspory měsíčně, ročně i do roku 2050.</p>
-      <div id="optSliders"></div>
-      <div style="margin-top:12px;padding:12px;border-radius:14px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);">
-        <div class="kpi-grid" style="margin-bottom:0;">
-          <div>
-            <div class="kpi-label" data-t="monthlySave">Měsíční úspora</div>
-            <div class="kpi-val c-green" id="optMonthlySave">0 Kč</div>
-          </div>
-          <div>
-            <div class="kpi-label" data-t="yearlySave">Roční úspora</div>
-            <div class="kpi-val c-green" id="optYearlySave">0 Kč</div>
-          </div>
-          <div>
-            <div class="kpi-label" data-t="save2050">Úspora do r. 2050</div>
-            <div class="kpi-val c-blue" id="opt2050Save">0 Kč</div>
-          </div>
-          <div>
-            <div class="kpi-label" data-t="newBalance">Nový měsíční zůstatek</div>
-            <div class="kpi-val c-amber" id="optNewBalance">0 Kč</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: FORECASTS TO 2050 -->
-  <section id="tab-forecasts" class="tab-pane">
-    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
-      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Прогнози до 2050)</h3>
-      <p class="hint" style="margin:0;">Изчислява дългосрочна прогноза за приходите, разходите, чистите спестявания и натрупания капитал до 2050 г. според зададените параметри и позволява експорт в CSV.</p>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <h3 class="card-title" data-t="fcTitle">🔮 Prognózy a Růst Kapitálu do r. 2050</h3>
-        <select id="forecastMode" onchange="renderForecasts()">
-          <option value="yearly" data-t="fcYearly">Po letech (2026 – 2050)</option>
-          <option value="monthly" data-t="fcMonthly">Po měsících (dalších 24 m.)</option>
-        </select>
-      </div>
-      <div class="form-grid" style="margin-bottom:12px;">
-        <div class="field">
-          <label data-t="incGrowth">Roční růst příjmů (%)</label>
-          <input type="number" step="0.5" id="fcIncomeGrowth" value="3" oninput="saveForecastParams();renderForecasts()" />
-        </div>
-        <div class="field">
-          <label data-t="infGrowth">Roční inflace výdajů (%)</label>
-          <input type="number" step="0.5" id="fcInflation" value="2.5" oninput="saveForecastParams();renderForecasts()" />
-        </div>
-        <div class="field">
-          <label data-t="useOptLabel">Zahrnout optimalizaci</label>
-          <select id="fcUseOpt" onchange="saveForecastParams();renderForecasts()">
-            <option value="yes" data-t="yesOpt">Ano (s optimalizací)</option>
-            <option value="no" data-t="noOpt">Ne (aktuální výdaje)</option>
-          </select>
-        </div>
-      </div>
-      <canvas id="forecastChart" height="210"></canvas>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3 class="card-title" data-t="fcTableTitle">📑 Prognostická tabulka do r. 2050</h3>
-        <button class="btn-sm" onclick="exportCSV()">📥 Export CSV</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-t="thPeriod">Období</th>
-              <th data-t="thInc">Příjmy</th>
-              <th data-t="thExp">Výdaje</th>
-              <th data-t="thNet">Čisté úspory</th>
-              <th data-t="thCap">Kumulovaný kapitál</th>
-            </tr>
-          </thead>
-          <tbody id="forecastTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-    <!-- TAB: РАБОТНИ ЧАСОВЕ -->
+  <!-- TAB 4: WORK HOURS -->
   <section id="tab-workhours" class="tab-pane">
     <div class="wh-card" style="border-left:4px solid #38bdf8;">
       <h3 style="margin:0 0 6px;">ℹ️ Как работи тази страница (Работни часове)</h3>
-      <p class="hint" style="margin:0;">Следи ежедневните и седмичните работни часове за Venelin и Emilia, смени (1/2/3), участъци/отдели (включително добавяне и премахване), часове на ден, почасова ставка, аванси, наем и екстра за колата, с превключване между месечен и годишен изглед.</p>
+      <p class="hint" style="margin:0;">Следи ежедневните и седмичните работни часове за Venko и Emilia, смени (1/2/3), участъци/отдели, часове на ден, почасова ставка и аванси.</p>
     </div>
     <div class="wh-card">
       <div class="wh-bar">
         <div>
-          <h3 style="margin:0;">⏱️ Работни часове (Venelin &amp; Emilia)</h3>
-          <p class="hint" style="margin:2px 0 0;">Смени 1/2/3, участъци/отдели, часове на ден (7–12 ч), ставки, аванси, наем и екстра за колата. Парола по подразбиране: <strong>1234</strong>.</p>
+          <h3 style="margin:0;">⏱️ Работни часове (Venko &amp; Emilia)</h3>
+          <p class="hint" style="margin:2px 0 0;">Смени 1/2/3, участъци/отдели, часове на ден, ставки и аванси. Парола по подразбиране: <strong>1234</strong>.</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <button type="button" class="btn-sm" onclick="whAutofillMonthDays()">✓ Попълни дните</button>
           <button type="button" class="btn-sm" onclick="whOpenPasswordModal()">🔑 Парола / Смяна (1234)</button>
           <button type="button" class="btn-sm" onclick="whSyncSalaryNow()">📥 Обнови заплата от часовете</button>
           <select id="whAccSelect" onchange="whChangeAccount(this.value)">
-            <option value="venelin">Venelin</option>
+            <option value="venelin">Venko</option>
             <option value="emilia">Emilia</option>
           </select>
           <button type="button" class="btn-sm" onclick="whShiftMonth(-1)">‹ Месец</button>
@@ -828,8 +692,9 @@ function safeRenderChart(ctx, cfg) {
       </div>
 
       <div id="salLagInfo" class="hint" style="margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.35);color:#fde68a;">
-        ⏳ Логиката е <strong>1 месец назад</strong>: например заплатата за <strong>ноември</strong> се взима на <strong>16 декември</strong>, а за <strong>декември</strong> — през <strong>януари</strong>. При избор на месец на изплащане автоматично се взимат часовете от предходния отработен месец.
+        ⏳ Логиката е <strong>1 месец назад</strong>: заплатата за предходния месец се отразява в текущия месец на таблото.
       </div>
+
       <div class="grid-4" style="margin-bottom:12px;">
         <div class="field">
           <label>Часове на ден</label>
@@ -887,33 +752,108 @@ function safeRenderChart(ctx, cfg) {
     <div id="whYearContainer" class="wh-card" style="display:none;"></div>
   </section>
 
-  
-<div id="whPassModalBox" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:999;align-items:center;justify-content:center;padding:14px;">
-  <div style="background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:420px;width:100%;padding:18px;color:#f8fafc;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 id="whPassModalTitle" style="margin:0;">🔑 Парола (по подразбиране: 1234)</h3>
-      <button type="button" class="btn-sm" onclick="whClosePasswordModal()">✕</button>
+  <!-- TAB 5: OPTIMIZATION & SAVING POTS -->
+  <section id="tab-optimization" class="tab-pane">
+    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
+      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Цели и оптимизация)</h3>
+      <p class="hint" style="margin:0;">Помага да планираш спестовни касички и да оптимизираш разходите си по категории.</p>
     </div>
-    <p class="hint" style="margin:0 0 10px;">По подразбиране паролата за въвеждане на работни часове е <strong>1234</strong>. Можеш да я смениш по всяко време.</p>
-    <div class="field" style="margin-bottom:10px;">
-      <label>Текуща парола (по подразбиране 1234)</label>
-      <input type="password" id="whCurPassInp" placeholder="1234">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title" data-t="potsTitle">🎯 Касички за цели (Saving Pots)</h3>
+        <button class="btn-primary" onclick="openPotModal()" data-t="newPot">+ Нова касичка</button>
+      </div>
+      <div id="potsList"></div>
     </div>
-    <div class="field" style="margin-bottom:10px;">
-      <label>Нова парола</label>
-      <input type="password" id="whNewPassInp1" placeholder="Нова парола (мин. 4 знака)">
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title" data-t="optTitle">⚡ Умна Оптимизация на Разходите</h3>
+        <div style="display:flex;gap:5px;">
+          <button class="btn-sm" onclick="applyOptPreset('normal')" data-t="optNormal">Нормален</button>
+          <button class="btn-sm" onclick="applyOptPreset('moderate')" data-t="optMod">Умерен (-15%)</button>
+          <button class="btn-sm" onclick="applyOptPreset('aggressive')" data-t="optAgg">Агресивен (-30%)</button>
+        </div>
+      </div>
+      <div id="optSliders"></div>
+      <div style="margin-top:12px;padding:12px;border-radius:14px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);">
+        <div class="kpi-grid" style="margin-bottom:0;">
+          <div>
+            <div class="kpi-label" data-t="monthlySave">Месечна икономия</div>
+            <div class="kpi-val c-green" id="optMonthlySave">0 Kč</div>
+          </div>
+          <div>
+            <div class="kpi-label" data-t="yearlySave">Годишна икономия</div>
+            <div class="kpi-val c-green" id="optYearlySave">0 Kč</div>
+          </div>
+          <div>
+            <div class="kpi-label" data-t="save2050">Икономия до 2050 г.</div>
+            <div class="kpi-val c-blue" id="opt2050Save">0 Kč</div>
+          </div>
+          <div>
+            <div class="kpi-label" data-t="newBalance">Нов месечен баланс</div>
+            <div class="kpi-val c-amber" id="optNewBalance">0 Kč</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="field" style="margin-bottom:10px;">
-      <label>Потвърди новата парола</label>
-      <input type="password" id="whNewPassInp2" placeholder="Повтори новата парола">
+  </section>
+
+  <!-- TAB 6: FORECASTS TO 2050 -->
+  <section id="tab-forecasts" class="tab-pane">
+    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
+      <h3 class="card-title" style="margin-bottom:6px;">ℹ️ Как работи тази страница (Прогнози до 2050)</h3>
+      <p class="hint" style="margin:0;">Изчислява дългосрочна прогноза до 2050 г. и позволява експорт в CSV.</p>
     </div>
-    <div id="whPassFeedback" style="font-size:12px;min-height:18px;margin-bottom:10px;color:#f87171;"></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;">
-      <button type="button" class="btn-sm" onclick="whClosePasswordModal()">Отказ</button>
-      <button type="button" class="btn-primary" onclick="whSavePasswordChange()">💾 Запази паролата</button>
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title" data-t="fcTitle">🔮 Прогнози и Натрупване до 2050 г.</h3>
+        <select id="forecastMode" onchange="renderForecasts()">
+          <option value="yearly" data-t="fcYearly">По Години (2026 – 2050)</option>
+          <option value="monthly" data-t="fcMonthly">По Месеци (следващи 24 м.)</option>
+        </select>
+      </div>
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="field">
+          <label data-t="incGrowth">Годишен ръст на доходите (%)</label>
+          <input type="number" step="0.5" id="fcIncomeGrowth" value="3" oninput="saveForecastParams();renderForecasts()" />
+        </div>
+        <div class="field">
+          <label data-t="infGrowth">Годишна инфлация разходи (%)</label>
+          <input type="number" step="0.5" id="fcInflation" value="2.5" oninput="saveForecastParams();renderForecasts()" />
+        </div>
+        <div class="field">
+          <label data-t="useOptLabel">Включи оптимизацията</label>
+          <select id="fcUseOpt" onchange="saveForecastParams();renderForecasts()">
+            <option value="yes" data-t="yesOpt">Да (с оптимизация)</option>
+            <option value="no" data-t="noOpt">Не (текущи разходи)</option>
+          </select>
+        </div>
+      </div>
+      <canvas id="forecastChart" height="210"></canvas>
     </div>
-  </div>
-</div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title" data-t="fcTableTitle">📑 Прогнозна таблица до 2050 г.</h3>
+        <button class="btn-sm" onclick="exportCSV()">📥 Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-t="thPeriod">Период</th>
+              <th data-t="thInc">Приходи</th>
+              <th data-t="thExp">Разходи</th>
+              <th data-t="thNet">Нето Спестявания</th>
+              <th data-t="thCap">Натрупан Капитал</th>
+            </tr>
+          </thead>
+          <tbody id="forecastTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <footer style="margin-top:22px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(15,23,42,0.92),rgba(30,41,59,0.78));border:1px solid rgba(56,189,248,0.32);box-shadow:0 10px 26px rgba(2,6,23,0.35);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted);">
     <div style="display:inline-flex;align-items:center;gap:10px;">
@@ -932,162 +872,185 @@ function safeRenderChart(ctx, cfg) {
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span><span data-t="navDash">Přehled</span></button>
-  <button class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')"><span class="ico">💳</span><span data-t="navMoves">Pohyby</span></button>
-  <button class="nav-btn" data-tab="salary" onclick="switchTab('salary')"><span class="ico">💼</span><span data-t="navSalary">Mzda</span></button>
-  <button class="nav-btn" data-tab="workhours" onclick="switchTab('workhours')"><span class="ico">⏱️</span><span data-t="navHours">Работни часове</span></button>
-  <button class="nav-btn" data-tab="optimization" onclick="switchTab('optimization')"><span class="ico">🎯</span><span data-t="navOpt">Cíle</span></button>
-  <button class="nav-btn" data-tab="forecasts" onclick="switchTab('forecasts')"><span class="ico">🔮</span><span data-t="navFc">Do 2050</span></button>
+  <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span><span data-t="navDash">Табло</span></button>
+  <button class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')"><span class="ico">💳</span><span data-t="navMoves">Движения</span></button>
+  <button class="nav-btn" data-tab="salary" onclick="switchTab('salary')"><span class="ico">💼</span><span data-t="navSalary">Заплата</span></button>
+  <button class="nav-btn" data-tab="workhours" onclick="switchTab('workhours')"><span class="ico">⏱️</span><span data-t="navHours">Часове</span></button>
+  <button class="nav-btn" data-tab="optimization" onclick="switchTab('optimization')"><span class="ico">🎯</span><span data-t="navOpt">Цели</span></button>
+  <button class="nav-btn" data-tab="forecasts" onclick="switchTab('forecasts')"><span class="ico">🔮</span><span data-t="navFc">До 2050</span></button>
 </nav>
 
-<!-- MODAL: USER MANAGEMENT -->
+<div id="whPassModalBox" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:999;align-items:center;justify-content:center;padding:14px;">
+  <div style="background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:420px;width:100%;padding:18px;color:#f8fafc;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 id="whPassModalTitle" style="margin:0;">🔑 Парола (по подразбиране: 1234)</h3>
+      <button type="button" class="btn-sm" onclick="whClosePasswordModal()">✕</button>
+    </div>
+    <p class="hint" style="margin:0 0 10px;">По подразбиране паролата за работни часове е <strong>1234</strong>.</p>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Текуща парола</label>
+      <input type="password" id="whCurPassInp" placeholder="1234">
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Нова парола</label>
+      <input type="password" id="whNewPassInp1" placeholder="Нова парола (мин. 4 знака)">
+    </div>
+    <div class="field" style="margin-bottom:10px;">
+      <label>Потвърди новата парола</label>
+      <input type="password" id="whNewPassInp2" placeholder="Повтори новата парола">
+    </div>
+    <div id="whPassFeedback" style="font-size:12px;min-height:18px;margin-bottom:10px;color:#f87171;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn-sm" onclick="whClosePasswordModal()">Отказ</button>
+      <button type="button" class="btn-primary" onclick="whSavePasswordChange()">💾 Запази паролата</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
 <div class="modal-backdrop" id="userModal">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title" data-t="usersManage">👥 Správa uživatelů</h3>
+      <h3 class="card-title" data-t="usersManage">👥 Управление на потребители</h3>
       <button class="btn-sm" onclick="closeModal('userModal')">✖</button>
     </div>
     <div id="usersManageList" style="margin-bottom:12px;"></div>
     <hr style="border-color:var(--border);margin:12px 0;" />
-    <h4 style="margin:0 0 8px;font-size:13px;" id="userFormHeading">+ Přidat uživatele</h4>
+    <h4 style="margin:0 0 8px;font-size:13px;" id="userFormHeading">+ Добави потребител</h4>
     <input type="hidden" id="editUserId" />
     <div class="form-grid">
       <div class="field">
-        <label data-t="name">Jméno</label>
+        <label data-t="name">Име</label>
         <input type="text" id="newUserName" placeholder="Venko" />
       </div>
       <div class="field">
-        <label data-t="color">Barva profilu</label>
+        <label data-t="color">Цвят</label>
         <input type="color" id="newUserColor" value="#38bdf8" style="height:38px;padding:2px;" />
       </div>
       <div class="full">
-        <button class="btn-primary" onclick="saveUser()" data-t="saveUser">💾 Uložit uživatele</button>
+        <button class="btn-primary" onclick="saveUser()" data-t="saveUser">💾 Запази потребителя</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL: CATEGORIES -->
 <div class="modal-backdrop" id="categoryModal">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title" data-t="catManage">🏷️ Správa kategorií</h3>
+      <h3 class="card-title" data-t="catManage">🏷️ Управление на категории</h3>
       <button class="btn-sm" onclick="closeModal('categoryModal')">✖</button>
     </div>
     <div class="form-grid" style="margin-bottom:10px;">
       <div class="field">
-        <label data-t="type">Typ</label>
+        <label data-t="type">Тип</label>
         <select id="newCatType">
-          <option value="expense" data-t="expenseOpt">Výdaj</option>
-          <option value="income" data-t="incomeOpt">Příjem</option>
+          <option value="expense" data-t="expenseOpt">Разход</option>
+          <option value="income" data-t="incomeOpt">Приход</option>
         </select>
       </div>
       <div class="field">
-        <label data-t="icon">Ikona</label>
+        <label data-t="icon">Икона</label>
         <input type="text" id="newCatIcon" value="🛒" maxlength="4" />
       </div>
       <div class="field">
-        <label data-t="name">Název</label>
+        <label data-t="name">Име</label>
         <input type="text" id="newCatName" />
       </div>
       <div class="full">
-        <button class="btn-primary" onclick="addCategory()" data-t="addCatBtn">+ Přidat kategorii</button>
+        <button class="btn-primary" onclick="addCategory()" data-t="addCatBtn">+ Добави категория</button>
       </div>
     </div>
     <div id="categoriesManageList"></div>
   </div>
 </div>
 
-<!-- MODAL: TEMPLATES -->
 <div class="modal-backdrop" id="templateModal">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title" data-t="tplManage">⚡ Správa rychlých šablon</h3>
+      <h3 class="card-title" data-t="tplManage">⚡ Бързи шаблони</h3>
       <button class="btn-sm" onclick="closeModal('templateModal')">✖</button>
     </div>
     <div class="form-grid" style="margin-bottom:10px;">
       <div class="field">
-        <label data-t="name">Název</label>
-        <input type="text" id="tplName" placeholder="Nákup Kaufland" />
+        <label data-t="name">Име</label>
+        <input type="text" id="tplName" placeholder="Kaufland" />
       </div>
       <div class="field">
-        <label data-t="type">Typ</label>
+        <label data-t="type">Тип</label>
         <select id="tplType">
-          <option value="expense" data-t="expenseOpt">Výdaj</option>
-          <option value="income" data-t="incomeOpt">Příjem</option>
+          <option value="expense" data-t="expenseOpt">Разход</option>
+          <option value="income" data-t="incomeOpt">Приход</option>
         </select>
       </div>
       <div class="field">
-        <label data-t="category">Kategorie</label>
+        <label data-t="category">Категория</label>
         <select id="tplCategory"></select>
       </div>
       <div class="field">
-        <label data-t="amount">Částka</label>
+        <label data-t="amount">Сума</label>
         <input type="number" step="0.01" id="tplAmount" placeholder="1200" />
       </div>
       <div class="field">
-        <label data-t="currency">Měna</label>
+        <label data-t="currency">Валута</label>
         <select id="tplCurrency">
           <option value="CZK">CZK (Kč)</option>
           <option value="EUR">EUR (€)</option>
         </select>
       </div>
       <div class="full">
-        <button class="btn-primary" onclick="addTemplate()" data-t="addTplBtn">+ Přidat šablonu</button>
+        <button class="btn-primary" onclick="addTemplate()" data-t="addTplBtn">+ Добави шаблон</button>
       </div>
     </div>
     <div id="templatesManageList"></div>
   </div>
 </div>
 
-<!-- MODAL: SAVING POT -->
 <div class="modal-backdrop" id="potModal">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title" data-t="potModalTitle">🎯 Spořicí cíl</h3>
+      <h3 class="card-title" data-t="potModalTitle">🎯 Касичка за цел</h3>
       <button class="btn-sm" onclick="closeModal('potModal')">✖</button>
     </div>
     <input type="hidden" id="editPotId" />
     <div class="form-grid">
       <div class="field">
-        <label data-t="name">Název cíle</label>
+        <label data-t="name">Име на целта</label>
         <input type="text" id="potName" />
       </div>
       <div class="field">
-        <label data-t="icon">Ikona</label>
+        <label data-t="icon">Икона</label>
         <input type="text" id="potIcon" value="🏡" maxlength="4" />
       </div>
       <div class="field">
-        <label data-t="targetAmt">Cílová částka</label>
+        <label data-t="targetAmt">Целева сума</label>
         <input type="number" step="0.01" id="potTarget" />
       </div>
       <div class="field">
-        <label data-t="savedAmt">Naspořeno</label>
+        <label data-t="savedAmt">Спестено</label>
         <input type="number" step="0.01" id="potSaved" />
       </div>
       <div class="field">
-        <label data-t="monthlyDeposit">Měsíční vklad</label>
+        <label data-t="monthlyDeposit">Месечна вноска</label>
         <input type="number" step="0.01" id="potMonthly" />
       </div>
       <div class="field">
-        <label data-t="currency">Měna</label>
+        <label data-t="currency">Валута</label>
         <select id="potCurrency">
           <option value="CZK">CZK (Kč)</option>
           <option value="EUR">EUR (€)</option>
         </select>
       </div>
       <div class="full">
-        <button class="btn-primary" onclick="savePot()" data-t="savePotBtn">💾 Uložit cíl</button>
+        <button class="btn-primary" onclick="savePot()" data-t="savePotBtn">💾 Запази целта</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL: EXCHANGE RATE -->
 <div class="modal-backdrop" id="rateModal">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title">💱 Kurz EUR ↔ CZK</h3>
+      <h3 class="card-title">💱 Курс EUR ↔ CZK</h3>
       <button class="btn-sm" onclick="closeModal('rateModal')">✖</button>
     </div>
     <div class="field">
@@ -1095,40 +1058,38 @@ function safeRenderChart(ctx, cfg) {
       <input type="number" step="0.01" id="rateInput" value="25.20" />
     </div>
     <div style="margin-top:12px;">
-      <button class="btn-primary" onclick="saveRate()">💾 Uložit / Запази</button>
+      <button class="btn-primary" onclick="saveRate()">💾 Запази</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL: FIREBASE CLOUD SYNC -->
 <div class="modal-backdrop" id="cloudModal">
   <div class="modal">
     <div class="card-header">
       <h3 class="card-title">☁️ Firebase Cloud Sync</h3>
       <button class="btn-sm" onclick="closeModal('cloudModal')">✖</button>
     </div>
-    <p class="hint" data-t="cloudHint">Zadej URL své Firebase Realtime Database pro synchronizaci v reálném čase mezi dvěma telefony (Venko a Emilia).</p>
+    <p class="hint" data-t="cloudHint">Синхронизация между устройствата (Venko и Emilia).</p>
     <div class="field" style="margin-bottom:8px;">
       <label>Firebase Realtime Database URL</label>
-      <input type="url" id="fbDbUrl" placeholder="https://tvuj-projekt-default-rtdb.firebasedatabase.app" />
+      <input type="url" id="fbDbUrl" placeholder="https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app" />
     </div>
     <div class="field" style="margin-bottom:8px;">
-      <label>Room ID (Rodinný kód)</label>
+      <label>Room ID</label>
       <input type="text" id="fbRoomId" placeholder="venko-emilia-2026" />
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-      <button class="btn-primary" onclick="saveCloudSettings()">💾 Uložit & Sync</button>
-      <button class="btn-green" onclick="pushToCloud(true)">⬆️ Nahrát (Push)</button>
-      <button class="btn-sm" onclick="pullFromCloud(true)">⬇️ Stáhnout (Pull)</button>
+      <button class="btn-primary" onclick="saveCloudSettings()">💾 Запази &amp; Sync</button>
+      <button class="btn-green" onclick="pushToCloud(true)">⬆️ Качи (Push)</button>
+      <button class="btn-sm" onclick="pullFromCloud(true)">⬇️ Изтегли (Pull)</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL: BACKUP JSON -->
 <div class="modal-backdrop" id="backupModal">
   <div class="modal">
     <div class="card-header">
-      <h3 class="card-title">💾 Záloha a obnovení (JSON)</h3>
+      <h3 class="card-title">💾 Архивиране и възстановяване (JSON)</h3>
       <button class="btn-sm" onclick="closeModal('backupModal')">✖</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -1140,7 +1101,7 @@ function safeRenderChart(ctx, cfg) {
     </div>
     <hr style="border-color:var(--border);margin:12px 0;" />
     <button class="btn-sm" onclick="clearAppCache()">🧹 Изчисти кеша (SW)</button>
-    <button class="btn-red" onclick="resetDemoData()">⚠️ Resetovat výchozí data</button>
+    <button class="btn-red" onclick="resetDemoData()">⚠️ Нулиране към начални данни</button>
   </div>
 </div>
 
@@ -1148,125 +1109,6 @@ function safeRenderChart(ctx, cfg) {
 const STORAGE_KEY = 'finansov_kompas_pro_v4';
 
 const I18N = {
-  CZ: {
-    title: 'ShiftPay Pro',
-    cloud: 'Cloud',
-    install: 'Instalovat',
-    byMonth: '📅 Měsíčně',
-    byDay: '📆 Denně',
-    byYear: '🗓️ Ročně',
-    today: 'Dnes',
-    rollover: 'Převod zůstatku',
-    allHousehold: 'Společně (Domácnost)',
-    usersBtn: 'Uživatelé / + Přidat',
-    totalIncome: 'Celkové Příjmy',
-    inclSalary: 'vč. čisté mzdy',
-    totalExpense: 'Celkové Výdaje',
-    fixedAndVar: 'fixní + běžné',
-    netBalance: 'Čistý Zůstatek',
-    noRollover: 'bez převodu',
-    withRollover: 'vč. převodu:',
-    safeDaily: 'Denní Limit (Safe-to-Spend)',
-    remDaysSub: 'na den ({n} zbývajících dnů)',
-    dayCalendar: '📆 Kalendář po dnech (klikni na den)',
-    allDaysLabel: 'všechny dny v měsíci',
-    selectedDayLabel: 'Vybraný den:',
-    quickTemplates: '⚡ Rychlé šablony (1 klik)',
-    editTemplates: '✏️ Upravit šablony',
-    familySplit: '🤝 Rodinný Split & Vyrovnání',
-    splitByIncome: 'Poměrně dle příjmů (%)',
-    splitEqual: 'Rovným dílem (50% / 50%)',
-    overpaid: 'Přeplatek',
-    owes: 'Doplatek',
-    chartIncExp: '📊 Příjmy vs. Výdaje',
-    chartCat: '🍩 Výdaje dle kategorií',
-    periodMoves: '🧾 Pohyby za období',
-    newMove: '+ Nový pohyb',
-    noMoves: 'Žádné pohyby za toto období.',
-    addMoveTitle: '➕ Přidat příjem nebo výdaj',
-    editMoveTitle: '✏️ Upravit pohyb',
-    categoriesBtn: '🏷️ Kategorie',
-    type: 'Typ',
-    expenseOpt: '🔴 Výdaj',
-    incomeOpt: '🟢 Příjem',
-    user: 'Uživatel',
-    category: 'Kategorie',
-    amount: 'Částka',
-    currency: 'Měna',
-    date: 'Datum',
-    repeatLabel: 'Opakování (do r. 2050)',
-    repOnce: 'Jednorázově',
-    repMonthly: 'Každý měsíc (do 2050)',
-    repYearly: 'Každý rok (do 2050)',
-    status: 'Stav',
-    stPaid: '✅ Zaplaceno / Přijato',
-    stPlanned: '⏳ Plánováno / Splatnost',
-    note: 'Popis / Poznámka',
-    saveMove: '💾 Uložit pohyb',
-    cancel: 'Zrušit',
-    allRecords: '📋 Všechny záznamy za období',
-    salaryCalcTitle: '💼 Výpočet Mzdy, Hodin & Záloh (2026)',
-    salaryHint: 'Nastavení se ukládá zvlášť pro vybraného uživatele a měsíc. Sazby, hodiny, příplatky, slevy na dani i zálohy lze kdykoli upravit.',
-    countryTax: 'Země (Daňový systém)',
-    contractType: 'Typ smlouvy',
-    payMode: 'Způsob odměňování',
-    netHourlyOpt: 'Čistá hodinová mzda (Neto / hod)',
-    hourlyOpt: 'Hrubá hodinová mzda (Brutto / hod)',
-    grossByLawLabel: 'Výpočet hrubého podle zákona',
-    lawYes: 'Ano — vypočítat hrubé podle zákona',
-    lawNo: 'Ne — pouze čisté (bez hrubého)',
-    monthlyOpt: 'Fixní hrubá měsíční mzda',
-    workedHours: 'Odpracované hodiny (základ)',
-    quickHours: 'Rychlé směny / hodiny',
-    nightHours: 'Noční hodiny (+10%)',
-    weekendHours: 'Víkendové hodiny (+10%)',
-    overtimeHours: 'Přesčasy / Svátek (+25%)',
-    bonusGross: 'Hrubé prémie / Bonus',
-    mealVoucher: 'Stravenkový paušál (čisté)',
-    taxDiscount: 'Sleva na poplatníka / Děti',
-    grossSalary: 'Hrubá mzda',
-    deductions: 'Pojištění a Daň',
-    netSalary: 'Čistá mzda celkem',
-    remainingPay: 'Doplatek po zálohách',
-    saveSyncMonth: '✅ Uložit do rozpočtu',
-    saveSync2050: '🔁 Kopírovat do Prosinec 2050',
-    advancesTitle: '💸 Vyplacené Zálohy za měsíc',
-    advAmount: 'Částka zálohy',
-    addAdvanceBtn: '+ Přidat zálohu',
-    noAdvances: 'Žádné zálohy pro tento měsíc.',
-    potsTitle: '🎯 Spořicí obálky / Cíle (Saving Pots)',
-    newPot: '+ Nový cíl',
-    optTitle: '⚡ Chytrá Optimalizace Výdajů',
-    optNormal: 'Normální',
-    optMod: 'Střední (-15%)',
-    optAgg: 'Agresivní (-30%)',
-    optHint: 'Sniž plánované výdaje podle kategorií pomocí posuvníků a sleduj extra úspory měsíčně, ročně i do roku 2050.',
-    monthlySave: 'Měsíční úspora',
-    yearlySave: 'Roční úspora',
-    save2050: 'Úspora do r. 2050',
-    newBalance: 'Nový měsíční zůstatek',
-    fcTitle: '🔮 Prognózy a Růst Kapitálu do r. 2050',
-    fcYearly: 'Po letech (2026 – 2050)',
-    fcMonthly: 'Po měsících (dalších 24 m.)',
-    incGrowth: 'Roční růst příjmů (%)',
-    infGrowth: 'Roční inflace výdajů (%)',
-    useOptLabel: 'Zahrnout optimalizaci',
-    yesOpt: 'Ano (s optimalizací)',
-    noOpt: 'Ne (aktuální výdaje)',
-    fcTableTitle: '📑 Prognostická tabulka do r. 2050',
-    thPeriod: 'Období',
-    thInc: 'Příjmy',
-    thExp: 'Výdaje',
-    thNet: 'Čisté úspory',
-    thCap: 'Kumulovaný kapitál',
-    navDash: 'Přehled',
-    navMoves: 'Pohyby',
-    navSalary: 'Mzda',
-    navOpt: 'Cíle',
-    navHours: 'Работни часове',
-    navFc: 'Do 2050',
-    months: ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec']
-  },
   BG: {
     title: 'ShiftPay Pro',
     cloud: 'Облак',
@@ -1279,9 +1121,9 @@ const I18N = {
     allHousehold: 'Общо (Домакинство)',
     usersBtn: 'Потребители / + Добави',
     totalIncome: 'Общо Приходи',
-    inclSalary: 'вкл. нето заплата',
+    inclSalary: 'заплати от предния месец',
     totalExpense: 'Общо Разходи',
-    fixedAndVar: 'фиксирани + текущи',
+    fixedAndVar: 'разходи за избрания месец',
     netBalance: 'Чист Баланс',
     noRollover: 'без пренос',
     withRollover: 'вкл. пренос:',
@@ -1325,7 +1167,6 @@ const I18N = {
     cancel: 'Отказ',
     allRecords: '📋 Всички записи за периода',
     salaryCalcTitle: '💼 Калкулатор Заплата, Часове & Аванси (2026)',
-    salaryHint: 'Настройките се запазват поотделно за избрания потребител и месец. Ставки, часове, добавки, данъци и аванси могат да се коригират по всяко време.',
     countryTax: 'Държава (Данъчна система)',
     contractType: 'Тип договор',
     payMode: 'Начин на плащане',
@@ -1359,7 +1200,6 @@ const I18N = {
     optNormal: 'Нормален',
     optMod: 'Умерен (-15%)',
     optAgg: 'Агресивен (-30%)',
-    optHint: 'Намали планираните разходи по категории с плъзгачите, за да видиш колко допълнително ще спестиш на месец, на година и до 2050 г.',
     monthlySave: 'Месечна икономия',
     yearlySave: 'Годишна икономия',
     save2050: 'Икономия до 2050 г.',
@@ -1381,18 +1221,136 @@ const I18N = {
     navDash: 'Табло',
     navMoves: 'Движения',
     navSalary: 'Заплата',
-    navOpt: 'Оптимизация',
-    navFc: 'До 2050 г.',
+    navHours: 'Часове',
+    navOpt: 'Цели',
+    navFc: 'До 2050',
     months: ['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември']
+  },
+  CZ: {
+    title: 'ShiftPay Pro',
+    cloud: 'Cloud',
+    install: 'Instalovat',
+    byMonth: '📅 Měsíčně',
+    byDay: '📆 Denně',
+    byYear: '🗓️ Ročně',
+    today: 'Dnes',
+    rollover: 'Převod zůstatku',
+    allHousehold: 'Společně (Domácnost)',
+    usersBtn: 'Uživatelé / + Přidat',
+    totalIncome: 'Celkové Příjmy',
+    inclSalary: 'mzdy za předchozí měsíc',
+    totalExpense: 'Celkové Výdaje',
+    fixedAndVar: 'výdaje za vybraný měsíc',
+    netBalance: 'Čistý Zůstatek',
+    noRollover: 'bez převodu',
+    withRollover: 'vč. převodu:',
+    safeDaily: 'Denní Limit (Safe-to-Spend)',
+    remDaysSub: 'na den ({n} zbývajících dnů)',
+    dayCalendar: '📆 Kalendář po dnech (klikni na den)',
+    allDaysLabel: 'všechny dny v měsíci',
+    selectedDayLabel: 'Vybraný den:',
+    quickTemplates: '⚡ Rychlé šablony (1 klik)',
+    editTemplates: '✏️ Upravit šablony',
+    familySplit: '🤝 Rodinný Split & Vyrovnání',
+    splitByIncome: 'Poměrně dle příjmů (%)',
+    splitEqual: 'Rovným dílem (50% / 50%)',
+    overpaid: 'Přeplatek',
+    owes: 'Doplatek',
+    chartIncExp: '📊 Příjmy vs. Výdaje',
+    chartCat: '🍩 Výdaje dle kategorií',
+    periodMoves: '🧾 Pohyby za období',
+    newMove: '+ Nový pohyb',
+    noMoves: 'Žádné pohyby za toto období.',
+    addMoveTitle: '➕ Přidat příjem nebo výdaj',
+    editMoveTitle: '✏️ Upravit pohyb',
+    categoriesBtn: '🏷️ Kategorie',
+    type: 'Typ',
+    expenseOpt: '🔴 Výdaj',
+    incomeOpt: '🟢 Příjem',
+    user: 'Uživatel',
+    category: 'Kategorie',
+    amount: 'Částka',
+    currency: 'Měna',
+    date: 'Datum',
+    repeatLabel: 'Opakování (do r. 2050)',
+    repOnce: 'Jednorázově',
+    repMonthly: 'Každý měsíc (do 2050)',
+    repYearly: 'Každý rok (do 2050)',
+    status: 'Stav',
+    stPaid: '✅ Zaplaceno / Přijato',
+    stPlanned: '⏳ Plánováno / Splatnost',
+    note: 'Popis / Poznámka',
+    saveMove: '💾 Uložit pohyb',
+    cancel: 'Zrušit',
+    allRecords: '📋 Všechny záznamy za období',
+    salaryCalcTitle: '💼 Výpočet Mzdy, Hodin & Záloh (2026)',
+    countryTax: 'Země (Daňový systém)',
+    contractType: 'Typ smlouvy',
+    payMode: 'Způsob odměňování',
+    netHourlyOpt: 'Čistá hodinová mzda (Neto / hod)',
+    hourlyOpt: 'Hrubá hodinová mzda (Brutto / hod)',
+    grossByLawLabel: 'Výpočet hrubého podle zákona',
+    lawYes: 'Ano — vypočítat hrubé podle zákona',
+    lawNo: 'Ne — pouze čisté (bez hrubého)',
+    monthlyOpt: 'Fixní hrubá měsíční mzda',
+    workedHours: 'Odpracované hodiny (základ)',
+    quickHours: 'Rychlé směny / hodiny',
+    nightHours: 'Noční hodiny (+10%)',
+    weekendHours: 'Víkendové hodiny (+10%)',
+    overtimeHours: 'Přesčasy / Svátek (+25%)',
+    bonusGross: 'Hrubé prémie / Bonus',
+    mealVoucher: 'Stravenkový paušál (čisté)',
+    taxDiscount: 'Sleva na poplatníka / Děti',
+    grossSalary: 'Hrubá mzda',
+    deductions: 'Pojištění a Daň',
+    netSalary: 'Čistá mzda celkem',
+    remainingPay: 'Doplatek po zálohách',
+    saveSyncMonth: '✅ Uložit do rozpočtu',
+    saveSync2050: '🔁 Kopírovat do Prosinec 2050',
+    advancesTitle: '💸 Vyplacené Zálohy za měsíc',
+    advAmount: 'Částka zálohy',
+    addAdvanceBtn: '+ Přidat zálohu',
+    noAdvances: 'Žádné zálohy pro tento měsíc.',
+    potsTitle: '🎯 Spořicí obálky / Cíle (Saving Pots)',
+    newPot: '+ Nový cíl',
+    optTitle: '⚡ Chytrá Optimalizace Výdajů',
+    optNormal: 'Normální',
+    optMod: 'Střední (-15%)',
+    optAgg: 'Agresivní (-30%)',
+    monthlySave: 'Měsíční úspora',
+    yearlySave: 'Roční úspora',
+    save2050: 'Úspora do r. 2050',
+    newBalance: 'Nový měsíční zůstatek',
+    fcTitle: '🔮 Prognózy a Růst Kapitálu do r. 2050',
+    fcYearly: 'Po letech (2026 – 2050)',
+    fcMonthly: 'Po měsících (dalších 24 m.)',
+    incGrowth: 'Roční růst příjmů (%)',
+    infGrowth: 'Roční inflace výdajů (%)',
+    useOptLabel: 'Zahrnout optimalizaci',
+    yesOpt: 'Ano (s optimalizací)',
+    noOpt: 'Ne (aktuální výdaje)',
+    fcTableTitle: '📑 Prognostická tabulka do r. 2050',
+    thPeriod: 'Období',
+    thInc: 'Příjmy',
+    thExp: 'Výdaje',
+    thNet: 'Čisté úspory',
+    thCap: 'Kumulovaný kapitál',
+    navDash: 'Přehled',
+    navMoves: 'Pohyby',
+    navSalary: 'Mzda',
+    navHours: 'Hodiny',
+    navOpt: 'Cíle',
+    navFc: 'Do 2050',
+    months: ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec']
   }
 };
 
 const DEFAULT_STATE = {
-  lang: 'CZ',
+  lang: 'BG',
   currency: 'CZK',
   rate: 25.20,
   activeUserId: 'all',
-  rollover: true,
+  rollover: false,
   splitMode: 'income',
   cloud: { dbUrl: 'https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app', roomId: 'venko-emilia-2026' },
   forecastParams: { incomeGrowth: 3, inflation: 2.5, useOpt: 'yes' },
@@ -1412,43 +1370,16 @@ const DEFAULT_STATE = {
     { id: 'c_other', nameCZ: 'Ostatní výdaje', nameBG: 'Други разходи', icon: '📦', type: 'expense' }
   ],
   templates: [
-    { id: 't1', name: 'Nákup Kaufland', type: 'expense', categoryId: 'c_food', amount: 1400, currency: 'CZK' },
-    { id: 't2', name: 'Benzín / Nafta', type: 'expense', categoryId: 'c_car', amount: 1200, currency: 'CZK' },
-    { id: 't3', name: 'Nájem Bílovec', type: 'expense', categoryId: 'c_rent', amount: 12500, currency: 'CZK' },
-    { id: 't4', name: 'Internet O2', type: 'expense', categoryId: 'c_bills', amount: 499, currency: 'CZK' },
-    { id: 't5', name: 'Káva / Oběd', type: 'expense', categoryId: 'c_fun', amount: 350, currency: 'CZK' },
-    { id: 't6', name: 'Extra příjem (€)', type: 'income', categoryId: 'c_bonus', amount: 150, currency: 'EUR' }
+    { id: 't1', name: 'Kaufland', type: 'expense', categoryId: 'c_food', amount: 1400, currency: 'CZK' },
+    { id: 't2', name: 'Гориво', type: 'expense', categoryId: 'c_car', amount: 1200, currency: 'CZK' },
+    { id: 't3', name: 'Наем Bílovec', type: 'expense', categoryId: 'c_rent', amount: 12500, currency: 'CZK' },
+    { id: 't4', name: 'Интернет O2', type: 'expense', categoryId: 'c_bills', amount: 499, currency: 'CZK' }
   ],
-  transactions: [
-    { id: 'tx1', userId: 'u1', type: 'expense', categoryId: 'c_rent', amount: 12500, currency: 'CZK', date: '2026-11-05', repeat: 'monthly', status: 'paid', note: 'Nájem byt Bílovec' },
-    { id: 'tx2', userId: 'u1', type: 'expense', categoryId: 'c_bills', amount: 499, currency: 'CZK', date: '2026-11-12', repeat: 'monthly', status: 'paid', note: 'O2 4G Internet' },
-    { id: 'tx3', userId: 'u2', type: 'expense', categoryId: 'c_food', amount: 3200, currency: 'CZK', date: '2026-11-10', repeat: 'once', status: 'paid', note: 'Týdenní nákup' },
-    { id: 'tx4', userId: 'u1', type: 'expense', categoryId: 'c_car', amount: 1500, currency: 'CZK', date: '2026-11-18', repeat: 'once', status: 'paid', note: 'Palivo Citroën C3' }
-  ],
-  salaries: {
-    'u1_2026-11': {
-      country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes',
-      hourlyRate: 185, monthlyGross: 32000, hours: 168,
-      nightHours: 32, weekendHours: 16, overtimeHours: 8,
-      bonus: 2500, mealVoucher: 1800, taxDiscount: 2570,
-      advances: [
-        { id: 'adv1', amount: 8000, currency: 'CZK', date: '2026-11-15', note: 'Záloha 15. den' }
-      ]
-    },
-    'u2_2026-11': {
-      country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes',
-      hourlyRate: 175, monthlyGross: 29500, hours: 160,
-      nightHours: 24, weekendHours: 8, overtimeHours: 0,
-      bonus: 2000, mealVoucher: 1600, taxDiscount: 2570,
-      advances: [
-        { id: 'adv2', amount: 7000, currency: 'CZK', date: '2026-11-15', note: 'Záloha' }
-      ]
-    }
-  },
+  transactions: [],
+  salaries: {},
   pots: [
-    { id: 'p1', name: 'Finanční rezerva (6 měs.)', icon: '🛡️', target: 150000, saved: 45000, monthly: 8500, currency: 'CZK' },
-    { id: 'p2', name: 'Rodinné auto (7 míst)', icon: '🚙', target: 220000, saved: 52000, monthly: 10000, currency: 'CZK' },
-    { id: 'p3', name: 'Vlastní dům / Pozemek', icon: '🏡', target: 1100000, saved: 105000, monthly: 14000, currency: 'CZK' }
+    { id: 'p1', name: 'Финансов резерв', icon: '🛡️', target: 150000, saved: 45000, monthly: 8500, currency: 'CZK' },
+    { id: 'p2', name: 'Семеен автомобил', icon: '🚙', target: 220000, saved: 52000, monthly: 10000, currency: 'CZK' }
   ],
   optDiscounts: { c_food: 10, c_fun: 25, c_other: 15 }
 };
@@ -1460,47 +1391,13 @@ let forecastChartInstance = null;
 let deferredPrompt = null;
 
 function t(key) {
-  const dict = I18N[state.lang] || I18N.CZ;
-  return dict[key] || I18N.CZ[key] || key;
+  const dict = I18N[state.lang] || I18N.BG;
+  return dict[key] || I18N.BG[key] || key;
 }
 
 function getCatName(c) {
   if (!c) return state.lang === 'CZ' ? 'Ostatní' : 'Други';
   return state.lang === 'CZ' ? (c.nameCZ || c.name || c.nameBG) : (c.nameBG || c.name || c.nameCZ);
-}
-
-function applyTranslations() {
-  document.documentElement.lang = state.lang.toLowerCase();
-  document.getElementById('appTitle').textContent = t('title');
-  document.getElementById('langCZ').classList.toggle('active', state.lang === 'CZ');
-  document.getElementById('langBG').classList.toggle('active', state.lang === 'BG');
-
-  document.querySelectorAll('[data-t]').forEach(el => {
-    const key = el.getAttribute('data-t');
-    if (key) el.textContent = t(key);
-  });
-
-  // Update month dropdown names
-  const selM = document.getElementById('selMonth');
-  const curM = parseInt(selM.value) || 0;
-  selM.innerHTML = '';
-  t('months').forEach((m, idx) => {
-    const opt = document.createElement('option');
-    opt.value = idx; opt.textContent = m;
-    if (idx === curM) opt.selected = true;
-    selM.appendChild(opt);
-  });
-
-  populateCategorySelect();
-  updateCloudStatusBadge();
-}
-
-function setLang(lang) {
-  state.lang = lang;
-  saveState();
-  applyTranslations();
-  loadSalaryUIForCurrentSelection();
-  renderAll();
 }
 
 function loadState() {
@@ -1516,7 +1413,7 @@ function loadState() {
 
 function saveState(skipCloud = false) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  if (!skipCloud && state.cloud && state.cloud.dbUrl) {
+  if (!skipCloud && state.cloud && state.cloud.dbUrl && typeof pushToCloud === 'function') {
     pushToCloud(false);
   }
 }
@@ -1542,6 +1439,39 @@ function fmt(amount, fromCur = state.currency) {
     return val.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
   }
   return Math.round(val).toLocaleString('cs-CZ') + ' Kč';
+}
+
+function applyTranslations() {
+  document.documentElement.lang = state.lang.toLowerCase();
+  document.getElementById('appTitle').textContent = t('title');
+  document.getElementById('langCZ').classList.toggle('active', state.lang === 'CZ');
+  document.getElementById('langBG').classList.toggle('active', state.lang === 'BG');
+
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (key) el.textContent = t(key);
+  });
+
+  const selM = document.getElementById('selMonth');
+  const curM = parseInt(selM.value) || 0;
+  selM.innerHTML = '';
+  t('months').forEach((m, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx; opt.textContent = m;
+    if (idx === curM) opt.selected = true;
+    selM.appendChild(opt);
+  });
+
+  populateCategorySelect();
+  updateCloudStatusBadge();
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  saveState();
+  applyTranslations();
+  loadSalaryUIForCurrentSelection();
+  renderAll();
 }
 
 function setCurrency(cur) {
@@ -1622,6 +1552,7 @@ function switchTab(tabId) {
   document.getElementById('tab-' + tabId).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
   if (tabId === 'salary') loadSalaryUIForCurrentSelection();
+  if (tabId === 'workhours' && typeof renderWorkHours === 'function') renderWorkHours();
   if (tabId === 'forecasts') renderForecasts();
   if (tabId === 'optimization') renderOptimization();
 }
@@ -1743,7 +1674,7 @@ function getOrCreateSalaryRecord(userId, year, monthIdx) {
   }
   return {
     country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes',
-    hourlyRate: 150, monthlyGross: 32000, hours: 168,
+    hourlyRate: 155, monthlyGross: 32000, hours: 168,
     nightHours: 0, weekendHours: 0, overtimeHours: 0,
     bonus: 0, mealVoucher: 0, taxDiscount: 2570,
     advances: []
@@ -1815,10 +1746,6 @@ function computeSalaryNumbers(rec) {
       tax = bd.tax;
       net = bd.netBeforeMeal + mealVoucher;
     } else {
-      totalGross = 0;
-      social = 0;
-      health = 0;
-      tax = 0;
       net = targetNetBeforeMeal + bonus + mealVoucher;
     }
   } else {
@@ -1838,9 +1765,6 @@ function computeSalaryNumbers(rec) {
       tax = bd.tax;
       net = bd.netBeforeMeal + mealVoucher;
     } else {
-      social = 0;
-      health = 0;
-      tax = 0;
       net = totalGross + mealVoucher;
     }
   }
@@ -1852,14 +1776,11 @@ function computeSalaryNumbers(rec) {
     if (aCur === 'EUR' && cur === 'CZK') return acc + Number(a.amount) * state.rate;
     return acc + Number(a.amount) / state.rate;
   }, 0);
-  const advanceNotesText = advancesList
-    .map(a => `${a.note || (state.lang === 'BG' ? 'Аванс' : 'Záloha')} (${a.date || ''}: ${a.amount} ${a.currency || cur})`)
-    .join(', ');
 
   return {
     cur, totalGross, social, health, tax, mealVoucher, calcByLaw,
     deductions: social + health + tax,
-    net, advancesSum, advancesList, advanceNotesText, remaining: net - advancesSum
+    net, advancesSum, advancesList, remaining: net - advancesSum
   };
 }
 
@@ -1957,33 +1878,12 @@ function calcSalaryPreview() {
   const res = computeSalaryNumbers(rec);
   const f = (v) => res.cur === 'CZK' ? Math.round(v).toLocaleString('cs-CZ') + ' Kč' : v.toFixed(2) + ' €';
 
-  const yCur = parseInt(document.getElementById('selYear').value);
-  const mCur = parseInt(document.getElementById('selMonth').value);
-  let payY = yCur, payM = mCur + 1;
-  if (payM > 11) { payM = 0; payY += 1; }
-  const payMonthName = `${t('months')[payM]} ${payY}`;
-  const lagNote = state.lang === 'BG'
-    ? ` • Изплащане с 1 месец назад (за ${t('months')[mCur]} ${yCur} се получава през ${payMonthName}) • Аванси: ${res.advanceNotesText || 'няма'}`
-    : ` • Výplata o měsíc později (za ${t('months')[mCur]} ${yCur} se vyplácí v ${payMonthName}) • Zálohy: ${res.advanceNotesText || 'žádné'}`;
-
   document.getElementById('resGross').textContent = res.calcByLaw ? f(res.totalGross) : '—';
   document.getElementById('resDeductions').textContent = res.calcByLaw ? ('-' + f(res.deductions)) : '—';
   document.getElementById('resNet').textContent = f(res.net);
   document.getElementById('resRemaining').textContent = f(res.remaining);
-  setTimeout(() => {
-    const el = document.getElementById('salBreakdownText');
-    if (el && !el.textContent.includes(payMonthName)) el.textContent += lagNote;
-  }, 0);
-
-  if (rec.country === 'CZ') {
-    document.getElementById('salBreakdownText').textContent = state.lang === 'CZ'
-      ? `Sociální (7.1%): ${f(res.social)} • Zdravotní (4.5%): ${f(res.health)} • Daň po slevě: ${f(res.tax)} • Stravenky: +${f(res.mealVoucher)} • Zálohy: -${f(res.advancesSum)}`
-      : `Социални (7.1%): ${f(res.social)} • Здравни (4.5%): ${f(res.health)} • Данък след отстъпка: ${f(res.tax)} • Ваучери: +${f(res.mealVoucher)} • Аванси: -${f(res.advancesSum)}`;
-  } else {
-    document.getElementById('salBreakdownText').textContent = state.lang === 'CZ'
-      ? `Pojištění BG (13.78%): ${f(res.social)} • Daň (10%): ${f(res.tax)} • Stravenky: +${f(res.mealVoucher)} • Zálohy: -${f(res.advancesSum)}`
-      : `Осигуровки BG (13.78%): ${f(res.social)} • ДОД (10%): ${f(res.tax)} • Ваучери: +${f(res.mealVoucher)} • Аванси: -${f(res.advancesSum)}`;
-  }
+  document.getElementById('salBreakdownText').textContent =
+    `${t('netSalary')}: ${f(res.net)} • ${t('advAmount')}: -${f(res.advancesSum)} • ${t('remainingPay')}: ${f(res.remaining)}`;
 }
 
 function saveAndSyncSalary(copyTo2050 = false) {
@@ -1994,7 +1894,7 @@ function saveAndSyncSalary(copyTo2050 = false) {
 
   if (!copyTo2050) {
     state.salaries[getSalaryKey(user.id, y, m)] = rec;
-    showToast('✅ OK');
+    showToast('✅ Запазено');
   } else {
     for (let yr = y; yr <= 2050; yr++) {
       const startM = (yr === y) ? m : 0;
@@ -2005,7 +1905,7 @@ function saveAndSyncSalary(copyTo2050 = false) {
         state.salaries[key] = clone;
       }
     }
-    showToast('🔁 OK -> 2050');
+    showToast('🔁 Копирано до 2050 г.');
   }
   saveState();
   renderAll();
@@ -2024,7 +1924,7 @@ function addAdvance() {
     amount,
     currency: rec.country === 'CZ' ? 'CZK' : 'EUR',
     date: document.getElementById('advDate').value || `${y}-${String(m + 1).padStart(2, '0')}-15`,
-    note: document.getElementById('advNote').value.trim() || 'Záloha / Аванс'
+    note: document.getElementById('advNote').value.trim() || 'Аванс'
   });
   state.salaries[key] = rec;
   document.getElementById('advAmount').value = '';
@@ -2046,7 +1946,7 @@ function quickAdvance(amount, forcedCur = null) {
     amount,
     currency: forcedCur || (rec.country === 'CZ' ? 'CZK' : 'EUR'),
     date: `${y}-${String(m + 1).padStart(2, '0')}-15`,
-    note: state.lang === 'CZ' ? 'Rychlá záloha' : 'Бърз аванс'
+    note: 'Бърз аванс'
   });
   state.salaries[key] = rec;
   saveState();
@@ -2092,22 +1992,25 @@ function renderAdvancesList(rec) {
   `).join('');
 }
 
+// Само разходите за избрания месец + само заплатите от предходния месец (за избрания профил или за двамата при "Общо")
 function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
   const items = [];
-  const targetYM = year * 12 + monthIdx;
 
   state.transactions.forEach(tx => {
+    if (tx.type !== 'expense') return;
     if (userFilter !== 'all' && tx.userId !== userFilter) return;
+
     const [ty, tm, td] = tx.date.split('-').map(Number);
     const startYM = ty * 12 + (tm - 1);
-    if (targetYM < startYM) return;
+    const curYM = year * 12 + monthIdx;
+    if (curYM < startYM) return;
 
-    let matches = false;
-    if (tx.repeat === 'once' && ty === year && (tm - 1) === monthIdx) matches = true;
-    if (tx.repeat === 'monthly' && year <= 2050) matches = true;
-    if (tx.repeat === 'yearly' && (tm - 1) === monthIdx && year <= 2050) matches = true;
+    let matchesMonth = false;
+    if (tx.repeat === 'once' && ty === year && (tm - 1) === monthIdx) matchesMonth = true;
+    if (tx.repeat === 'monthly' && year <= 2050) matchesMonth = true;
+    if (tx.repeat === 'yearly' && (tm - 1) === monthIdx && year <= 2050) matchesMonth = true;
 
-    if (matches) {
+    if (matchesMonth) {
       const daysInM = new Date(year, monthIdx + 1, 0).getDate();
       const day = Math.min(td, daysInM);
       items.push({
@@ -2124,6 +2027,7 @@ function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
   const earnedPrefix = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}-`;
   const earnedMonthKey = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}`;
   const earnedDim = new Date(prevYM.year, prevYM.monthIdx + 1, 0).getDate();
+  const earnedLabel = `${t('months')[prevYM.monthIdx]} ${prevYM.year}`;
 
   targetUsers.forEach(u => {
     const accKey = (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) ? 'emilia' : 'venelin';
@@ -2145,55 +2049,46 @@ function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
       }
     }
 
-    const earnedLabel = `${t('months')[prevYM.monthIdx]} ${prevYM.year}`;
-    if (whData && hasWhEntries) {
+    if (whData && hasWhEntries && totalH > 0) {
       const rate = parseFloat(whData.rate) || 0;
       const curRaw = whData.cur || 'Kč';
       const cur = curRaw === '€' ? 'EUR' : 'CZK';
       const mr = (whData.rent && whData.rent[earnedMonthKey]) || {};
-      const rentAmt = parseFloat(mr.amt) || 0;
+      const rentAmt = mr.paid ? (parseFloat(mr.amt) || 0) : 0;
       const carAmt = parseFloat(mr.car) || 0;
       const earn = totalH * rate + totalEx;
       const payoutAmount = Math.max(0, earn + carAmt - totalAdv - rentAmt);
-      if (earn > 0 || totalAdv > 0) {
-        const advInfo = totalAdv > 0
-          ? ` | ${state.lang === 'BG' ? 'Приспаднат аванс' : 'Odečtená záloha'}: -${Math.round(totalAdv)} ${curRaw}`
-          : '';
-        items.push({
-          id: 'sal_wh_' + accKey + '_' + earnedMonthKey,
-          userId: u.id,
-          type: 'income',
-          categoryId: 'c_sal',
-          amount: payoutAmount,
-          currency: cur,
-          virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`,
-          day: 16,
-          status: 'paid',
-          note: `${state.lang === 'BG' ? 'Заплата от Работни часове за' : 'Mzda z výkazu za'} ${earnedLabel} (${u.name} • ${totalH}h)${advInfo}`,
-          isSalary: true
-        });
-      }
+
+      items.push({
+        id: 'sal_wh_' + accKey + '_' + earnedMonthKey,
+        userId: u.id,
+        type: 'income',
+        categoryId: 'c_sal',
+        amount: payoutAmount,
+        currency: cur,
+        virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`,
+        day: 16,
+        status: 'paid',
+        note: `${state.lang === 'BG' ? 'Заплата за' : 'Mzda za'} ${earnedLabel} (${u.name} • ${totalH}h × ${rate} ${curRaw}${totalAdv > 0 ? ', аванс -' + Math.round(totalAdv) + ' ' + curRaw : ''})`,
+        isSalary: true
+      });
     } else {
       const earnedKey = getSalaryKey(u.id, prevYM.year, prevYM.monthIdx);
       const rec = state.salaries[earnedKey];
-      if (rec) {
+      if (rec && (Number(rec.hours) > 0 || Number(rec.monthlyGross) > 0)) {
         const calc = computeSalaryNumbers(rec);
-        const payoutAmount = calc.remaining;
-        if (calc.net > 0 || calc.advancesSum > 0) {
-          const advInfo = calc.advancesSum > 0
-            ? ` | ${state.lang === 'BG' ? 'Приспаднат аванс' : 'Odečtená záloha'}: -${Math.round(calc.advancesSum)} ${calc.cur}${calc.advanceNotesText ? ' (' + calc.advanceNotesText + ')' : ''}`
-            : '';
+        if (calc.net > 0) {
           items.push({
             id: 'sal_' + earnedKey,
             userId: u.id,
             type: 'income',
             categoryId: 'c_sal',
-            amount: payoutAmount,
+            amount: Math.max(0, calc.remaining),
             currency: calc.cur,
             virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`,
             day: 16,
             status: 'paid',
-            note: `${state.lang === 'BG' ? 'Заплата за' : 'Mzda za'} ${earnedLabel} (${u.name} • ${rec.hours}h)${advInfo}`,
+            note: `${state.lang === 'BG' ? 'Заплата за' : 'Mzda za'} ${earnedLabel} (${u.name} • ${rec.hours}h)`,
             isSalary: true
           });
         }
@@ -2399,15 +2294,11 @@ function renderTxRow(it) {
   const cat = state.categories.find(c => c.id === it.categoryId);
   const catLabel = getCatName(cat);
   const user = state.users.find(u => u.id === it.userId) || { name: 'All', color: '#94a3b8' };
-  const repBadge = it.repeat === 'monthly' ? `<span class="badge badge-blue">${state.lang === 'CZ' ? 'Měsíčně' : 'Месечно'}</span>`
-    : (it.repeat === 'yearly' ? `<span class="badge badge-blue">${state.lang === 'CZ' ? 'Ročně' : 'Годишно'}</span>` : '');
-  const statusBadge = it.status === 'planned' ? `<span class="badge badge-amber">${state.lang === 'CZ' ? 'Plán' : 'План'}</span>` : '';
-
   return `<div class="tx-item">
     <div class="tx-left">
       <div class="tx-ico">${cat ? cat.icon : '💳'}</div>
       <div style="min-width:0;">
-        <div class="tx-name">${it.note || catLabel} ${repBadge} ${statusBadge}</div>
+        <div class="tx-name">${it.note || catLabel}</div>
         <div class="tx-meta"><span style="color:${user.color}">● ${user.name}</span> • ${catLabel} • ${it.virtualDate || it.date}</div>
       </div>
     </div>
@@ -2464,7 +2355,7 @@ function saveTransaction(e) {
   resetTxForm();
   saveState();
   renderAll();
-  showToast('✅ OK');
+  showToast('✅ Запазено');
 }
 
 function editTransaction(id) {
@@ -2512,18 +2403,15 @@ function deleteAllFilteredTransactions() {
     return (it.note || '').toLowerCase().includes(query) || getCatName(cat).toLowerCase().includes(query);
   });
   if (!visibleItems.length) {
-    showToast(state.lang === 'BG' ? 'Няма записи за триене' : 'Žádné záznamy ke smazání');
+    showToast('Няма записи за триене');
     return;
   }
-  const msg = state.lang === 'BG'
-    ? `Сигурен ли си, че искаш да изтриеш всички ${visibleItems.length} показани движения?`
-    : `Opravdu chcete smazat všech ${visibleItems.length} zobrazených pohybů?`;
-  if (!confirm(msg)) return;
+  if (!confirm(`Сигурен ли си, че искаш да изтриеш всички ${visibleItems.length} показани движения?`)) return;
   const idsToDelete = new Set(visibleItems.map(x => x.id));
   state.transactions = state.transactions.filter(x => !idsToDelete.has(x.id));
   saveState();
   renderAll();
-  showToast(state.lang === 'BG' ? '🗑️ Изтрито' : '🗑️ Smazáno');
+  showToast('🗑️ Изтрито');
 }
 
 function renderTransactionsList() {
@@ -2558,8 +2446,7 @@ function addCategory() {
   if (!name) return;
   state.categories.push({
     id: 'cat_' + Date.now(),
-    nameCZ: name,
-    nameBG: name,
+    nameCZ: name, nameBG: name,
     icon: document.getElementById('newCatIcon').value || '📌',
     type: document.getElementById('newCatType').value
   });
@@ -2639,7 +2526,7 @@ function savePot() {
   const id = document.getElementById('editPotId').value;
   const obj = {
     id: id || 'pot_' + Date.now(),
-    name: document.getElementById('potName').value.trim() || 'Cíl',
+    name: document.getElementById('potName').value.trim() || 'Цел',
     icon: document.getElementById('potIcon').value || '🎯',
     target: Number(document.getElementById('potTarget').value) || 10000,
     saved: Number(document.getElementById('potSaved').value) || 0,
@@ -2682,13 +2569,13 @@ function renderPots() {
     else if (monthsNeeded !== null) {
       const d = new Date();
       d.setMonth(d.getMonth() + monthsNeeded);
-      etaText = `ETA: ${t('months')[d.getMonth()]} ${d.getFullYear()} (${monthsNeeded} m.)`;
+      etaText = `ETA: ${t('months')[d.getMonth()]} ${d.getFullYear()} (${monthsNeeded} м.)`;
     }
     return `<div style="padding:10px 0;border-bottom:1px solid rgba(148,163,184,0.12);">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div><strong>${p.icon} ${p.name}</strong> <span class="badge badge-blue">${pct}%</span></div>
         <div style="display:flex;gap:5px;">
-          <button class="btn-sm" onclick="addMoneyToPot('${p.id}', ${p.monthly || 1000})">+Vklad</button>
+          <button class="btn-sm" onclick="addMoneyToPot('${p.id}', ${p.monthly || 1000})">+Вноска</button>
           <button class="btn-edit" onclick="openPotModal('${p.id}')">✏️</button>
           <button class="btn-red" onclick="deletePot('${p.id}')">🗑️</button>
         </div>
@@ -2935,12 +2822,12 @@ function openCloudModal() {
 function saveCloudSettings() {
   state.cloud = {
     dbUrl: document.getElementById('fbDbUrl').value.trim().replace(/\/$/, ''),
-    roomId: document.getElementById('fbRoomId').value.trim() || 'default-room'
+    roomId: document.getElementById('fbRoomId').value.trim() || 'venko-emilia-2026'
   };
   saveState(true);
   updateCloudStatusBadge();
   closeModal('cloudModal');
-  if (state.cloud.dbUrl) pullFromCloud(true);
+  if (state.cloud.dbUrl && typeof pullFromCloud === 'function') pullFromCloud(true);
 }
 
 function updateCloudStatusBadge() {
@@ -2949,7 +2836,7 @@ function updateCloudStatusBadge() {
     el.textContent = `☁️ Firebase: ${state.cloud.roomId}`;
     el.style.color = '#10b981';
   } else {
-    el.textContent = state.lang === 'CZ' ? '☁️ Cloud Sync • venko-emilia-2026' : '☁️ Облачен синхрон • venko-emilia-2026';
+    el.textContent = `☁️ Синхронизация • venko-emilia-2026`;
     el.style.color = '#94a3b8';
   }
 }
@@ -2977,7 +2864,7 @@ async function pullFromCloud(notify = true) {
       saveState(true);
       applyTranslations();
       renderAll();
-      if (notify) showToast('☁️ Data stažena z Firebase');
+      if (notify) showToast('☁️ Изтеглено от Firebase');
     }
   } catch (e) {
     if (notify) showToast('⚠️ Firebase Error');
@@ -2989,7 +2876,7 @@ function exportJSON() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `financni-kompas-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `shiftpay-pro-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
 }
 function importJSON(e) {
@@ -3006,7 +2893,7 @@ function importJSON(e) {
       renderAll();
       showToast('✅ JSON OK');
     } catch (err) {
-      showToast('⚠️ Invalid JSON');
+      showToast('⚠️ Невалиден JSON');
     }
   };
   reader.readAsText(file);
@@ -3016,7 +2903,7 @@ function exportCSV() {
   document.querySelectorAll('#forecastTableBody tr').forEach(tr => {
     rows.push(Array.from(tr.children).map(td => `"${td.textContent.trim()}"`));
   });
-  const blob = new Blob(['﻿' + rows.map(r => r.join(',')).join('\\n')], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'prognoza-2050.csv';
@@ -3056,27 +2943,6 @@ function installPWA() {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }
-
-
-(function() {
-  const origGetById = document.getElementById.bind(document);
-  document.getElementById = function(id) {
-    const el = origGetById(id);
-    if (!el) {
-      return {
-        style: {}, classList: { add: function(){}, remove: function(){}, toggle: function(){} },
-        value: '', textContent: '', innerHTML: '', checked: false,
-        appendChild: function(){}, addEventListener: function(){}, querySelectorAll: function(){ return []; }
-      };
-    }
-    return el;
-  };
-})();
-
-initDateSelectors();
-applyTranslations();
-if (state.cloud && state.cloud.dbUrl) pullFromCloud(false);
-renderAll();
 
 (function() {
   const WH_DEFAULT_DEPTS = ['M Montáže', 'L Lakovna', 'V Vstrikovna', 'Headlamp housing', 'Logistics'];
@@ -3183,6 +3049,7 @@ renderAll();
     d.firm = document.getElementById('whFirm').value;
     whSaveData(whAcc, d);
     renderWorkHours();
+    renderAll();
   };
   window.whAddDept = function() {
     const inp = document.getElementById('whNewDept');
@@ -3210,6 +3077,28 @@ renderAll();
     d.rent[key].car = document.getElementById('whCarAmt').value;
     whSaveData(whAcc, d);
     renderWorkHours();
+    renderAll();
+  };
+  window.whAutofillMonthDays = function() {
+    const d = whGetData(whAcc);
+    d.days = d.days || {};
+    d.weeks = d.weeks || {};
+    if (!d.rate) d.rate = '155';
+    const y = whDate.getFullYear(), m = whDate.getMonth();
+    const dim = new Date(y, m + 1, 0).getDate();
+    const defH = d.dayHours || '8';
+    for (let day = 1; day <= dim; day++) {
+      const dt = new Date(y, m, day);
+      const dow = dt.getDay();
+      if (dow === 0 || dow === 6) continue;
+      const k = y + '-' + String(m+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+      const recD = d.days[k] || (d.days[k] = {});
+      if (!recD.w) recD.w = 'yes';
+      if (!recD.h) recD.h = defH;
+    }
+    whSaveData(whAcc, d);
+    renderWorkHours();
+    renderAll();
   };
 
   window.renderWorkHours = function() {
@@ -3251,12 +3140,12 @@ renderAll();
         }
         const mr = d.rent[y + '-' + String(mo+1).padStart(2,'0')] || {};
         const earn = mh * rate + mex;
-        const rem = earn + (parseFloat(mr.car) || 0) - madv - (parseFloat(mr.amt) || 0);
+        const rem = earn + (parseFloat(mr.car) || 0) - madv - (mr.paid ? (parseFloat(mr.amt) || 0) : 0);
         totH += mh; totEarn += earn; totAdv += madv; totRem += rem;
         rowsHtml += `<tr><td>${WH_MONTHS[mo]}</td><td>${mh} ч</td><td>${Math.round(earn)} ${d.cur}</td><td>${Math.round(madv)} ${d.cur}</td><td><b>${Math.round(rem)} ${d.cur}</b></td></tr>`;
       }
       document.getElementById('whYearContainer').innerHTML =
-        `<h3 style="margin:0 0 10px;">Годишен отчет ${y} (${whAcc === 'venelin' ? 'Venelin' : 'Emilia'})</h3>
+        `<h3 style="margin:0 0 10px;">Годишен отчет ${y} (${whAcc === 'venelin' ? 'Venko' : 'Emilia'})</h3>
          <div class="table-wrap"><table><thead><tr><th>Месец</th><th>Часове</th><th>Заработка</th><th>Аванси</th><th>Остава</th></tr></thead>
          <tbody>${rowsHtml}</tbody><tfoot><tr><td>Общо</td><td>${totH} ч</td><td>${Math.round(totEarn)} ${d.cur}</td><td>${Math.round(totAdv)} ${d.cur}</td><td>${Math.round(totRem)} ${d.cur}</td></tr></tfoot></table></div>`;
       return;
@@ -3335,7 +3224,7 @@ renderAll();
     document.getElementById('whCarAmt').value = mr.car ?? '';
 
     const earn = mh * rate + mex;
-    const rentAmt = parseFloat(mr.amt) || 0;
+    const rentAmt = mr.paid ? (parseFloat(mr.amt) || 0) : 0;
     const carAmt = parseFloat(mr.car) || 0;
     const rem = earn + carAmt - madv - rentAmt;
 
@@ -3359,17 +3248,10 @@ renderAll();
         const k = btn.getAttribute('data-wh-mark');
         const recD = d.days[k] || (d.days[k] = {});
         recD.w = recD.w === 'yes' ? 'no' : (recD.w === 'no' ? '' : 'yes');
-        const dtParts = k.split('-').map(Number);
-        const wkStart = new Date(dtParts[0], dtParts[1]-1, dtParts[2] - ((new Date(dtParts[0], dtParts[1]-1, dtParts[2]).getDay() + 6) % 7));
-        const wkKey = whYmd(wkStart);
-        const wkDef = (d.weeks && d.weeks[wkKey]) || {};
-        if (recD.w === 'yes') {
-          if (!recD.h && d.dayHours) recD.h = d.dayHours;
-          if (!recD.s && wkDef.s) recD.s = wkDef.s;
-          if (!recD.sec && wkDef.sec) recD.sec = wkDef.sec;
-        }
+        if (recD.w === 'yes' && !recD.h && d.dayHours) recD.h = d.dayHours;
         whSaveData(whAcc, d);
         renderWorkHours();
+        renderAll();
       });
     });
     weeksWrap.querySelectorAll('[data-wh-s]').forEach(el => {
@@ -3379,16 +3261,16 @@ renderAll();
       el.addEventListener('change', () => { const k = el.getAttribute('data-wh-sec'); (d.days[k] || (d.days[k] = {})).sec = el.value; whSaveData(whAcc, d); });
     });
     weeksWrap.querySelectorAll('[data-wh-h]').forEach(el => {
-      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-h'); (d.days[k] || (d.days[k] = {})).h = el.value; whSaveData(whAcc, d); renderWorkHours(); });
+      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-h'); (d.days[k] || (d.days[k] = {})).h = el.value; whSaveData(whAcc, d); renderWorkHours(); renderAll(); });
     });
     weeksWrap.querySelectorAll('[data-wh-ex]').forEach(el => {
-      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-ex'); (d.days[k] || (d.days[k] = {})).ex = el.value; whSaveData(whAcc, d); renderWorkHours(); });
+      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-ex'); (d.days[k] || (d.days[k] = {})).ex = el.value; whSaveData(whAcc, d); renderWorkHours(); renderAll(); });
     });
     weeksWrap.querySelectorAll('[data-wh-advcb]').forEach(el => {
-      el.addEventListener('change', () => { const k = el.getAttribute('data-wh-advcb'); (d.days[k] || (d.days[k] = {})).adv = el.checked; whSaveData(whAcc, d); renderWorkHours(); });
+      el.addEventListener('change', () => { const k = el.getAttribute('data-wh-advcb'); (d.days[k] || (d.days[k] = {})).adv = el.checked; whSaveData(whAcc, d); renderWorkHours(); renderAll(); });
     });
     weeksWrap.querySelectorAll('[data-wh-advamt]').forEach(el => {
-      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-advamt'); (d.days[k] || (d.days[k] = {})).advAmt = el.value; whSaveData(whAcc, d); renderWorkHours(); });
+      el.addEventListener('input', () => { const k = el.getAttribute('data-wh-advamt'); (d.days[k] || (d.days[k] = {})).advAmt = el.value; whSaveData(whAcc, d); renderWorkHours(); renderAll(); });
     });
     weeksWrap.querySelectorAll('[data-wh-wks]').forEach(el => {
       el.addEventListener('change', () => {
@@ -3426,23 +3308,9 @@ renderAll();
     });
   };
 
-  const origSwitchTab = window.switchTab;
-  window.switchTab = function(tabName) {
-    if (typeof origSwitchTab === 'function') origSwitchTab(tabName);
-    if (tabName === 'workhours') renderWorkHours();
-  };
-})();
-
-
-(function() {
-  function whPassKey(acc) { return 'shiftpay_wh_pass_' + acc; }
-  window.whGetPass = function(acc) {
-    try { return localStorage.getItem(whPassKey(acc)) || '1234'; } catch (e) { return '1234'; }
-  };
   window.whOpenPasswordModal = function() {
-    const sel = document.getElementById('whAccSelect');
-    const acc = (sel && sel.value) || 'venelin';
-    document.getElementById('whPassModalTitle').textContent = `🔑 Парола (${acc === 'venelin' ? 'Venelin' : 'Emilia'}) • По подразбиране: 1234`;
+    const acc = (document.getElementById('whAccSelect') && document.getElementById('whAccSelect').value) || 'venelin';
+    document.getElementById('whPassModalTitle').textContent = `🔑 Парола (${acc === 'venelin' ? 'Venko' : 'Emilia'}) • По подразбиране: 1234`;
     document.getElementById('whCurPassInp').value = '';
     document.getElementById('whNewPassInp1').value = '';
     document.getElementById('whNewPassInp2').value = '';
@@ -3453,9 +3321,8 @@ renderAll();
     document.getElementById('whPassModalBox').style.display = 'none';
   };
   window.whSavePasswordChange = function() {
-    const sel = document.getElementById('whAccSelect');
-    const acc = (sel && sel.value) || 'venelin';
-    const curPass = whGetPass(acc);
+    const acc = (document.getElementById('whAccSelect') && document.getElementById('whAccSelect').value) || 'venelin';
+    const curPass = localStorage.getItem('shiftpay_wh_pass_' + acc) || '1234';
     const entered = (document.getElementById('whCurPassInp').value || '').trim();
     const p1 = (document.getElementById('whNewPassInp1').value || '').trim();
     const p2 = (document.getElementById('whNewPassInp2').value || '').trim();
@@ -3475,448 +3342,21 @@ renderAll();
       fb.textContent = 'Паролите не съвпадат.';
       return;
     }
-    try { localStorage.setItem(whPassKey(acc), p1); } catch (e) {}
+    localStorage.setItem('shiftpay_wh_pass_' + acc, p1);
     fb.style.color = '#4ade80';
     fb.textContent = 'Паролата е сменена успешно!';
     setTimeout(whClosePasswordModal, 600);
   };
-
   window.whSyncSalaryNow = function() {
-    const sel = document.getElementById('whAccSelect');
-    const acc = (sel && sel.value) || 'venelin';
-    let whData = null;
-    try { whData = JSON.parse(localStorage.getItem('fin_kompas_workhours_' + acc)); } catch (e) {}
-    if (!whData || !whData.days) {
-      alert('Няма записани работни часове за ' + (acc === 'venelin' ? 'Venelin' : 'Emilia'));
-      return;
-    }
-    const y = whDate.getFullYear(), m = whDate.getMonth();
-    const prefix = y + '-' + String(m + 1).padStart(2, '0') + '-';
-    const dim = new Date(y, m + 1, 0).getDate();
-    let totalH = 0, totalEx = 0, totalAdv = 0, filledDaysCount = 0;
-    for (let d = 1; d <= dim; d++) {
-      const k = prefix + String(d).padStart(2, '0');
-      const r = whData.days[k] || {};
-      const hrs = (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
-      if (hrs > 0 || r.w === 'yes' || r.ex || r.advAmt) filledDaysCount++;
-      totalH += hrs;
-      totalEx += parseFloat(r.ex) || 0;
-      totalAdv += parseFloat(r.advAmt) || 0;
-    }
-    const rate = parseFloat(whData.rate) || 0;
-    const cur = whData.cur || 'Kč';
-    const earn = totalH * rate + totalEx;
-    const rem = earn - totalAdv;
-    alert(
-      `Данни от Работни часове (${acc === 'venelin' ? 'Venelin' : 'Emilia'}):
-` +
-      `• Часове: ${totalH} ч
-` +
-      `• Ставка: ${rate} ${cur}/ч
-` +
-      `• Начислена сума: ${Math.round(earn)} ${cur}
-` +
-      `• Аванси: ${Math.round(totalAdv)} ${cur}
-` +
-      `• Остава: ${Math.round(rem)} ${cur}`
-    );
+    renderAll();
+    showToast('✅ Синхронизирано с таблото');
   };
 })();
 
+initDateSelectors();
+applyTranslations();
+if (state.cloud && state.cloud.dbUrl) pullFromCloud(false);
+renderAll();
 </script>
-
-<script>
-(function() {
-  // Pre-seed data extracted from attached `index (1).html` so the user does not have to re-enter it
-  const SEED_DEPTS = ['M Montáže', 'L Lakovna', 'V Vstrikovna', 'Headlamp housing', 'Logistics'];
-  ['venelin', 'emilia'].forEach(acc => {
-    const key = 'fin_kompas_workhours_' + acc;
-    try {
-      const existing = JSON.parse(localStorage.getItem(key) || 'null');
-      if (!existing || !existing.days) {
-        localStorage.setItem(key, JSON.stringify({
-          cur: 'Kč',
-          rate: '155',
-          dayHours: '8',
-          firm: 'Plakor Czech s.r.o.',
-          depts: SEED_DEPTS.slice(),
-          days: {},
-          weeks: {},
-          rent: {},
-          seededFrom: 'index (1).html'
-        }));
-      } else {
-        if (!existing.firm) existing.firm = 'Plakor Czech s.r.o.';
-        if (!existing.rate) existing.rate = '155';
-        if (!existing.dayHours) existing.dayHours = '8';
-        if (!Array.isArray(existing.depts) || !existing.depts.length) existing.depts = SEED_DEPTS.slice();
-        localStorage.setItem(key, JSON.stringify(existing));
-      }
-    } catch (e) {}
-  });
-})();
-
-  window.whAutofillMonthDays = function() {
-    const d = whGetData(whAcc);
-    d.days = d.days || {};
-    d.weeks = d.weeks || {};
-    if (!d.rate) d.rate = '155';
-    const y = whDate.getFullYear(), m = whDate.getMonth();
-    const dim = new Date(y, m + 1, 0).getDate();
-    const defH = d.dayHours || '8';
-
-    // Collect already filled day entries as fallback template if any exist
-    const filledKeys = Object.keys(d.days).filter(k => {
-      const item = d.days[k];
-      return item && (item.h || item.s || item.sec || item.ex || item.advAmt || item.w);
-    }).sort();
-    const lastFilled = filledKeys.length ? d.days[filledKeys[filledKeys.length - 1]] : null;
-
-    for (let day = 1; day <= dim; day++) {
-      const dt = new Date(y, m, day);
-      const dow = dt.getDay();
-      if (dow === 0 || dow === 6) continue;
-      const k = y + '-' + String(m+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
-      const existingRec = d.days[k];
-      const hasOwnData = existingRec && (
-        (existingRec.h !== undefined && existingRec.h !== '') ||
-        (existingRec.s !== undefined && existingRec.s !== '') ||
-        (existingRec.sec !== undefined && existingRec.sec !== '') ||
-        (existingRec.ex !== undefined && existingRec.ex !== '') ||
-        (existingRec.advAmt !== undefined && existingRec.advAmt !== '') ||
-        existingRec.w === 'no'
-      );
-      if (hasOwnData) {
-        if (!existingRec.w) existingRec.w = 'yes';
-        if (!existingRec.h && defH) existingRec.h = defH;
-        continue;
-      }
-
-      const recD = d.days[k] || (d.days[k] = {});
-      recD.w = 'yes';
-      const wkStart = new Date(y, m, day - ((dow + 6) % 7));
-      const wkKey = whYmd(wkStart);
-      const wkDef = d.weeks[wkKey] || {};
-      recD.h = recD.h || (lastFilled && lastFilled.h) || defH;
-      recD.s = recD.s || wkDef.s || (lastFilled && lastFilled.s) || '';
-      recD.sec = recD.sec || wkDef.sec || (lastFilled && lastFilled.sec) || '';
-    }
-    whSaveData(whAcc, d);
-    renderWorkHours();
-  };
-
-
-(function() {
-  function prevMonthYear(y, m) {
-    if (m === 0) return { y: y - 1, m: 11 };
-    return { y: y, m: m - 1 };
-  }
-
-  window.autofillSalaryFromPrevMonth = function() {
-    const yearEl = document.getElementById('selYear');
-    const monthEl = document.getElementById('selMonth');
-    const hoursEl = document.getElementById('salHours');
-    if (!yearEl || !monthEl || !hoursEl) return;
-
-    const payY = parseInt(yearEl.value);
-    const payM = parseInt(monthEl.value);
-    if (isNaN(payY) || isNaN(payM)) return;
-
-    const worked = prevMonthYear(payY, payM);
-    const workedPrefix = worked.y + '-' + String(worked.m + 1).padStart(2, '0') + '-';
-    const dim = new Date(worked.y, worked.m + 1, 0).getDate();
-
-    const activeUser = (typeof getActiveSalaryUser === 'function') ? getActiveSalaryUser() : null;
-    const accKey = (activeUser && activeUser.name && activeUser.name.toLowerCase().includes('emil')) ? 'emilia' : 'venelin';
-
-    let whHours = 0;
-    let whRate = '';
-    let whCur = 'Kč';
-    try {
-      const whData = JSON.parse(localStorage.getItem('fin_kompas_workhours_' + accKey) || 'null');
-      if (whData && whData.days) {
-        for (let d = 1; d <= dim; d++) {
-          const k = workedPrefix + String(d).padStart(2, '0');
-          const r = whData.days[k] || {};
-          whHours += (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
-        }
-        if (whData.rate) whRate = whData.rate;
-        if (whData.cur) whCur = whData.cur;
-      }
-    } catch (e) {}
-
-    const lagBanner = document.getElementById('salLagInfo');
-    const mNames = ['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
-    if (lagBanner) {
-      const payDayNote = (payM === 11) ? ' (напр. за ноември на 16 декември)' : (payM === 0 ? ' (напр. за декември през януари)' : '');
-      lagBanner.innerHTML =
-        `⏳ Месец на изплащане: <strong>${mNames[payM]} ${payY}</strong>${payDayNote} → взимат се часовете от <strong>1 месец назад (${mNames[worked.m]} ${worked.y})</strong>` +
-        (whHours > 0 ? ` (намерени <strong>${whHours} ч</strong> от Работни часове).` : '.');
-    }
-
-    if (whHours > 0 && (!hoursEl.value || parseFloat(hoursEl.value) === 0)) {
-      hoursEl.value = whHours;
-      const rateEl = document.getElementById('salHourlyRate');
-      if (rateEl && whRate && (!rateEl.value || parseFloat(rateEl.value) === 0)) {
-        rateEl.value = whRate;
-      }
-      const curCountryEl = document.getElementById('salCountry');
-      if (curCountryEl && whCur === '€') curCountryEl.value = 'BG';
-      if (typeof calcSalaryPreview === 'function') calcSalaryPreview();
-    }
-  };
-
-  const origOnDateChange = window.onDateChange;
-  window.onDateChange = function() {
-    if (typeof origOnDateChange === 'function') origOnDateChange();
-    setTimeout(autofillSalaryFromPrevMonth, 30);
-  };
-
-  const origSwitchTab2 = window.switchTab;
-  window.switchTab = function(tabName) {
-    if (typeof origSwitchTab2 === 'function') origSwitchTab2(tabName);
-    if (tabName === 'salary') setTimeout(autofillSalaryFromPrevMonth, 40);
-  };
-
-  document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(autofillSalaryFromPrevMonth, 120);
-  });
-})();
-
-
-(function() {
-  const DEFAULT_RTDB_URL = 'https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app';
-
-  function ensureCloudDefaults() {
-    if (typeof state !== 'undefined' && state) {
-      state.cloud = state.cloud || {};
-      if (!state.cloud.roomId) state.cloud.roomId = 'venko-emilia-2026';
-      if (!state.cloud.dbUrl) state.cloud.dbUrl = DEFAULT_RTDB_URL;
-      const urlInp = document.getElementById('cloudDbUrl');
-      const roomInp = document.getElementById('cloudRoomId');
-      if (urlInp && !urlInp.value) urlInp.value = state.cloud.dbUrl;
-      if (roomInp && !roomInp.value) roomInp.value = state.cloud.roomId;
-    }
-  }
-
-  function hasWorkHoursEntries(whObj) {
-    if (!whObj || typeof whObj !== 'object' || !whObj.days) return false;
-    return Object.keys(whObj.days).some(k => {
-      const r = whObj.days[k];
-      return r && (r.h || r.s || r.sec || r.ex || r.advAmt || r.w === 'no' || r.w === 'yes');
-    });
-  }
-
-  function getLocalWorkHoursWithMeta(acc) {
-    const k = 'fin_kompas_workhours_' + acc;
-    const tsKey = 'shiftpay_wh_ts_' + acc;
-    let data = null;
-    try { data = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { data = null; }
-    let ts = parseInt(localStorage.getItem(tsKey) || '0', 10) || 0;
-    if (data && typeof data.updatedAt === 'number' && data.updatedAt > ts) {
-      ts = data.updatedAt;
-    }
-    return { data, updatedAt: ts, hasEntries: hasWorkHoursEntries(data) };
-  }
-
-  function setLocalWorkHoursWithMeta(acc, remoteObj) {
-    if (!remoteObj || !remoteObj.days) return false;
-    const k = 'fin_kompas_workhours_' + acc;
-    const tsKey = 'shiftpay_wh_ts_' + acc;
-    const ts = remoteObj.updatedAt || Date.now();
-    const copy = { ...remoteObj, updatedAt: ts };
-    const newStr = JSON.stringify(copy);
-    const oldStr = localStorage.getItem(k);
-    localStorage.setItem(tsKey, String(ts));
-    if (oldStr !== newStr) {
-      localStorage.setItem(k, newStr);
-      return true;
-    }
-    return false;
-  }
-
-  function getLocalFinanceWithMeta() {
-    const ts = parseInt(localStorage.getItem('shiftpay_fin_ts') || '0', 10) || 0;
-    return { data: (typeof state !== 'undefined') ? state : null, updatedAt: ts };
-  }
-
-  async function syncSingleWorkHoursAccount(dbUrl, roomId, acc) {
-    const endpoint = `${dbUrl}/shiftpay_pro_full/${encodeURIComponent(roomId)}/workhours_${acc}.json`;
-    const localMeta = getLocalWorkHoursWithMeta(acc);
-    let remoteObj = null;
-    try {
-      const res = await fetch(endpoint);
-      if (res.ok) remoteObj = await res.json();
-    } catch (e) {
-      return { changed: false, ok: false };
-    }
-
-    const remoteTs = (remoteObj && typeof remoteObj.updatedAt === 'number') ? remoteObj.updatedAt : 0;
-    const remoteHasEntries = hasWorkHoursEntries(remoteObj);
-
-    // Pull if remote is newer (or local is empty while remote has entries)
-    if (remoteObj && remoteObj.days && (remoteTs > localMeta.updatedAt || (!localMeta.hasEntries && remoteHasEntries))) {
-      const changed = setLocalWorkHoursWithMeta(acc, remoteObj);
-      return { changed, ok: true };
-    }
-
-    // Push ONLY this account's own data if local is newer and has data (never touches the other person's account!)
-    if (localMeta.data && localMeta.updatedAt > remoteTs && (localMeta.hasEntries || remoteTs > 0)) {
-      const payload = { ...localMeta.data, accountOwner: acc, updatedAt: localMeta.updatedAt };
-      await fetch(endpoint, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    }
-
-    return { changed: false, ok: true };
-  }
-
-  async function syncFinanceStateOnly(dbUrl, roomId) {
-    const endpoint = `${dbUrl}/shiftpay_pro_full/${encodeURIComponent(roomId)}/finance_state.json`;
-    const localFin = getLocalFinanceWithMeta();
-    let remoteFin = null;
-    try {
-      const res = await fetch(endpoint);
-      if (res.ok) remoteFin = await res.json();
-    } catch (e) {
-      return { changed: false, ok: false };
-    }
-
-    const remoteTs = (remoteFin && typeof remoteFin.updatedAt === 'number') ? remoteFin.updatedAt : 0;
-    if (remoteFin && remoteFin.state && remoteTs > localFin.updatedAt && typeof state !== 'undefined') {
-      const keepCloud = state.cloud;
-      const keepActiveUser = state.activeUserId;
-      state = { ...state, ...remoteFin.state, cloud: keepCloud, activeUserId: keepActiveUser };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      localStorage.setItem('shiftpay_fin_ts', String(remoteTs));
-      return { changed: true, ok: true };
-    }
-
-    if (localFin.data && localFin.updatedAt > remoteTs) {
-      const { activeUserId, ...sharedState } = localFin.data;
-      await fetch(endpoint, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ updatedAt: localFin.updatedAt, state: sharedState })
-      });
-    }
-
-    return { changed: false, ok: true };
-  }
-
-  window.syncAllPhonesNow = async function(silent = true) {
-    ensureCloudDefaults();
-    const dbUrl = (state && state.cloud && state.cloud.dbUrl) ? state.cloud.dbUrl.replace(/\/+$/, '') : DEFAULT_RTDB_URL;
-    const roomId = (state && state.cloud && state.cloud.roomId) ? state.cloud.roomId : 'venko-emilia-2026';
-    if (!dbUrl) return;
-
-    const statusEl = document.getElementById('cloudStatus');
-
-    try {
-      const [resVen, resEmi, resFin] = await Promise.all([
-        syncSingleWorkHoursAccount(dbUrl, roomId, 'venelin'),
-        syncSingleWorkHoursAccount(dbUrl, roomId, 'emilia'),
-        syncFinanceStateOnly(dbUrl, roomId)
-      ]);
-
-      if (resVen.changed || resEmi.changed || resFin.changed) {
-        if (typeof applyTranslations === 'function') applyTranslations();
-        if (typeof renderAll === 'function') renderAll();
-        if (typeof renderWorkHours === 'function') renderWorkHours();
-      }
-
-      if (resVen.ok || resEmi.ok || resFin.ok) {
-        if (statusEl) { statusEl.textContent = 'Индивидуален синхрон активен'; statusEl.style.color = '#4ade80'; }
-        if (!silent && typeof showToast === 'function') showToast('☁️ Профилите са синхронизирани поотделно');
-      } else {
-        if (statusEl) { statusEl.textContent = '☁️ Облачен синхрон • Офлайн кеш'; statusEl.style.color = '#38bdf8'; }
-      }
-    } catch (e) {
-      if (statusEl) { statusEl.textContent = '☁️ Облачен синхрон • Офлайн кеш'; statusEl.style.color = '#38bdf8'; }
-    }
-  };
-
-  // Hook into saveState & whSaveData so each account updates ONLY its own timestamp and node
-  const origSaveState = window.saveState;
-  window.saveState = function(skipCloud) {
-    if (typeof origSaveState === 'function') origSaveState(skipCloud);
-    if (!skipCloud) {
-      localStorage.setItem('shiftpay_fin_ts', String(Date.now()));
-      clearTimeout(window._autoSyncPushTimer);
-      window._autoSyncPushTimer = setTimeout(() => window.syncAllPhonesNow(true), 600);
-    }
-  };
-
-  const origWhSaveData = window.whSaveData;
-  if (typeof origWhSaveData === 'function') {
-    window.whSaveData = function(acc, d) {
-      const ts = Date.now();
-      if (d && typeof d === 'object') d.updatedAt = ts;
-      localStorage.setItem('shiftpay_wh_ts_' + acc, String(ts));
-      origWhSaveData(acc, d);
-      clearTimeout(window._autoSyncPushTimer);
-      window._autoSyncPushTimer = setTimeout(() => window.syncAllPhonesNow(true), 600);
-    };
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    ensureCloudDefaults();
-    setTimeout(() => window.syncAllPhonesNow(true), 400);
-    setInterval(() => window.syncAllPhonesNow(true), 15000);
-  });
-})();
-
-
-(function() {
-  window.useNewFirebaseDatabase = async function(newDbUrl, newRoomId) {
-    const cleanUrl = (newDbUrl || '').trim().replace(/\/+$/, '');
-    const cleanRoom = (newRoomId || 'shiftpay-pro-db-2026').trim() || 'shiftpay-pro-db-2026';
-    if (!cleanUrl) return;
-    if (typeof state !== 'undefined' && state) {
-      state.cloud = state.cloud || {};
-      state.cloud.dbUrl = cleanUrl;
-      state.cloud.roomId = cleanRoom;
-      const urlInp = document.getElementById('cloudDbUrl');
-      const roomInp = document.getElementById('cloudRoomId');
-      if (urlInp) urlInp.value = cleanUrl;
-      if (roomInp) roomInp.value = cleanRoom;
-      if (typeof saveState === 'function') saveState(true);
-    }
-    if (typeof window.syncAllPhonesNow === 'function') {
-      await window.syncAllPhonesNow(false);
-    }
-  };
-})();
-
-
-(function() {
-  window.applyCustomFirebaseDb = async function(dbUrl, roomId) {
-    const cleanUrl = (dbUrl || '').trim().replace(/\/+$/, '');
-    const cleanRoom = (roomId || 'venko-emilia-2026').trim() || 'venko-emilia-2026';
-    if (!cleanUrl) return;
-    if (typeof state !== 'undefined' && state) {
-      state.cloud = state.cloud || {};
-      state.cloud.dbUrl = cleanUrl;
-      state.cloud.roomId = cleanRoom;
-      ['cloudDbUrl', 'fbDbUrl'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = cleanUrl;
-      });
-      ['cloudRoomId', 'fbRoomId'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = cleanRoom;
-      });
-      if (typeof saveState === 'function') saveState(true);
-    }
-    if (typeof window.syncAllPhonesNow === 'function') {
-      await window.syncAllPhonesNow(false);
-    }
-  };
-})();
-
-</script>
-
 </body>
 </html>
