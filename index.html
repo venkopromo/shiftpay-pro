@@ -284,6 +284,23 @@ function safeRenderChart(ctx, cfg) {
 
   <!-- TAB 1: DASHBOARD -->
   <section id="tab-dashboard" class="tab-pane active">
+    <div class="card" style="background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(99,102,241,0.16),rgba(16,185,129,0.12));border:1px solid rgba(56,189,248,0.35);padding:18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:6px;">🧭 Finanční Kompas Pro • v5</span>
+          <h2 style="margin:0 0 6px;font-size:20px;font-weight:800;" id="welcomeHeading">Добре дошли във Финансов Компас Pro</h2>
+          <p class="hint" style="margin:0;color:#cbd5e1;" id="welcomeSub">Личен и семеен бюджет, заплати и смени, цели и прогнози до 2050 г. — на български и чешки.</p>
+          <div style="margin-top:8px;font-size:12px;color:#e2e8f0;">
+            Създадено от <strong>Venelin Kolev</strong> • <a href="mailto:venelinkolev7@gmail.com" style="color:#38bdf8;text-decoration:none;">venelinkolev7@gmail.com</a>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn-primary" onclick="switchTab('transactions')">➕ Ново движение</button>
+          <button class="btn-sm" onclick="switchTab('salary')">💼 Заплата</button>
+          <button class="btn-sm" onclick="openUserModal()">👤 + Потребител</button>
+        </div>
+      </div>
+    </div>
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label" data-t="totalIncome">Celkové Příjmy</div>
@@ -422,9 +439,12 @@ function safeRenderChart(ctx, cfg) {
     </div>
 
     <div class="card">
-      <div class="card-header">
+      <div class="card-header" style="flex-wrap:wrap;">
         <h3 class="card-title" data-t="allRecords">📋 Všechny záznamy za období</h3>
-        <input type="text" id="txSearch" oninput="renderTransactionsList()" placeholder="🔍 Hledat..." style="max-width:190px;" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="txSearch" oninput="renderTransactionsList()" placeholder="🔍 Hledat..." style="max-width:170px;" />
+          <button type="button" class="btn-red" onclick="deleteAllFilteredTransactions()">🗑️ Изтрий всички</button>
+        </div>
       </div>
       <div id="allTxList"></div>
     </div>
@@ -457,8 +477,16 @@ function safeRenderChart(ctx, cfg) {
         <div class="field">
           <label data-t="payMode">Způsob odměňování</label>
           <select id="salPayMode" onchange="togglePayModeUI()">
-            <option value="hourly" data-t="hourlyOpt">Hodinová mzda (Kč/hod)</option>
+            <option value="net_hourly" data-t="netHourlyOpt">Čistá hodinová mzda (Neto / hod)</option>
+            <option value="hourly" data-t="hourlyOpt">Hrubá hodinová mzda (Brutto / hod)</option>
             <option value="monthly" data-t="monthlyOpt">Fixní hrubá měsíční mzda</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-t="grossByLawLabel">Изчисляване на бруто по закона</label>
+          <select id="salCalcGrossByLaw" onchange="calcSalaryPreview()">
+            <option value="yes" data-t="lawYes">Да — изчисли бруто според закона</option>
+            <option value="no" data-t="lawNo">Не — само чисто нето (без бруто)</option>
           </select>
         </div>
 
@@ -664,6 +692,11 @@ function safeRenderChart(ctx, cfg) {
       </div>
     </div>
   </section>
+
+  <footer style="margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(15,23,42,0.75);border:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);">
+    <div>Създадено от <strong style="color:#f1f5f9;">Venelin Kolev</strong></div>
+    <div>Имейл за контакт: <a href="mailto:venelinkolev7@gmail.com" style="color:#38bdf8;text-decoration:none;">venelinkolev7@gmail.com</a></div>
+  </footer>
 </main>
 
 <!-- BOTTOM NAVIGATION -->
@@ -893,7 +926,7 @@ const I18N = {
     today: 'Dnes',
     rollover: 'Převod zůstatku',
     allHousehold: 'Společně (Domácnost)',
-    usersBtn: '⚙️ Uživatelé',
+    usersBtn: 'Uživatelé / + Přidat',
     totalIncome: 'Celkové Příjmy',
     inclSalary: 'vč. čisté mzdy',
     totalExpense: 'Celkové Výdaje',
@@ -945,7 +978,11 @@ const I18N = {
     countryTax: 'Země (Daňový systém)',
     contractType: 'Typ smlouvy',
     payMode: 'Způsob odměňování',
-    hourlyOpt: 'Hodinová mzda (na hodinu)',
+    netHourlyOpt: 'Čistá hodinová mzda (Neto / hod)',
+    hourlyOpt: 'Hrubá hodinová mzda (Brutto / hod)',
+    grossByLawLabel: 'Výpočet hrubého podle zákona',
+    lawYes: 'Ano — vypočítat hrubé podle zákona',
+    lawNo: 'Ne — pouze čisté (bez hrubého)',
     monthlyOpt: 'Fixní hrubá měsíční mzda',
     workedHours: 'Odpracované hodiny (základ)',
     quickHours: 'Rychlé směny / hodiny',
@@ -1007,7 +1044,7 @@ const I18N = {
     today: 'Днес',
     rollover: 'Пренос на остатък',
     allHousehold: 'Общо (Домакинство)',
-    usersBtn: '⚙️ Потребители',
+    usersBtn: 'Потребители / + Добави',
     totalIncome: 'Общо Приходи',
     inclSalary: 'вкл. нето заплата',
     totalExpense: 'Общо Разходи',
@@ -1059,7 +1096,11 @@ const I18N = {
     countryTax: 'Държава (Данъчна система)',
     contractType: 'Тип договор',
     payMode: 'Начин на плащане',
-    hourlyOpt: 'Почасово (на час)',
+    netHourlyOpt: 'Нетна ставка на час (Нето / ч)',
+    hourlyOpt: 'Брутна ставка на час (Бруто / ч)',
+    grossByLawLabel: 'Изчисляване на бруто по закона',
+    lawYes: 'Да — изчисли бруто според закона',
+    lawNo: 'Не — само чисто нето (без бруто)',
     monthlyOpt: 'Фиксирана месечна брутна',
     workedHours: 'Отработени часове (основни)',
     quickHours: 'Бързи смени / часове',
@@ -1153,7 +1194,7 @@ const DEFAULT_STATE = {
   ],
   salaries: {
     'u1_2026-11': {
-      country: 'CZ', contract: 'HPP', payMode: 'hourly',
+      country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes',
       hourlyRate: 185, monthlyGross: 32000, hours: 168,
       nightHours: 32, weekendHours: 16, overtimeHours: 8,
       bonus: 2500, mealVoucher: 1800, taxDiscount: 2570,
@@ -1162,7 +1203,7 @@ const DEFAULT_STATE = {
       ]
     },
     'u2_2026-11': {
-      country: 'CZ', contract: 'HPP', payMode: 'hourly',
+      country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes',
       hourlyRate: 175, monthlyGross: 29500, hours: 160,
       nightHours: 24, weekendHours: 8, overtimeHours: 0,
       bonus: 2000, mealVoucher: 1600, taxDiscount: 2570,
@@ -1362,7 +1403,7 @@ function renderUsersBar() {
       <span class="user-dot" style="background:${u.color}"></span> ${u.name}
     </button>`;
   });
-  html += `<button class="user-chip" onclick="openUserModal()">${t('usersBtn')}</button>`;
+  html += `<button class="user-chip" onclick="openUserModal()">+ ${t('usersBtn')}</button>`;
   bar.innerHTML = html;
 
   const txUser = document.getElementById('txUser');
@@ -1439,6 +1480,16 @@ function getActiveSalaryUser() {
   return state.users[0];
 }
 
+function getPrevMonthYM(year, monthIdx) {
+  let y = year;
+  let m = monthIdx - 1;
+  if (m < 0) {
+    m = 11;
+    y -= 1;
+  }
+  return { year: y, monthIdx: m };
+}
+
 function getSalaryKey(userId, year, monthIdx) {
   return `${userId}_${year}-${String(monthIdx + 1).padStart(2, '0')}`;
 }
@@ -1455,65 +1506,124 @@ function getOrCreateSalaryRecord(userId, year, monthIdx) {
     }
   }
   return {
-    country: 'CZ', contract: 'HPP', payMode: 'hourly',
-    hourlyRate: 185, monthlyGross: 32000, hours: 168,
+    country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes',
+    hourlyRate: 150, monthlyGross: 32000, hours: 168,
     nightHours: 0, weekendHours: 0, overtimeHours: 0,
     bonus: 0, mealVoucher: 0, taxDiscount: 2570,
     advances: []
   };
 }
 
-function computeSalaryNumbers(rec) {
-  const baseHours = Number(rec.hours) || 0;
-  const hourly = rec.payMode === 'hourly'
-    ? (Number(rec.hourlyRate) || 0)
-    : (baseHours > 0 ? (Number(rec.monthlyGross) || 0) / baseHours : 0);
-
-  const baseGross = rec.payMode === 'hourly' ? hourly * baseHours : (Number(rec.monthlyGross) || 0);
-  const nightExtra = (Number(rec.nightHours) || 0) * hourly * 0.10;
-  const weekendExtra = (Number(rec.weekendHours) || 0) * hourly * 0.10;
-  const overtimeExtra = (Number(rec.overtimeHours) || 0) * hourly * 0.25;
-  const bonus = Number(rec.bonus) || 0;
-  const mealVoucher = Number(rec.mealVoucher) || 0;
-
-  const totalGross = baseGross + nightExtra + weekendExtra + overtimeExtra + bonus;
-  let social = 0, health = 0, tax = 0, net = 0, cur = rec.country === 'CZ' ? 'CZK' : 'EUR';
-
+function calcNetFromGross(gross, rec) {
+  let social = 0, health = 0, tax = 0;
   if (rec.country === 'CZ') {
     if (rec.contract === 'HPP') {
-      social = Math.round(totalGross * 0.071);
-      health = Math.round(totalGross * 0.045);
-      const rawTax = Math.ceil(totalGross / 100) * 100 * 0.15;
+      social = Math.round(gross * 0.071);
+      health = Math.round(gross * 0.045);
+      const rawTax = Math.ceil(gross / 100) * 100 * 0.15;
       tax = Math.max(0, Math.round(rawTax - (Number(rec.taxDiscount) || 0)));
     } else {
-      if (totalGross > 11500) {
-        social = Math.round(totalGross * 0.071);
-        health = Math.round(totalGross * 0.045);
+      if (gross > 11500) {
+        social = Math.round(gross * 0.071);
+        health = Math.round(gross * 0.045);
       }
-      const rawTax = Math.round(totalGross * 0.15);
+      const rawTax = Math.round(gross * 0.15);
       tax = Math.max(0, rawTax - (Number(rec.taxDiscount) || 0));
     }
-    net = totalGross - social - health - tax + mealVoucher;
+    return { netBeforeMeal: gross - social - health - tax, social, health, tax };
   } else {
     const maxInsBase = 2111.64;
-    const insBase = Math.min(totalGross, maxInsBase);
+    const insBase = Math.min(gross, maxInsBase);
     social = rec.contract === 'HPP' ? insBase * 0.1378 : insBase * 0.0978;
-    const taxBase = Math.max(0, totalGross - social - (Number(rec.taxDiscount) || 0));
+    const taxBase = Math.max(0, gross - social - (Number(rec.taxDiscount) || 0));
     tax = taxBase * 0.10;
-    net = totalGross - social - tax + mealVoucher;
+    return { netBeforeMeal: gross - social - tax, social, health: 0, tax };
+  }
+}
+
+function solveGrossFromTargetNet(targetNetBeforeMeal, rec) {
+  if (targetNetBeforeMeal <= 0) return 0;
+  let lo = targetNetBeforeMeal * 0.8;
+  let hi = targetNetBeforeMeal * 2.2 + 5000;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    const n = calcNetFromGross(mid, rec).netBeforeMeal;
+    if (n < targetNetBeforeMeal) lo = mid;
+    else hi = mid;
+  }
+  return Math.round(((lo + hi) / 2) * 100) / 100;
+}
+
+function computeSalaryNumbers(rec) {
+  const baseHours = Number(rec.hours) || 0;
+  const rateInput = Number(rec.hourlyRate) || 0;
+  const bonus = Number(rec.bonus) || 0;
+  const mealVoucher = Number(rec.mealVoucher) || 0;
+  const calcByLaw = (rec.calcGrossByLaw || 'yes') === 'yes';
+  const cur = rec.country === 'CZ' ? 'CZK' : 'EUR';
+
+  let totalGross = 0, social = 0, health = 0, tax = 0, net = 0;
+
+  if (rec.payMode === 'net_hourly') {
+    const baseNet = rateInput * baseHours;
+    const nightNet = (Number(rec.nightHours) || 0) * rateInput * 0.10;
+    const weekendNet = (Number(rec.weekendHours) || 0) * rateInput * 0.10;
+    const overtimeNet = (Number(rec.overtimeHours) || 0) * rateInput * 0.25;
+    const targetNetBeforeMeal = baseNet + nightNet + weekendNet + overtimeNet;
+
+    if (calcByLaw) {
+      totalGross = solveGrossFromTargetNet(targetNetBeforeMeal, rec) + bonus;
+      const bd = calcNetFromGross(totalGross, rec);
+      social = bd.social;
+      health = bd.health;
+      tax = bd.tax;
+      net = bd.netBeforeMeal + mealVoucher;
+    } else {
+      totalGross = 0;
+      social = 0;
+      health = 0;
+      tax = 0;
+      net = targetNetBeforeMeal + bonus + mealVoucher;
+    }
+  } else {
+    const hourly = rec.payMode === 'hourly'
+      ? rateInput
+      : (baseHours > 0 ? (Number(rec.monthlyGross) || 0) / baseHours : 0);
+    const baseGross = rec.payMode === 'hourly' ? hourly * baseHours : (Number(rec.monthlyGross) || 0);
+    const nightExtra = (Number(rec.nightHours) || 0) * hourly * 0.10;
+    const weekendExtra = (Number(rec.weekendHours) || 0) * hourly * 0.10;
+    const overtimeExtra = (Number(rec.overtimeHours) || 0) * hourly * 0.25;
+    totalGross = baseGross + nightExtra + weekendExtra + overtimeExtra + bonus;
+
+    if (calcByLaw) {
+      const bd = calcNetFromGross(totalGross, rec);
+      social = bd.social;
+      health = bd.health;
+      tax = bd.tax;
+      net = bd.netBeforeMeal + mealVoucher;
+    } else {
+      social = 0;
+      health = 0;
+      tax = 0;
+      net = totalGross + mealVoucher;
+    }
   }
 
-  const advancesSum = (rec.advances || []).reduce((acc, a) => {
+  const advancesList = rec.advances || [];
+  const advancesSum = advancesList.reduce((acc, a) => {
     const aCur = a.currency || cur;
     if (aCur === cur) return acc + Number(a.amount);
     if (aCur === 'EUR' && cur === 'CZK') return acc + Number(a.amount) * state.rate;
     return acc + Number(a.amount) / state.rate;
   }, 0);
+  const advanceNotesText = advancesList
+    .map(a => `${a.note || (state.lang === 'BG' ? 'Аванс' : 'Záloha')} (${a.date || ''}: ${a.amount} ${a.currency || cur})`)
+    .join(', ');
 
   return {
-    cur, totalGross, social, health, tax, mealVoucher,
+    cur, totalGross, social, health, tax, mealVoucher, calcByLaw,
     deductions: social + health + tax,
-    net, advancesSum, remaining: net - advancesSum
+    net, advancesSum, advancesList, advanceNotesText, remaining: net - advancesSum
   };
 }
 
@@ -1527,7 +1637,8 @@ function loadSalaryUIForCurrentSelection() {
   const rec = getOrCreateSalaryRecord(user.id, y, m);
   document.getElementById('salCountry').value = rec.country;
   document.getElementById('salContract').value = rec.contract;
-  document.getElementById('salPayMode').value = rec.payMode;
+  document.getElementById('salPayMode').value = rec.payMode || 'net_hourly';
+  document.getElementById('salCalcGrossByLaw').value = rec.calcGrossByLaw || 'yes';
   document.getElementById('salHourlyRate').value = rec.hourlyRate;
   document.getElementById('salMonthlyGross').value = rec.monthlyGross;
   document.getElementById('salHours').value = rec.hours;
@@ -1554,9 +1665,10 @@ function onCountryChange() {
 function updateSalaryLabels() {
   const c = document.getElementById('salCountry').value;
   const unit = c === 'CZ' ? 'Kč' : '€';
-  document.getElementById('hourlyRateLabel').textContent = state.lang === 'CZ'
-    ? `Hrubá hodinová sazba (${unit}/hod)`
-    : `Брутна ставка на час (${unit}/ч)`;
+  const isNetHourly = document.getElementById('salPayMode').value === 'net_hourly';
+  document.getElementById('hourlyRateLabel').textContent = isNetHourly
+    ? (state.lang === 'CZ' ? `Čistá hodinová sazba (${unit}/hod)` : `Нетна ставка на час (${unit}/ч)`)
+    : (state.lang === 'CZ' ? `Hrubá hodinová sazba (${unit}/hod)` : `Брутна ставка на час (${unit}/ч)`);
   document.getElementById('monthlyGrossLabel').textContent = state.lang === 'CZ'
     ? `Hrubá měsíční mzda (${unit})`
     : `Месечна брутна заплата (${unit})`;
@@ -1564,8 +1676,9 @@ function updateSalaryLabels() {
 
 function togglePayModeUI(recalc = true) {
   const mode = document.getElementById('salPayMode').value;
-  document.getElementById('hourlyRateWrap').style.display = mode === 'hourly' ? 'flex' : 'none';
+  document.getElementById('hourlyRateWrap').style.display = (mode === 'hourly' || mode === 'net_hourly') ? 'flex' : 'none';
   document.getElementById('monthlyGrossWrap').style.display = mode === 'monthly' ? 'flex' : 'none';
+  updateSalaryLabels();
   if (recalc) calcSalaryPreview();
 }
 
@@ -1589,6 +1702,7 @@ function readSalaryFromForm() {
     country: document.getElementById('salCountry').value,
     contract: document.getElementById('salContract').value,
     payMode: document.getElementById('salPayMode').value,
+    calcGrossByLaw: document.getElementById('salCalcGrossByLaw').value,
     hourlyRate: Number(document.getElementById('salHourlyRate').value) || 0,
     monthlyGross: Number(document.getElementById('salMonthlyGross').value) || 0,
     hours: Number(document.getElementById('salHours').value) || 0,
@@ -1607,10 +1721,23 @@ function calcSalaryPreview() {
   const res = computeSalaryNumbers(rec);
   const f = (v) => res.cur === 'CZK' ? Math.round(v).toLocaleString('cs-CZ') + ' Kč' : v.toFixed(2) + ' €';
 
-  document.getElementById('resGross').textContent = f(res.totalGross);
-  document.getElementById('resDeductions').textContent = '-' + f(res.deductions);
+  const yCur = parseInt(document.getElementById('selYear').value);
+  const mCur = parseInt(document.getElementById('selMonth').value);
+  let payY = yCur, payM = mCur + 1;
+  if (payM > 11) { payM = 0; payY += 1; }
+  const payMonthName = `${t('months')[payM]} ${payY}`;
+  const lagNote = state.lang === 'BG'
+    ? ` • Изплащане с 1 месец назад (за ${t('months')[mCur]} ${yCur} се получава през ${payMonthName}) • Аванси: ${res.advanceNotesText || 'няма'}`
+    : ` • Výplata o měsíc později (za ${t('months')[mCur]} ${yCur} se vyplácí v ${payMonthName}) • Zálohy: ${res.advanceNotesText || 'žádné'}`;
+
+  document.getElementById('resGross').textContent = res.calcByLaw ? f(res.totalGross) : '—';
+  document.getElementById('resDeductions').textContent = res.calcByLaw ? ('-' + f(res.deductions)) : '—';
   document.getElementById('resNet').textContent = f(res.net);
   document.getElementById('resRemaining').textContent = f(res.remaining);
+  setTimeout(() => {
+    const el = document.getElementById('salBreakdownText');
+    if (el && !el.textContent.includes(payMonthName)) el.textContent += lagNote;
+  }, 0);
 
   if (rec.country === 'CZ') {
     document.getElementById('salBreakdownText').textContent = state.lang === 'CZ'
@@ -1756,24 +1883,30 @@ function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
     }
   });
 
+  const prevYM = getPrevMonthYM(year, monthIdx);
   const targetUsers = userFilter === 'all' ? state.users : state.users.filter(u => u.id === userFilter);
   targetUsers.forEach(u => {
-    const key = getSalaryKey(u.id, year, monthIdx);
-    const rec = state.salaries[key];
+    const earnedKey = getSalaryKey(u.id, prevYM.year, prevYM.monthIdx);
+    const rec = state.salaries[earnedKey];
     if (rec) {
       const calc = computeSalaryNumbers(rec);
-      if (calc.net > 0) {
+      const payoutAmount = calc.remaining;
+      if (calc.net > 0 || calc.advancesSum > 0) {
+        const earnedLabel = `${t('months')[prevYM.monthIdx]} ${prevYM.year}`;
+        const advInfo = calc.advancesSum > 0
+          ? ` | ${state.lang === 'BG' ? 'Приспаднат аванс' : 'Odečtená záloha'}: -${Math.round(calc.advancesSum)} ${calc.cur}${calc.advanceNotesText ? ' (' + calc.advanceNotesText + ')' : ''}`
+          : '';
         items.push({
-          id: 'sal_' + key,
+          id: 'sal_' + earnedKey,
           userId: u.id,
           type: 'income',
           categoryId: 'c_sal',
-          amount: calc.net,
+          amount: payoutAmount,
           currency: calc.cur,
           virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-25`,
           day: 25,
           status: 'paid',
-          note: `${state.lang === 'CZ' ? 'Čistá mzda' : 'Нето заплата'} (${u.name} • ${rec.hours}h)`,
+          note: `${state.lang === 'BG' ? 'Заплата за' : 'Mzda za'} ${earnedLabel} (${u.name} • ${rec.hours}h)${advInfo}`,
           isSalary: true
         });
       }
@@ -2078,6 +2211,31 @@ function deleteTransaction(id) {
   state.transactions = state.transactions.filter(x => x.id !== id);
   saveState();
   renderAll();
+}
+
+function deleteAllFilteredTransactions() {
+  const year = parseInt(document.getElementById('selYear').value);
+  const month = parseInt(document.getElementById('selMonth').value);
+  const query = (document.getElementById('txSearch').value || '').toLowerCase();
+  const visibleItems = getMonthItems(year, month).filter(it => {
+    if (it.isSalary) return false;
+    if (!query) return true;
+    const cat = state.categories.find(c => c.id === it.categoryId);
+    return (it.note || '').toLowerCase().includes(query) || getCatName(cat).toLowerCase().includes(query);
+  });
+  if (!visibleItems.length) {
+    showToast(state.lang === 'BG' ? 'Няма записи за триене' : 'Žádné záznamy ke smazání');
+    return;
+  }
+  const msg = state.lang === 'BG'
+    ? `Сигурен ли си, че искаш да изтриеш всички ${visibleItems.length} показани движения?`
+    : `Opravdu chcete smazat všech ${visibleItems.length} zobrazených pohybů?`;
+  if (!confirm(msg)) return;
+  const idsToDelete = new Set(visibleItems.map(x => x.id));
+  state.transactions = state.transactions.filter(x => !idsToDelete.has(x.id));
+  saveState();
+  renderAll();
+  showToast(state.lang === 'BG' ? '🗑️ Изтрито' : '🗑️ Smazáno');
 }
 
 function renderTransactionsList() {
@@ -2577,7 +2735,7 @@ function exportCSV() {
   a.click();
 }
 
-async function clearAppCache() {
+async async function clearAppCache() {
   if ('serviceWorker' in navigator) {
     const regs = await navigator.serviceWorker.getRegistrations();
     for (let r of regs) await r.unregister();
