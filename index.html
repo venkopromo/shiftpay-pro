@@ -225,7 +225,7 @@ window.onerror = function(msg, url, line) {
 };
 function safeRenderChart(ctx, cfg) {
   if (typeof Chart === 'undefined' || !ctx) return null;
-  try { return safeRenderChart(ctx, cfg); } catch (e) { return null; }
+  try { return new Chart(ctx, cfg); } catch (e) { return null; }
 }
 </script>
 </head>
@@ -880,7 +880,7 @@ function safeRenderChart(ctx, cfg) {
 </div>
 
 <script>
-const STORAGE_KEY = 'finansov_kompas_pro_v3';
+const STORAGE_KEY = 'finansov_kompas_pro_v4';
 
 const I18N = {
   CZ: {
@@ -2570,8 +2570,7 @@ function exportCSV() {
   document.querySelectorAll('#forecastTableBody tr').forEach(tr => {
     rows.push(Array.from(tr.children).map(td => `"${td.textContent.trim()}"`));
   });
-  const blob = new Blob(['﻿' + rows.map(r => r.join(',')).join('
-')], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['﻿' + rows.map(r => r.join(',')).join('\\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'prognoza-2050.csv';
