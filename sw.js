@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shiftpay-pro-v5-21';
+const CACHE_NAME = 'shiftpay-pro-v5-22';
 const ASSETS = [
   './',
   './index.html',

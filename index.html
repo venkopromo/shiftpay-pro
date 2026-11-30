@@ -86,7 +86,7 @@
     .btn-red { background: var(--red-bg); border: 1px solid rgba(244,63,94,0.35); color: #fda4af; border-radius: 9px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
     .btn-edit { background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; border-radius: 9px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
 
-    .users-bar { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: none; }
+    .users-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0 6px; }
     .users-bar::-webkit-scrollbar { display: none; }
     .user-chip {
       flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
@@ -2121,30 +2121,82 @@ function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
 
   const prevYM = getPrevMonthYM(year, monthIdx);
   const targetUsers = userFilter === 'all' ? state.users : state.users.filter(u => u.id === userFilter);
+  const earnedPrefix = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}-`;
+  const earnedMonthKey = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}`;
+  const earnedDim = new Date(prevYM.year, prevYM.monthIdx + 1, 0).getDate();
+
   targetUsers.forEach(u => {
-    const earnedKey = getSalaryKey(u.id, prevYM.year, prevYM.monthIdx);
-    const rec = state.salaries[earnedKey];
-    if (rec) {
-      const calc = computeSalaryNumbers(rec);
-      const payoutAmount = calc.remaining;
-      if (calc.net > 0 || calc.advancesSum > 0) {
-        const earnedLabel = `${t('months')[prevYM.monthIdx]} ${prevYM.year}`;
-        const advInfo = calc.advancesSum > 0
-          ? ` | ${state.lang === 'BG' ? 'Приспаднат аванс' : 'Odečtená záloha'}: -${Math.round(calc.advancesSum)} ${calc.cur}${calc.advanceNotesText ? ' (' + calc.advanceNotesText + ')' : ''}`
+    const accKey = (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) ? 'emilia' : 'venelin';
+    let whData = null;
+    try { whData = JSON.parse(localStorage.getItem('fin_kompas_workhours_' + accKey) || 'null'); } catch (e) { whData = null; }
+
+    let totalH = 0, totalEx = 0, totalAdv = 0, hasWhEntries = false;
+    if (whData && whData.days) {
+      for (let d = 1; d <= earnedDim; d++) {
+        const k = earnedPrefix + String(d).padStart(2, '0');
+        const r = whData.days[k] || {};
+        const hrs = (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
+        const ex = parseFloat(r.ex) || 0;
+        const adv = parseFloat(r.advAmt) || 0;
+        if (hrs > 0 || ex > 0 || adv > 0 || r.w === 'yes') hasWhEntries = true;
+        totalH += hrs;
+        totalEx += ex;
+        totalAdv += adv;
+      }
+    }
+
+    const earnedLabel = `${t('months')[prevYM.monthIdx]} ${prevYM.year}`;
+    if (whData && hasWhEntries) {
+      const rate = parseFloat(whData.rate) || 0;
+      const curRaw = whData.cur || 'Kč';
+      const cur = curRaw === '€' ? 'EUR' : 'CZK';
+      const mr = (whData.rent && whData.rent[earnedMonthKey]) || {};
+      const rentAmt = parseFloat(mr.amt) || 0;
+      const carAmt = parseFloat(mr.car) || 0;
+      const earn = totalH * rate + totalEx;
+      const payoutAmount = Math.max(0, earn + carAmt - totalAdv - rentAmt);
+      if (earn > 0 || totalAdv > 0) {
+        const advInfo = totalAdv > 0
+          ? ` | ${state.lang === 'BG' ? 'Приспаднат аванс' : 'Odečtená záloha'}: -${Math.round(totalAdv)} ${curRaw}`
           : '';
         items.push({
-          id: 'sal_' + earnedKey,
+          id: 'sal_wh_' + accKey + '_' + earnedMonthKey,
           userId: u.id,
           type: 'income',
           categoryId: 'c_sal',
           amount: payoutAmount,
-          currency: calc.cur,
-          virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-25`,
-          day: 25,
+          currency: cur,
+          virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`,
+          day: 16,
           status: 'paid',
-          note: `${state.lang === 'BG' ? 'Заплата за' : 'Mzda za'} ${earnedLabel} (${u.name} • ${rec.hours}h)${advInfo}`,
+          note: `${state.lang === 'BG' ? 'Заплата от Работни часове за' : 'Mzda z výkazu za'} ${earnedLabel} (${u.name} • ${totalH}h)${advInfo}`,
           isSalary: true
         });
+      }
+    } else {
+      const earnedKey = getSalaryKey(u.id, prevYM.year, prevYM.monthIdx);
+      const rec = state.salaries[earnedKey];
+      if (rec) {
+        const calc = computeSalaryNumbers(rec);
+        const payoutAmount = calc.remaining;
+        if (calc.net > 0 || calc.advancesSum > 0) {
+          const advInfo = calc.advancesSum > 0
+            ? ` | ${state.lang === 'BG' ? 'Приспаднат аванс' : 'Odečtená záloha'}: -${Math.round(calc.advancesSum)} ${calc.cur}${calc.advanceNotesText ? ' (' + calc.advanceNotesText + ')' : ''}`
+            : '';
+          items.push({
+            id: 'sal_' + earnedKey,
+            userId: u.id,
+            type: 'income',
+            categoryId: 'c_sal',
+            amount: payoutAmount,
+            currency: calc.cur,
+            virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`,
+            day: 16,
+            status: 'paid',
+            note: `${state.lang === 'BG' ? 'Заплата за' : 'Mzda za'} ${earnedLabel} (${u.name} • ${rec.hours}h)${advInfo}`,
+            isSalary: true
+          });
+        }
       }
     }
   });
