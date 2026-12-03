@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShiftPay Pro — Планове и абонаменти</title>
+  <title data-pt="pageTitle">ShiftPay Pro — Планове и абонаменти</title>
   <style>
     :root { --bg:#070d19; --card:#11192d; --border:rgba(148,163,184,0.18); --text:#f1f5f9; --muted:#94a3b8; --primary:#38bdf8; --green:#10b981; --amber:#f59e0b; }
     * { box-sizing:border-box; }
@@ -12,7 +12,6 @@
     .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; }
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; border:1px solid var(--border); background:var(--card); color:var(--text); padding:9px 14px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer; }
     .btn-primary { background:linear-gradient(135deg,#0ea5e9,#2563eb); border:0; color:#fff; }
-    .btn-green { background:linear-gradient(135deg,#10b981,#059669); border:0; color:#fff; }
     .btn-amber { background:linear-gradient(135deg,#f59e0b,#d97706); border:0; color:#070d19; }
     .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:18px; }
     .card { background:rgba(17,25,45,0.88); border:1px solid var(--border); border-radius:20px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
@@ -22,17 +21,33 @@
     .kv { background:#091021; border:1px solid var(--border); border-radius:14px; padding:14px; font-size:13px; line-height:1.7; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
     .pay-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    select { background:#0b1326; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:7px 10px; font-size:12px; font-weight:700; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div>
-      <h1 style="margin:0;font-size:22px;">💎 ShiftPay Pro — Планове и цени</h1>
-      <div style="color:var(--muted);font-size:13px;margin-top:4px;">Избери план за домакинство, екип или дългосрочно финансово планиране до 2050 г.</div>
+      <h1 style="margin:0;font-size:22px;" data-pt="heading">💎 ShiftPay Pro — Планове и цени</h1>
+      <div style="color:var(--muted);font-size:13px;margin-top:4px;" data-pt="sub">Достъпни цени за домакинства, семеен пазар и хладилник AI, заплати и прогнози до 2050 г.</div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn" href="./index.html">← Назад към приложението</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <select id="pLangSelect" onchange="setPricingLang(this.value)">
+        <option value="BG">🇧🇬 BG — Български</option>
+        <option value="CZ">🇨🇿 CZ — Čeština</option>
+        <option value="EN">🇬🇧 EN — English</option>
+        <option value="EN-US">🇺🇸 EN-US — American English</option>
+        <option value="PL">🇵🇱 PL — Polski</option>
+        <option value="DE">🇩🇪 DE — Deutsch</option>
+        <option value="FR">🇫🇷 FR — Français</option>
+        <option value="ES">🇪🇸 ES — Español</option>
+        <option value="HU">🇭🇺 HU — Magyar</option>
+        <option value="NL-BE">🇧🇪 NL-BE — Nederlands</option>
+        <option value="EL">🇬🇷 EL — Ελληνικά</option>
+        <option value="RO">🇷🇴 RO — Română</option>
+        <option value="IT">🇮🇹 IT — Italiano</option>
+      </select>
+      <a class="btn" href="./index.html" data-pt="backBtn">← Назад към приложението</a>
     </div>
   </div>
 
@@ -42,54 +57,168 @@
         <strong>STARTER</strong>
         <div class="price">0.00 €</div>
         <ul>
-          <li>✓ Табло, движения, заплати и работни часове</li>
-          <li>✓ 13 езика и валути (CZK, EUR, USD)</li>
-          <li>✓ Локално криптиране AES-256-GCM</li>
+          <li data-pt="f1">✓ Табло, движения, заплати и работни часове</li>
+          <li data-pt="f2">✓ Семеен пазар, хладилник и 13 езика</li>
+          <li data-pt="f3">✓ Локално криптиране AES-256-GCM</li>
         </ul>
       </div>
-      <a class="btn" href="./index.html">Отвори Starter</a>
+      <a class="btn" href="./index.html" data-pt="openStarter">Отвори Starter</a>
     </div>
 
     <div class="card featured">
       <div>
         <strong style="color:var(--primary);">PRO MONTHLY</strong>
-        <div class="price">9.90 € <span style="font-size:13px;color:var(--muted);font-weight:600;">/ месец</span></div>
+        <div class="price">3.99 € <span style="font-size:13px;color:var(--muted);font-weight:600;" data-pt="perMonth">/ месец</span></div>
         <ul>
-          <li>✓ Неограничени шаблони и категории</li>
-          <li>✓ Семеен Split, касички и прогнози до 2050 г.</li>
-          <li>✓ Облачна синхронизация + лицензен ключ</li>
+          <li data-pt="m1">✓ Достъпна месечна цена за цялото семейство</li>
+          <li data-pt="m2">✓ Семеен пазар, хладилник AI и идеи за вечеря</li>
+          <li data-pt="m3">✓ Облачна синхронизация + прогнози до 2050 г.</li>
         </ul>
       </div>
-      <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">Плати 9.90 € през Revolut / Карта</a>
+      <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" data-pt="payMonthly">Плати 3.99 € през Revolut / Карта</a>
     </div>
 
     <div class="card">
       <div>
         <strong style="color:var(--amber);">PRO LIFETIME</strong>
-        <div class="price">49.00 € <span style="font-size:13px;color:var(--muted);font-weight:600;">/ еднократно</span></div>
+        <div class="price">19.90 € <span style="font-size:13px;color:var(--muted);font-weight:600;" data-pt="oneTime">/ еднократно</span></div>
         <ul>
-          <li>✓ Доживотен лиценз без месечни такси</li>
-          <li>✓ Пълна поддръжка за двама потребители</li>
-          <li>✓ JSON/CSV архивиране и приоритетен ключ</li>
+          <li data-pt="l1">✓ Еднократна сносна цена без месечни такси</li>
+          <li data-pt="l2">✓ Пълна поддръжка за двама потребители</li>
+          <li data-pt="l3">✓ JSON/CSV архивиране и приоритетен ключ</li>
         </ul>
       </div>
-      <a class="btn btn-amber" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">Плати 49.00 € през Revolut / Карта</a>
+      <a class="btn btn-amber" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" data-pt="payLife">Плати 19.90 € през Revolut / Карта</a>
     </div>
   </div>
 
   <div class="card">
-    <strong style="font-size:15px;">💳 Сигурно онлайн плащане (без разкриване на IBAN и лични данни)</strong>
+    <strong style="font-size:15px;" data-pt="payBoxTitle">💳 Сигурно онлайн плащане (без разкриване на IBAN и лични данни)</strong>
     <div class="kv">
-      <div><strong>Revolut Pay &amp; Банкова карта:</strong> <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="color:#7dd3fc;">https://revolut.me/venelin4dm</a> (<span class="mono">@venelin4dm</span>)</div>
-      <div><strong>Поддържани карти и портфейли:</strong> Visa, Mastercard, Apple Pay, Google Pay, Revolut (дори без регистрация в Revolut)</div>
-      <div><strong>Контакт за активиране на лиценз:</strong> <a href="mailto:venelinkolev7@gmail.com" style="color:#7dd3fc;">venelinkolev7@gmail.com</a></div>
+      <div><strong data-pt="revLabel">Revolut Pay &amp; Банкова карта:</strong> <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="color:#7dd3fc;">https://revolut.me/venelin4dm</a> (<span class="mono">@venelin4dm</span>)</div>
+      <div><strong data-pt="cardsLabel">Поддържани карти и портфейли:</strong> Visa, Mastercard, Apple Pay, Google Pay, Revolut</div>
+      <div><strong data-pt="mailLabel">Контакт за активиране на лиценз:</strong> <a href="mailto:venelinkolev7@gmail.com" style="color:#7dd3fc;">venelinkolev7@gmail.com</a></div>
     </div>
     <div class="pay-row">
-      <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">⚡ Плати с Revolut или Карта (@venelin4dm)</a>
-      <button type="button" class="btn" style="opacity:0.75;" onclick="alert('Stripe бутонът е подготвен — добави Stripe Payment Link когато активираш акаунта.')">💳 Stripe (Скоро)</button>
-      <button type="button" class="btn" style="opacity:0.75;" onclick="alert('PayPal бутонът е подготвен — добави PayPal.me линка когато създадеш акаунт.')">🅿️ PayPal (Скоро)</button>
+      <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" data-pt="payNowBtn">⚡ Плати с Revolut или Карта (@venelin4dm)</a>
+      <button type="button" class="btn" style="opacity:0.75;" onclick="alert('Stripe — скоро')" data-pt="stripeBtn">💳 Stripe (Скоро)</button>
+      <button type="button" class="btn" style="opacity:0.75;" onclick="alert('PayPal — скоро')" data-pt="paypalBtn">🅿️ PayPal (Скоро)</button>
     </div>
   </div>
 </div>
+<script>
+const P_I18N = {
+  BG: {
+    pageTitle: 'ShiftPay Pro — Планове и абонаменти',
+    heading: '💎 ShiftPay Pro — Планове и цени',
+    sub: 'Достъпни цени за домакинства, семеен пазар и хладилник AI, заплати и прогнози до 2050 г.',
+    backBtn: '← Назад към приложението',
+    f1: '✓ Табло, движения, заплати и работни часове',
+    f2: '✓ Семеен пазар, хладилник и 13 езика',
+    f3: '✓ Локално криптиране AES-256-GCM',
+    openStarter: 'Отвори Starter',
+    perMonth: '/ месец',
+    m1: '✓ Достъпна месечна цена за цялото семейство',
+    m2: '✓ Семеен пазар, хладилник AI и идеи за вечеря',
+    m3: '✓ Облачна синхронизация + прогнози до 2050 г.',
+    payMonthly: 'Плати 3.99 € през Revolut / Карта',
+    oneTime: '/ еднократно',
+    l1: '✓ Еднократна сносна цена без месечни такси',
+    l2: '✓ Пълна поддръжка за двама потребители',
+    l3: '✓ JSON/CSV архивиране и приоритетен ключ',
+    payLife: 'Плати 19.90 € през Revolut / Карта',
+    payBoxTitle: '💳 Сигурно онлайн плащане (без разкриване на IBAN и лични данни)',
+    revLabel: 'Revolut Pay & Банкова карта:',
+    cardsLabel: 'Поддържани карти и портфейли:',
+    mailLabel: 'Контакт за активиране на лиценз:',
+    payNowBtn: '⚡ Плати с Revolut или Карта (@venelin4dm)',
+    stripeBtn: '💳 Stripe (Скоро)',
+    paypalBtn: '🅿️ PayPal (Скоро)'
+  },
+  CZ: {
+    pageTitle: 'ShiftPay Pro — Plány a předplatné',
+    heading: '💎 ShiftPay Pro — Plány a ceny',
+    sub: 'Dostupné ceny pro domácnosti, rodinný nákup a lednici AI, mzdy a prognózy do roku 2050.',
+    backBtn: '← Zpět do aplikace',
+    f1: '✓ Přehled, pohyby, mzdy a pracovní hodiny',
+    f2: '✓ Rodinný nákup, lednice a 13 jazyků',
+    f3: '✓ Lokální šifrování AES-256-GCM',
+    openStarter: 'Otevřít Starter',
+    perMonth: '/ měsíc',
+    m1: '✓ Přijatelná měsíční cena pro celou domácnost',
+    m2: '✓ Rodinný nákup, lednice AI a tipy na večeři',
+    m3: '✓ Cloudová synchronizace + prognózy do r. 2050',
+    payMonthly: 'Zaplatit 3.99 € přes Revolut / Kartu',
+    oneTime: '/ jednorázově',
+    l1: '✓ Jednorázová výhodná cena bez měsíčních poplatků',
+    l2: '✓ Plná podpora pro dva uživatele',
+    l3: '✓ Záloha JSON/CSV a prioritní klíč',
+    payLife: 'Zaplatit 19.90 € přes Revolut / Kartu',
+    payBoxTitle: '💳 Bezpečná online platba (bez zveřejnění IBAN a osobních údajů)',
+    revLabel: 'Revolut Pay & Platební karta:',
+    cardsLabel: 'Podporované karty a peněženky:',
+    mailLabel: 'Kontakt pro aktivaci licence:',
+    payNowBtn: '⚡ Zaplatit přes Revolut nebo Kartu (@venelin4dm)',
+    stripeBtn: '💳 Stripe (Brzy)',
+    paypalBtn: '🅿️ PayPal (Brzy)'
+  },
+  EN: {
+    pageTitle: 'ShiftPay Pro — Plans & Pricing',
+    heading: '💎 ShiftPay Pro — Plans & Pricing',
+    sub: 'Affordable pricing for households, family market & fridge AI, salaries, and projections to 2050.',
+    backBtn: '← Back to App',
+    f1: '✓ Dashboard, movements, salaries & work hours',
+    f2: '✓ Family market, fridge & 13 languages',
+    f3: '✓ Local AES-256-GCM encryption',
+    openStarter: 'Open Starter',
+    perMonth: '/ month',
+    m1: '✓ Budget-friendly monthly price for the household',
+    m2: '✓ Family market, fridge AI & dinner ideas',
+    m3: '✓ Cloud sync + projections to 2050',
+    payMonthly: 'Pay 3.99 € via Revolut / Card',
+    oneTime: '/ one-time',
+    l1: '✓ Fair one-time price with no recurring fees',
+    l2: '✓ Full support for two users',
+    l3: '✓ JSON/CSV backup & priority license key',
+    payLife: 'Pay 19.90 € via Revolut / Card',
+    payBoxTitle: '💳 Secure Online Payment (no IBAN or personal data exposed)',
+    revLabel: 'Revolut Pay & Bank Card:',
+    cardsLabel: 'Supported cards & wallets:',
+    mailLabel: 'License activation contact:',
+    payNowBtn: '⚡ Pay with Revolut or Card (@venelin4dm)',
+    stripeBtn: '💳 Stripe (Soon)',
+    paypalBtn: '🅿️ PayPal (Soon)'
+  }
+};
+function applyPricingLang(code) {
+  let lang = code || 'BG';
+  if (lang === 'EN-US') lang = 'EN';
+  const d = P_I18N[lang] || P_I18N.EN;
+  document.title = d.pageTitle;
+  document.querySelectorAll('[data-pt]').forEach(el => {
+    const k = el.getAttribute('data-pt');
+    if (d[k]) el.textContent = d[k];
+  });
+  const sel = document.getElementById('pLangSelect');
+  if (sel) sel.value = code;
+}
+function setPricingLang(code) {
+  try {
+    const raw = localStorage.getItem('finansov_kompas_pro_v4');
+    const st = raw ? JSON.parse(raw) : {};
+    st.lang = code;
+    localStorage.setItem('finansov_kompas_pro_v4', JSON.stringify(st));
+  } catch (e) {}
+  applyPricingLang(code);
+}
+(function() {
+  let initial = 'BG';
+  try {
+    const raw = localStorage.getItem('finansov_kompas_pro_v4');
+    if (raw) { const st = JSON.parse(raw); if (st && st.lang) initial = st.lang; }
+  } catch (e) {}
+  applyPricingLang(initial);
+})();
+</script>
 </body>
 </html>
