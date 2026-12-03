@@ -1,7 +1,7 @@
 {
   "name": "ShiftPay Pro",
   "short_name": "ShiftPay Pro",
-  "description": "Финансов компас, заплати, смени, работни часове и прогнози до 2050 г.",
+  "description": "ShiftPay Pro — Personal finance, work hours, salaries & projections to 2050.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
