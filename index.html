@@ -273,7 +273,6 @@
       border: 2px solid rgba(56, 189, 248, 0.55);
     }
 
-    /* Lock Screen */
     #lockScreen {
       position: fixed; inset: 0; z-index: 200;
       background: radial-gradient(900px 500px at 50% 0%, rgba(56, 189, 248, 0.18), rgba(7, 13, 25, 0.98) 70%);
@@ -401,6 +400,7 @@
       <button class="btn-sm" onclick="openSecurityModal()">🛡️ <span data-t="securityBtn">Сигурност</span></button>
       <button class="btn-sm" onclick="lockVaultNow()" title="Lock Vault">🔒</button>
       <button class="btn-sm" onclick="openCloudModal()">☁️ <span data-t="cloud">Cloud</span></button>
+      <button class="btn-sm" onclick="openPageInfoModal()" title="Page Info & Country Tax Rules">ℹ️ <span data-t="infoBtn">Инфо</span></button>
       <button class="btn-sm" onclick="openBackupModal()">💾</button>
       <button class="btn-sm" id="installBtn" style="display:none;" onclick="installPWA()">📲 <span data-t="install">Install</span></button>
     </div>
@@ -433,11 +433,6 @@
 
   <!-- TAB 1: DASHBOARD -->
   <section id="tab-dashboard" class="tab-pane active">
-    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
-      <h3 class="card-title" style="margin-bottom:6px;" data-t="dashInfoTitle">ℹ️ Как работи тази страница (Табло)</h3>
-      <p class="hint" style="margin:0;" data-t="dashInfoDesc">Показва общите ви заплати за предходния отработен месец и разходите за избрания месец, баланс и дневен лимит.</p>
-    </div>
-
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label" data-t="totalIncome">Общо Приходи</div>
@@ -510,10 +505,6 @@
 
   <!-- TAB 2: TRANSACTIONS -->
   <section id="tab-transactions" class="tab-pane">
-    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
-      <h3 class="card-title" style="margin-bottom:6px;" data-t="txInfoTitle">ℹ️ Как работи тази страница (Движения)</h3>
-      <p class="hint" style="margin:0;" data-t="txInfoDesc">Тук въвеждаш разходи и следиш заплатите от предходния месец.</p>
-    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" id="txFormTitle" data-t="addMoveTitle">➕ Добави приход или разход</h3>
@@ -594,10 +585,6 @@
 
   <!-- TAB 3: SALARY -->
   <section id="tab-salary" class="tab-pane">
-    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
-      <h3 class="card-title" style="margin-bottom:6px;" data-t="salInfoTitle">ℹ️ Как работи тази страница (Заплата)</h3>
-      <p class="hint" style="margin:0;" data-t="salInfoDesc">Изчислява заплатата за избрания отработен месец (изплаща се в следващия месец).</p>
-    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" data-t="salaryCalcTitle">💼 Калкулатор Заплата, Часове &amp; Аванси (2026)</h3>
@@ -740,10 +727,6 @@
 
   <!-- TAB 4: WORK HOURS -->
   <section id="tab-workhours" class="tab-pane">
-    <div class="wh-card" style="border-left:4px solid #38bdf8;">
-      <h3 style="margin:0 0 6px;" data-t="whInfoTitle">ℹ️ Как работи тази страница (Работни часове)</h3>
-      <p class="hint" style="margin:0;" data-t="whInfoDesc">Следи ежедневните и седмичните работни часове за Venko и Emilia, смени (1/2/3), участъци/отдели, часове на ден, почасова ставка и аванси.</p>
-    </div>
     <div class="wh-card">
       <div class="wh-bar">
         <div>
@@ -829,10 +812,6 @@
 
   <!-- TAB 5: OPTIMIZATION & SAVING POTS -->
   <section id="tab-optimization" class="tab-pane">
-    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
-      <h3 class="card-title" style="margin-bottom:6px;" data-t="optInfoTitle">ℹ️ Как работи тази страница (Цели и оптимизация)</h3>
-      <p class="hint" style="margin:0;" data-t="optInfoDesc">Помага да планираш спестовни касички и да оптимизираш разходите си по категории.</p>
-    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" data-t="potsTitle">🎯 Касички за цели (Saving Pots)</h3>
@@ -876,10 +855,6 @@
 
   <!-- TAB 6: FORECASTS TO 2050 -->
   <section id="tab-forecasts" class="tab-pane">
-    <div class="card" style="border-left:4px solid #38bdf8;margin-bottom:14px;">
-      <h3 class="card-title" style="margin-bottom:6px;" data-t="fcInfoTitle">ℹ️ Как работи тази страница (Прогнози до 2050)</h3>
-      <p class="hint" style="margin:0;" data-t="fcInfoDesc">Изчислява дългосрочна прогноза до 2050 г. и позволява експорт в CSV.</p>
-    </div>
     <div class="card">
       <div class="card-header">
         <h3 class="card-title" data-t="fcTitle">🔮 Прогнози и Натрупване до 2050 г.</h3>
@@ -951,7 +926,7 @@
       <div class="plan-card">
         <div>
           <span class="badge badge-blue">STARTER</span>
-          <div class="plan-price">0.00 € <small style="font-size:12px;color:var(--muted);">/ ${fmt(0, 'EUR')}</small></div>
+          <div class="plan-price">0.00 € <small style="font-size:12px;color:var(--muted);">/ FREE</small></div>
           <ul class="plan-list">
             <li>✓ Табло, движения, заплати и работни часове</li>
             <li>✓ 13 езика и мултивалута (CZK, EUR, USD)</li>
@@ -989,7 +964,6 @@
     </div>
 
     <div class="grid-2">
-      <!-- Revolut EUR QR & SEPA Details -->
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">📲 Revolut EUR — QR код и SEPA данни</h3>
@@ -1027,7 +1001,6 @@
         </p>
       </div>
 
-      <!-- License Request Form & Key Activation -->
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">📝 Форма за заявка за лиценз</h3>
@@ -1107,7 +1080,69 @@
   <button class="nav-btn" data-tab="plans" onclick="switchTab('plans')"><span class="ico">💎</span><span data-t="navPlans">Планове</span></button>
 </nav>
 
-<!-- SECURITY & ENCRYPTION MODAL -->
+<!-- PAGE INFO & COUNTRY TAX / RELIEF MODAL -->
+<div class="modal-backdrop" id="pageInfoModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="card-header">
+      <h3 class="card-title" id="infoModalHeading">ℹ️ Информация и данъчни правила</h3>
+      <button class="btn-sm" onclick="closeModal('pageInfoModal')">✖</button>
+    </div>
+
+    <div class="kv-box" style="margin-bottom:12px;border-left:4px solid var(--primary);">
+      <div style="font-weight:800;font-size:13px;margin-bottom:4px;" id="infoActivePageTitle"></div>
+      <div class="hint" id="infoActivePageDesc" style="margin:0;"></div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:12px;background:rgba(15,23,42,0.95);">
+      <div class="card-header" style="margin-bottom:8px;">
+        <strong style="font-size:13px;" id="taxPanelTitle">🏛️ Данъци, отстъпка и месечен праг по държава</strong>
+        <span class="badge badge-blue" id="taxCountryBadge">CZ</span>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:10px;">
+        <div class="field">
+          <label id="taxCountrySelectLabel">Държава / Данъчен профил</label>
+          <select id="taxProfileCountry" onchange="onTaxProfileCountryChange()">
+            <option value="CZ">🇨🇿 Česko (CZK)</option>
+            <option value="BG">🇧🇬 България / Europe (EUR)</option>
+            <option value="US">🇺🇸 USA (USD)</option>
+            <option value="DE">🇩🇪 Deutschland (EUR)</option>
+            <option value="PL">🇵🇱 Polska (PLN/EUR)</option>
+            <option value="FR">🇫🇷 France (EUR)</option>
+            <option value="ES">🇪🇸 España (EUR)</option>
+            <option value="HU">🇭🇺 Magyarország (HUF/EUR)</option>
+            <option value="NL-BE">🇧🇪 België / Nederland (EUR)</option>
+            <option value="EL">🇬🇷 Ελλάδα (EUR)</option>
+            <option value="RO">🇷🇴 România (RON/EUR)</option>
+            <option value="IT">🇮🇹 Italia (EUR)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label id="taxReliefAmtLabel">Месечна данъчна отстъпка / праг</label>
+          <input type="number" step="0.01" id="taxReliefAmountInput" oninput="onTaxReliefSettingsChange()" />
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;background:#091021;border:1px solid var(--border);cursor:pointer;margin-bottom:8px;">
+        <span style="font-size:12px;font-weight:700;" id="taxSwitchLabel">Прилагай данъчната отстъпка директно при изчисленията</span>
+        <input type="checkbox" id="taxApplySwitch" onchange="onTaxReliefSettingsChange()" style="width:18px;height:18px;" />
+      </label>
+
+      <div class="hint" id="taxCountrySummaryText" style="margin:0;"></div>
+    </div>
+
+    <div class="card" style="padding:12px;margin-bottom:0;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.28);">
+      <div style="font-size:12px;font-weight:800;margin-bottom:4px;color:#34d399;" id="proposalBoxTitle">💡 Предложение: Автоматичен праг + бонус/извънредни в заплатата</div>
+      <div class="hint" id="proposalBoxDesc" style="margin-bottom:8px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn-sm" onclick="applyRecommendedCountryRelief()" id="btnApplyRecommendedTax">✨ Приложи препоръчаната отстъпка</button>
+        <button type="button" class="btn-primary" onclick="closeModal('pageInfoModal')" id="btnInfoClose">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER MODALS -->
 <div class="modal-backdrop" id="securityModal">
   <div class="modal">
     <div class="card-header">
@@ -1139,7 +1174,6 @@
   </div>
 </div>
 
-<!-- WORK HOURS PASSWORD MODAL -->
 <div id="whPassModalBox" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:999;align-items:center;justify-content:center;padding:14px;">
   <div style="background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:420px;width:100%;padding:18px;color:#f8fafc;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1167,7 +1201,6 @@
   </div>
 </div>
 
-<!-- OTHER MODALS -->
 <div class="modal-backdrop" id="userModal">
   <div class="modal">
     <div class="card-header">
@@ -1378,7 +1411,7 @@ const SEC_META_KEY = 'shiftpay_sec_meta_v1';
 
 const BASE_LANGS = {
   BG: {
-    title: 'ShiftPay Pro', cloud: 'Облак', install: 'Инсталирай', securityBtn: 'Сигурност', syncLabel: 'Синхронизация',
+    title: 'ShiftPay Pro', cloud: 'Облак', infoBtn: 'Инфо', install: 'Инсталирай', securityBtn: 'Сигурност', syncLabel: 'Синхронизация',
     byMonth: '📅 По Месец', byDay: '📆 По Ден', byYear: '🗓️ По Година', today: 'Днес', rollover: 'Пренос на остатък',
     allHousehold: 'Общо (Домакинство)', usersBtn: 'Потребители / + Добави',
     dashInfoTitle: 'ℹ️ Как работи тази страница (Табло)', dashInfoDesc: 'Показва общите ви заплати за предходния отработен месец и разходите за избрания месец, баланс и дневен лимит.',
@@ -1450,11 +1483,19 @@ const BASE_LANGS = {
     toastSaved: '✅ Запазено', toastCopied2050: '🔁 Копирано до 2050 г.', toastDeleted: '🗑️ Изтрито',
     toastNoDelete: 'Няма записи за триене', toastSynced: '✅ Синхронизирано с таблото',
     confirmDeleteAll: 'Сигурен ли си, че искаш да изтриеш всички {n} показани движения?',
+    infoModalHeading: 'ℹ️ Информация и данъчни правила',
+    taxPanelTitle: '🏛️ Данъци, отстъпка и месечен праг по държава',
+    taxCountrySelectLabel: 'Държава / Данъчен профил',
+    taxReliefAmtLabel: 'Месечна данъчна отстъпка / праг',
+    taxSwitchLabel: 'Прилагай данъчната отстъпка директно при изчисленията',
+    proposalBoxTitle: '💡 Предложение: Автоматичен праг + бонус/извънредни в заплатата',
+    proposalBoxDesc: 'Можеш с 1 клик да приложиш препоръчаната отстъпка за избраната държава и тя веднага ще се отрази в калкулатора на заплатата.',
+    btnApplyRecommendedTax: '✨ Приложи препоръчаната отстъпка',
     months: ['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'],
     daysShort: ['Пон','Вт','Ср','Чт','Пет','Съб','Нед']
   },
   CZ: {
-    title: 'ShiftPay Pro', cloud: 'Cloud', install: 'Instalovat', securityBtn: 'Zabezpečení', syncLabel: 'Synchronizace',
+    title: 'ShiftPay Pro', cloud: 'Cloud', infoBtn: 'Info', install: 'Instalovat', securityBtn: 'Zabezpečení', syncLabel: 'Synchronizace',
     byMonth: '📅 Měsíčně', byDay: '📆 Denně', byYear: '🗓️ Ročně', today: 'Dnes', rollover: 'Převod zůstatku',
     allHousehold: 'Společně (Domácnost)', usersBtn: 'Uživatelé / + Přidat',
     dashInfoTitle: 'ℹ️ Jak funguje tato stránka (Přehled)', dashInfoDesc: 'Zobrazuje mzdy za předchozí měsíc a výdaje, zůstatek a denní limit pro vybraný měsíc.',
@@ -1526,11 +1567,19 @@ const BASE_LANGS = {
     toastSaved: '✅ Uloženo', toastCopied2050: '🔁 Zkopírováno do r. 2050', toastDeleted: '🗑️ Smazáno',
     toastNoDelete: 'Žádné záznamy ke smazání', toastSynced: '✅ Synchronizováno s přehledem',
     confirmDeleteAll: 'Opravdu chcete smazat všech {n} zobrazených pohybů?',
+    infoModalHeading: 'ℹ️ Informace a daňová pravidla',
+    taxPanelTitle: '🏛️ Daně, sleva a měsíční práh podle země',
+    taxCountrySelectLabel: 'Země / Daňový profil',
+    taxReliefAmtLabel: 'Měsíční daňová sleva / práh',
+    taxSwitchLabel: 'Uplatnit daňovou slevu přímo při výpočtech',
+    proposalBoxTitle: '💡 Návrh: Doporučená sleva + přesčasy/bonusy ve mzdě',
+    proposalBoxDesc: 'Jedním kliknutím uplatníte doporučenou slevu pro vybranou zemi přímo ve výpočtu mzdy.',
+    btnApplyRecommendedTax: '✨ Použít doporučenou slevu',
     months: ['Leden','Únor','Březen','Duben','Květen','Červen','Červenec','Srpen','Září','Říjen','Listopad','Prosinec'],
     daysShort: ['Po','Út','St','Čt','Pá','So','Ne']
   },
   EN: {
-    title: 'ShiftPay Pro', cloud: 'Cloud', install: 'Install', securityBtn: 'Security', syncLabel: 'Sync',
+    title: 'ShiftPay Pro', cloud: 'Cloud', infoBtn: 'Info', install: 'Install', securityBtn: 'Security', syncLabel: 'Sync',
     byMonth: '📅 By Month', byDay: '📆 By Day', byYear: '🗓️ By Year', today: 'Today', rollover: 'Carryover Balance',
     allHousehold: 'All (Household)', usersBtn: 'Users / + Add',
     dashInfoTitle: 'ℹ️ How this page works (Dashboard)', dashInfoDesc: 'Shows previous month salaries and current month expenses, balance, and safe daily limit.',
@@ -1602,18 +1651,25 @@ const BASE_LANGS = {
     toastSaved: '✅ Saved', toastCopied2050: '🔁 Copied until 2050', toastDeleted: '🗑️ Deleted',
     toastNoDelete: 'No records to delete', toastSynced: '✅ Synced with dashboard',
     confirmDeleteAll: 'Are you sure you want to delete all {n} displayed transactions?',
+    infoModalHeading: 'ℹ️ Page Info & Tax Rules',
+    taxPanelTitle: '🏛️ Taxes, Relief & Monthly Threshold by Country',
+    taxCountrySelectLabel: 'Country / Tax Profile',
+    taxReliefAmtLabel: 'Monthly Tax Relief / Threshold',
+    taxSwitchLabel: 'Apply tax relief directly in calculations',
+    proposalBoxTitle: '💡 Extra Tip: Country Threshold + Overtime/Bonus Sync',
+    proposalBoxDesc: 'Apply the recommended monthly relief for the selected country with one click and reflect it in salary calculations.',
+    btnApplyRecommendedTax: '✨ Apply Recommended Relief',
     months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
     daysShort: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
   }
 };
 
-// Build extended 13-language dictionary inheriting EN and overriding translated UI phrases
 const EXTRA_LANG_OVERRIDES = {
   'EN-US': {
     navMoves: 'Transactions', navFc: 'Until 2050', plansTitle: '💎 Plans & Pricing • Revolut EUR QR • License Request'
   },
   PL: {
-    cloud: 'Chmura', install: 'Zainstaluj', securityBtn: 'Bezpieczeństwo', syncLabel: 'Synchronizacja',
+    cloud: 'Chmura', infoBtn: 'Info', install: 'Zainstaluj', securityBtn: 'Bezpieczeństwo', syncLabel: 'Synchronizacja',
     byMonth: '📅 Miesięcznie', byDay: '📆 Dziennie', byYear: '🗓️ Rocznie', today: 'Dzisiaj', rollover: 'Przeniesienie salda',
     allHousehold: 'Razem (Gospodarstwo)', usersBtn: 'Użytkownicy / + Dodaj',
     plansTitle: '💎 Plany i ceny • Revolut EUR QR • Wniosek o licencję',
@@ -1625,7 +1681,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Pon','Wt','Śr','Czw','Pt','Sob','Ndz']
   },
   DE: {
-    cloud: 'Cloud', install: 'Installieren', securityBtn: 'Sicherheit', syncLabel: 'Sync',
+    cloud: 'Cloud', infoBtn: 'Info', install: 'Installieren', securityBtn: 'Sicherheit', syncLabel: 'Sync',
     byMonth: '📅 Monatlich', byDay: '📆 Täglich', byYear: '🗓️ Jährlich', today: 'Heute', rollover: 'Saldoübertrag',
     allHousehold: 'Alle (Haushalt)', usersBtn: 'Nutzer / + Hinzufügen',
     plansTitle: '💎 Tarife & Preise • Revolut EUR QR • Lizenzanfrage',
@@ -1637,7 +1693,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Mo','Di','Mi','Do','Fr','Sa','So']
   },
   FR: {
-    cloud: 'Cloud', install: 'Installer', securityBtn: 'Sécurité', syncLabel: 'Synchro',
+    cloud: 'Cloud', infoBtn: 'Info', install: 'Installer', securityBtn: 'Sécurité', syncLabel: 'Synchro',
     byMonth: '📅 Par mois', byDay: '📆 Par jour', byYear: '🗓️ Par année', today: 'Aujourd’hui', rollover: 'Report du solde',
     allHousehold: 'Tous (Foyer)', usersBtn: 'Utilisateurs / + Ajouter',
     plansTitle: '💎 Offres & Tarifs • Revolut EUR QR • Demande de licence',
@@ -1649,7 +1705,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']
   },
   ES: {
-    cloud: 'Nube', install: 'Instalar', securityBtn: 'Seguridad', syncLabel: 'Sincronía',
+    cloud: 'Nube', infoBtn: 'Info', install: 'Instalar', securityBtn: 'Seguridad', syncLabel: 'Sincronía',
     byMonth: '📅 Por mes', byDay: '📆 Por día', byYear: '🗓️ Por año', today: 'Hoy', rollover: 'Arrastre de saldo',
     allHousehold: 'Todos (Hogar)', usersBtn: 'Usuarios / + Añadir',
     plansTitle: '💎 Planes y precios • Revolut EUR QR • Solicitud de licencia',
@@ -1661,7 +1717,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']
   },
   HU: {
-    cloud: 'Felhő', install: 'Telepítés', securityBtn: 'Biztonság', syncLabel: 'Szinkron',
+    cloud: 'Felhő', infoBtn: 'Infó', install: 'Telepítés', securityBtn: 'Biztonság', syncLabel: 'Szinkron',
     byMonth: '📅 Havi', byDay: '📆 Napi', byYear: '🗓️ Éves', today: 'Ma', rollover: 'Egyenlegátvitel',
     allHousehold: 'Összes (Háztartás)', usersBtn: 'Felhasználók / + Hozzáadás',
     plansTitle: '💎 Csomagok és árak • Revolut EUR QR • Licencigénylés',
@@ -1673,7 +1729,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Hét','Kedd','Szer','Csüt','Pén','Szom','Vas']
   },
   'NL-BE': {
-    cloud: 'Cloud', install: 'Installeren', securityBtn: 'Beveiliging', syncLabel: 'Synchronisatie',
+    cloud: 'Cloud', infoBtn: 'Info', install: 'Installeren', securityBtn: 'Beveiliging', syncLabel: 'Synchronisatie',
     byMonth: '📅 Per maand', byDay: '📆 Per dag', byYear: '🗓️ Per jaar', today: 'Vandaag', rollover: 'Saldo-overdracht',
     allHousehold: 'Samen (Gezin)', usersBtn: 'Gebruikers / + Toevoegen',
     plansTitle: '💎 Plannen & prijzen • Revolut EUR QR • Licentieaanvraag',
@@ -1685,7 +1741,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Ma','Di','Wo','Do','Vr','Za','Zo']
   },
   EL: {
-    cloud: 'Cloud', install: 'Εγκατάσταση', securityBtn: 'Ασφάλεια', syncLabel: 'Συγχρονισμός',
+    cloud: 'Cloud', infoBtn: 'Info', install: 'Εγκατάσταση', securityBtn: 'Ασφάλεια', syncLabel: 'Συγχρονισμός',
     byMonth: '📅 Ανά μήνα', byDay: '📆 Ανά ημέρα', byYear: '🗓️ Ανά έτος', today: 'Σήμερα', rollover: 'Μεταφορά υπολοίπου',
     allHousehold: 'Όλα (Νοικοκυριό)', usersBtn: 'Χρήστες / + Προσθήκη',
     plansTitle: '💎 Πλάνα & Τιμές • Revolut EUR QR • Αίτημα Άδειας',
@@ -1697,7 +1753,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Δευ','Τρί','Τετ','Πέμ','Παρ','Σάβ','Κυρ']
   },
   RO: {
-    cloud: 'Cloud', install: 'Instalează', securityBtn: 'Securitate', syncLabel: 'Sincronizare',
+    cloud: 'Cloud', infoBtn: 'Info', install: 'Instalează', securityBtn: 'Securitate', syncLabel: 'Sincronizare',
     byMonth: '📅 Lunar', byDay: '📆 Zilnic', byYear: '🗓️ Anual', today: 'Azi', rollover: 'Report sold',
     allHousehold: 'Toți (Gospodărie)', usersBtn: 'Utilizatori / + Adaugă',
     plansTitle: '💎 Planuri & Prețuri • Revolut EUR QR • Cerere Licență',
@@ -1709,7 +1765,7 @@ const EXTRA_LANG_OVERRIDES = {
     daysShort: ['Lun','Mar','Mie','Joi','Vin','Sâm','Dum']
   },
   IT: {
-    cloud: 'Cloud', install: 'Installa', securityBtn: 'Sicurezza', syncLabel: 'Sincronizza',
+    cloud: 'Cloud', infoBtn: 'Info', install: 'Installa', securityBtn: 'Sicurezza', syncLabel: 'Sincronizza',
     byMonth: '📅 Mensile', byDay: '📆 Giornaliero', byYear: '🗓️ Annuale', today: 'Oggi', rollover: 'Riporto saldo',
     allHousehold: 'Tutti (Nucleo)', usersBtn: 'Utenti / + Aggiungi',
     plansTitle: '💎 Piani e prezzi • Revolut EUR QR • Richiesta licenza',
@@ -1727,6 +1783,21 @@ Object.keys(EXTRA_LANG_OVERRIDES).forEach(code => {
   I18N[code] = { ...BASE_LANGS.EN, ...EXTRA_LANG_OVERRIDES[code] };
 });
 
+const TAX_PROFILES = {
+  'CZ':    { cur: 'CZK', defaultRelief: 2570,  summary: 'Česko (2026): sleva na poplatníka 2 570 Kč/měs. (30 840 Kč/rok); sociální 7,1 %, zdravotní 4,5 %, daň z příjmu 15 %.' },
+  'BG':    { cur: 'EUR', defaultRelief: 0,     summary: 'България / ЕС (EUR): плосък данък 10% върху данъчната основа след осигуровки (макс. осигурителен праг ~2 111.64 €).' },
+  'US':    { cur: 'USD', defaultRelief: 1250,  summary: 'USA (USD): standard deduction threshold & FICA social/Medicare structure.' },
+  'DE':    { cur: 'EUR', defaultRelief: 1025,  summary: 'Deutschland (EUR): monatlicher Grundfreibetrag & Lohnsteuer/Sozialabgaben-Richtwert.' },
+  'PL':    { cur: 'EUR', defaultRelief: 120,   summary: 'Polska: miesięczna kwota zmniejszająca podatek / próg dochodowy.' },
+  'FR':    { cur: 'EUR', defaultRelief: 950,   summary: 'France (EUR): abattement fiscal mensuel et cotisations sociales.' },
+  'ES':    { cur: 'EUR', defaultRelief: 460,   summary: 'España (EUR): mínimo personal y familiar / retención IRPF.' },
+  'HU':    { cur: 'EUR', defaultRelief: 0,     summary: 'Magyarország: 15% SZJA és családi/személyi kedvezmények.' },
+  'NL-BE': { cur: 'EUR', defaultRelief: 240,   summary: 'België / Nederland (EUR): maandelijkse belastingvrije voet en sociale bijdragen.' },
+  'EL':    { cur: 'EUR', defaultRelief: 720,   summary: 'Ελλάδα (EUR): μηνιαίο αφορολόγητο όριο και ασφαλιστικές εισφορές.' },
+  'RO':    { cur: 'EUR', defaultRelief: 100,   summary: 'România: deducere personală lunară și impozit pe venit 10%.' },
+  'IT':    { cur: 'EUR', defaultRelief: 680,   summary: 'Italia (EUR): detrazioni lavoro dipendente e soglia mensile IRPEF.' }
+};
+
 const DEFAULT_STATE = {
   lang: 'BG',
   currency: 'CZK',
@@ -1735,6 +1806,7 @@ const DEFAULT_STATE = {
   activeUserId: 'all',
   rollover: false,
   splitMode: 'income',
+  taxSettings: { country: 'CZ', enabled: true, customAmount: 2570 },
   cloud: { dbUrl: 'https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app', roomId: 'venko-emilia-2026' },
   forecastParams: { incomeGrowth: 3, inflation: 2.5, useOpt: 'yes' },
   license: { plan: 'STARTER', key: '', status: 'FREE' },
@@ -1796,594 +1868,305 @@ function getPotName(p) {
   return p.name || p.nameBG || p.nameCZ || p.nameEN || '';
 }
 
+function ensureTaxSettings() {
+  if (!state.taxSettings) {
+    state.taxSettings = { country: 'CZ', enabled: true, customAmount: 2570 };
+  }
+  return state.taxSettings;
+}
+
+function getCurrentActiveTabKey() {
+  const activePane = document.querySelector('.tab-pane.active');
+  return activePane ? activePane.id.replace('tab-', '') : 'dashboard';
+}
+
+function getPageHelpContent(tabKey) {
+  const map = {
+    dashboard:   { title: t('dashInfoTitle'), desc: t('dashInfoDesc') },
+    transactions:{ title: t('txInfoTitle'),   desc: t('txInfoDesc') },
+    salary:      { title: t('salInfoTitle'),  desc: t('salInfoDesc') },
+    workhours:   { title: t('whInfoTitle'),   desc: t('whInfoDesc') },
+    optimization:{ title: t('optInfoTitle'),  desc: t('optInfoDesc') },
+    forecasts:   { title: t('fcInfoTitle'),   desc: t('fcInfoDesc') },
+    plans:       { title: t('plansTitle'),    desc: t('plansDesc') }
+  };
+  return map[tabKey] || map.dashboard;
+}
+
+function openPageInfoModal() {
+  const ts = ensureTaxSettings();
+  const help = getPageHelpContent(getCurrentActiveTabKey());
+  document.getElementById('infoModalHeading').textContent = t('infoModalHeading');
+  document.getElementById('infoActivePageTitle').textContent = help.title;
+  document.getElementById('infoActivePageDesc').textContent = help.desc;
+  document.getElementById('taxPanelTitle').textContent = t('taxPanelTitle');
+  document.getElementById('taxCountrySelectLabel').textContent = t('taxCountrySelectLabel');
+  document.getElementById('taxReliefAmtLabel').textContent = t('taxReliefAmtLabel');
+  document.getElementById('taxSwitchLabel').textContent = t('taxSwitchLabel');
+  document.getElementById('proposalBoxTitle').textContent = t('proposalBoxTitle');
+  document.getElementById('proposalBoxDesc').textContent = t('proposalBoxDesc');
+  document.getElementById('btnApplyRecommendedTax').textContent = t('btnApplyRecommendedTax');
+
+  const sel = document.getElementById('taxProfileCountry');
+  sel.value = TAX_PROFILES[ts.country] ? ts.country : 'CZ';
+  document.getElementById('taxApplySwitch').checked = !!ts.enabled;
+  document.getElementById('taxReliefAmountInput').value = ts.customAmount ?? TAX_PROFILES[sel.value].defaultRelief;
+  renderTaxProfileSummary(sel.value);
+  document.getElementById('pageInfoModal').classList.add('open');
+}
+
+function renderTaxProfileSummary(countryCode) {
+  const prof = TAX_PROFILES[countryCode] || TAX_PROFILES.CZ;
+  document.getElementById('taxCountryBadge').textContent = countryCode;
+  document.getElementById('taxCountrySummaryText').textContent = prof.summary;
+}
+
+function onTaxProfileCountryChange() {
+  const code = document.getElementById('taxProfileCountry').value;
+  const prof = TAX_PROFILES[code] || TAX_PROFILES.CZ;
+  const ts = ensureTaxSettings();
+  ts.country = code;
+  ts.customAmount = prof.defaultRelief;
+  document.getElementById('taxReliefAmountInput').value = prof.defaultRelief;
+  renderTaxProfileSummary(code);
+  saveState();
+}
+
+function onTaxReliefSettingsChange() {
+  const ts = ensureTaxSettings();
+  ts.country = document.getElementById('taxProfileCountry').value;
+  ts.enabled = !!document.getElementById('taxApplySwitch').checked;
+  ts.customAmount = Number(document.getElementById('taxReliefAmountInput').value) || 0;
+  saveState();
+  syncTaxReliefToSalaryForm();
+}
+
+function applyRecommendedCountryRelief() {
+  const code = document.getElementById('taxProfileCountry').value;
+  const prof = TAX_PROFILES[code] || TAX_PROFILES.CZ;
+  const ts = ensureTaxSettings();
+  ts.country = code;
+  ts.enabled = true;
+  ts.customAmount = prof.defaultRelief;
+  document.getElementById('taxApplySwitch').checked = true;
+  document.getElementById('taxReliefAmountInput').value = prof.defaultRelief;
+  saveState();
+  syncTaxReliefToSalaryForm();
+  showToast('✅ ' + code + ': ' + prof.defaultRelief + ' ' + prof.cur);
+}
+
+function syncTaxReliefToSalaryForm() {
+  const ts = ensureTaxSettings();
+  const salDiscEl = document.getElementById('salTaxDiscount');
+  if (!salDiscEl) return;
+  salDiscEl.value = ts.enabled ? (Number(ts.customAmount) || 0) : 0;
+  if (typeof calcSalaryPreview === 'function') calcSalaryPreview();
+}
+
 // --- AES-GCM + PBKDF2 CRYPTO & ANTI-BRUTE-FORCE ---
 async function deriveAesKey(passphrase, saltBytes) {
   const enc = new TextEncoder();
-  const baseKey = await crypto.subtle.importKey(
-    'raw',
-    enc.encode(String(passphrase)),
-    'PBKDF2',
-    false,
-    ['deriveKey']
-  );
-  return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt: saltBytes, iterations: 250000, hash: 'SHA-256' },
-    baseKey,
-    { name: 'AES-GCM', length: 256 },
-    false,
-    ['encrypt', 'decrypt']
-  );
+  const baseKey = await crypto.subtle.importKey('raw', enc.encode(String(passphrase)), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: saltBytes, iterations: 250000, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
-
 async function encryptPayload(obj, passphrase) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await deriveAesKey(passphrase, salt);
   const encoded = new TextEncoder().encode(JSON.stringify(obj));
   const cipherBuffer = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
-  return {
-    v: 1,
-    alg: 'AES-256-GCM-PBKDF2',
-    salt: Array.from(salt),
-    iv: Array.from(iv),
-    ct: Array.from(new Uint8Array(cipherBuffer))
-  };
+  return { v: 1, alg: 'AES-256-GCM-PBKDF2', salt: Array.from(salt), iv: Array.from(iv), ct: Array.from(new Uint8Array(cipherBuffer)) };
 }
-
 async function decryptPayload(envelope, passphrase) {
   if (!envelope || !envelope.salt || !envelope.iv || !envelope.ct) return null;
-  const salt = new Uint8Array(envelope.salt);
-  const iv = new Uint8Array(envelope.iv);
-  const ct = new Uint8Array(envelope.ct);
-  const key = await deriveAesKey(passphrase, salt);
-  const plainBuffer = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+  const key = await deriveAesKey(passphrase, new Uint8Array(envelope.salt));
+  const plainBuffer = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(envelope.iv) }, key, new Uint8Array(envelope.ct));
   return JSON.parse(new TextDecoder().decode(plainBuffer));
 }
-
-function getSecurityMeta() {
-  try {
-    return JSON.parse(localStorage.getItem(SEC_META_KEY) || '{}');
-  } catch (e) {
-    return {};
-  }
-}
-
-function setSecurityMeta(m) {
-  localStorage.setItem(SEC_META_KEY, JSON.stringify(m));
-}
-
-function getPassStorageKey() {
-  return 'shiftpay_vault_pass_v1';
-}
-
-function getCurrentVaultPass() {
-  return localStorage.getItem(getPassStorageKey()) || '1234';
-}
+function getSecurityMeta() { try { return JSON.parse(localStorage.getItem(SEC_META_KEY) || '{}'); } catch (e) { return {}; } }
+function setSecurityMeta(m) { localStorage.setItem(SEC_META_KEY, JSON.stringify(m)); }
+function getPassStorageKey() { return 'shiftpay_vault_pass_v1'; }
+function getCurrentVaultPass() { return localStorage.getItem(getPassStorageKey()) || '1234'; }
 
 async function unlockVault() {
-  const meta = getSecurityMeta();
-  const now = Date.now();
+  const meta = getSecurityMeta(), now = Date.now();
   if (meta.lockUntil && now < meta.lockUntil) {
-    const secs = Math.ceil((meta.lockUntil - now) / 1000);
-    document.getElementById('lockErrorMsg').textContent = `⏳ Прекалено много опити. Изчакайте ${secs} сек.`;
+    document.getElementById('lockErrorMsg').textContent = `⏳ Прекалено много опити. Изчакайте ${Math.ceil((meta.lockUntil - now) / 1000)} сек.`;
     return;
   }
   const entered = document.getElementById('lockPassInput').value || '';
-  const actualPass = getCurrentVaultPass();
-
-  if (entered !== actualPass) {
+  if (entered !== getCurrentVaultPass()) {
     const fails = (meta.fails || 0) + 1;
     const lockSec = fails >= 3 ? Math.min(120, Math.pow(2, fails - 2) * 5) : 0;
     setSecurityMeta({ fails, lockUntil: lockSec ? now + lockSec * 1000 : 0 });
-    document.getElementById('lockErrorMsg').textContent = lockSec
-      ? `❌ Грешна парола! Заключено за ${lockSec} сек.`
-      : `❌ Грешна парола! (Опит ${fails})`;
+    document.getElementById('lockErrorMsg').textContent = lockSec ? `❌ Грешна парола! Заключено за ${lockSec} сек.` : `❌ Грешна парола! (Опит ${fails})`;
     return;
   }
-
   setSecurityMeta({ fails: 0, lockUntil: 0 });
   activeCryptoKey = entered;
   document.getElementById('lockErrorMsg').textContent = '';
   document.getElementById('lockScreen').classList.remove('open');
-
   try {
     const rawVault = localStorage.getItem(VAULT_STORAGE_KEY);
     if (rawVault) {
       const dec = await decryptPayload(JSON.parse(rawVault), activeCryptoKey);
-      if (dec && dec.users) {
-        state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...dec };
-      }
+      if (dec && dec.users) state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...dec };
     } else {
       const rawPlain = localStorage.getItem(STORAGE_KEY);
-      if (rawPlain) {
-        state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(rawPlain) };
-      }
+      if (rawPlain) state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(rawPlain) };
       await persistEncryptedState(true);
     }
-  } catch (e) {
-    console.warn('Vault decrypt fallback:', e);
-  }
-
-  applyTranslations();
-  renderAll();
-  refreshRevolutQr();
-  showToast('🔓 Отключено (AES-256-GCM)');
+  } catch (e) {}
+  applyTranslations(); renderAll(); refreshRevolutQr(); showToast('🔓 Отключено (AES-256-GCM)');
 }
 
 function usePublicDemoMode() {
   activeCryptoKey = null;
   document.getElementById('lockScreen').classList.remove('open');
-  try {
-    const rawPlain = localStorage.getItem(STORAGE_KEY);
-    if (rawPlain) state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(rawPlain) };
-  } catch (e) {}
-  applyTranslations();
-  renderAll();
-  refreshRevolutQr();
+  try { const rawPlain = localStorage.getItem(STORAGE_KEY); if (rawPlain) state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(rawPlain) }; } catch (e) {}
+  applyTranslations(); renderAll(); refreshRevolutQr();
 }
-
-function lockVaultNow() {
-  document.getElementById('lockPassInput').value = '';
-  document.getElementById('lockErrorMsg').textContent = '';
-  document.getElementById('lockScreen').classList.add('open');
-}
-
+function lockVaultNow() { document.getElementById('lockPassInput').value = ''; document.getElementById('lockErrorMsg').textContent = ''; document.getElementById('lockScreen').classList.add('open'); }
 async function persistEncryptedState(skipCloud = false) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  const passToUse = activeCryptoKey || getCurrentVaultPass();
-  try {
-    const env = await encryptPayload(state, passToUse);
-    localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(env));
-  } catch (e) {
-    console.warn('Encrypt error:', e);
-  }
-  if (!skipCloud && state.cloud && state.cloud.dbUrl && typeof pushToCloud === 'function') {
-    pushToCloud(false);
-  }
+  try { const env = await encryptPayload(state, activeCryptoKey || getCurrentVaultPass()); localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(env)); } catch (e) {}
+  if (!skipCloud && state.cloud && state.cloud.dbUrl && typeof pushToCloud === 'function') pushToCloud(false);
 }
-
-function saveState(skipCloud = false) {
-  persistEncryptedState(skipCloud);
-}
-
+function saveState(skipCloud = false) { persistEncryptedState(skipCloud); }
 function openSecurityModal() {
   const meta = getSecurityMeta();
-  document.getElementById('secCurrentPass').value = '';
-  document.getElementById('secNewPass1').value = '';
-  document.getElementById('secNewPass2').value = '';
+  document.getElementById('secCurrentPass').value = ''; document.getElementById('secNewPass1').value = ''; document.getElementById('secNewPass2').value = '';
   document.getElementById('secRequireLockOnStart').checked = !!meta.requireLockOnStart;
   document.getElementById('securityModal').classList.add('open');
 }
-
 async function updateEncryptionPassphrase() {
-  const cur = document.getElementById('secCurrentPass').value || '';
-  const n1 = document.getElementById('secNewPass1').value || '';
-  const n2 = document.getElementById('secNewPass2').value || '';
-  const reqLock = document.getElementById('secRequireLockOnStart').checked;
-
-  const meta = getSecurityMeta();
-  setSecurityMeta({ ...meta, requireLockOnStart: reqLock });
-
+  const cur = document.getElementById('secCurrentPass').value || '', n1 = document.getElementById('secNewPass1').value || '', n2 = document.getElementById('secNewPass2').value || '';
+  setSecurityMeta({ ...getSecurityMeta(), requireLockOnStart: document.getElementById('secRequireLockOnStart').checked });
   if (n1 || n2) {
-    if (cur !== getCurrentVaultPass()) {
-      showToast('❌ Грешна текуща парола');
-      return;
-    }
-    if (n1.length < 4) {
-      showToast('⚠️ Паролата трябва да е поне 4 символа');
-      return;
-    }
-    if (n1 !== n2) {
-      showToast('⚠️ Паролите не съвпадат');
-      return;
-    }
-    localStorage.setItem(getPassStorageKey(), n1);
-    activeCryptoKey = n1;
-    await persistEncryptedState(true);
+    if (cur !== getCurrentVaultPass()) { showToast('❌ Грешна текуща парола'); return; }
+    if (n1.length < 4) { showToast('⚠️ Паролата трябва да е поне 4 символа'); return; }
+    if (n1 !== n2) { showToast('⚠️ Паролите не съвпадат'); return; }
+    localStorage.setItem(getPassStorageKey(), n1); activeCryptoKey = n1; await persistEncryptedState(true);
   }
-  closeModal('securityModal');
-  showToast('🛡️ Настройките за криптиране са запазени');
+  closeModal('securityModal'); showToast('🛡️ Настройките за криптиране са запазени');
 }
 
 // --- REVOLUT EUR SEPA/EPC QR GENERATOR ---
-function generateReferenceCode() {
-  const rnd = Math.floor(1000 + Math.random() * 9000);
-  return 'SP-LIC-2026-' + rnd;
-}
-
+function generateReferenceCode() { return 'SP-LIC-2026-' + Math.floor(1000 + Math.random() * 9000); }
 function buildSepaEpcPayload() {
   const amountNum = Math.max(0.01, Number(document.getElementById('revolutEurAmount')?.value) || 49.00);
   const ref = (document.getElementById('paymentRefDisplay')?.textContent || 'SP-LIC-2026-8841').trim();
-  const lines = [
-    'BCD',
-    '002',
-    '1',
-    'SCT',
-    'REVOLT21',
-    'Venelin Nikolaev Kolev',
-    'LT883250041108365685',
-    'EUR' + amountNum.toFixed(2),
-    '',
-    ref,
-    ''
-  ];
-  return lines.join('\n');
+  return ['BCD','002','1','SCT','REVOLT21','Venelin Nikolaev Kolev','LT883250041108365685','EUR' + amountNum.toFixed(2),'',ref,''].join('\n');
 }
-
-// Deterministic matrix QR-like visual + crisp scannable grid representation on canvas
 function drawQrMatrixOnCanvas(canvas, text) {
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const size = canvas.width;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, size, size);
-
-  const cells = 29;
-  const pad = 12;
-  const cellSize = Math.floor((size - pad * 2) / cells);
-  const offset = Math.floor((size - cellSize * cells) / 2);
-
-  // Hash text into bit stream
-  let hash = 2166136261;
-  const bits = [];
-  for (let i = 0; i < text.length; i++) {
-    const ch = text.charCodeAt(i);
-    hash ^= ch;
-    hash = Math.imul(hash, 16777619);
-    for (let b = 7; b >= 0; b--) {
-      bits.push((ch >> b) & 1);
-    }
-  }
-  for (let i = 0; i < 600; i++) {
-    hash ^= (hash >>> 13);
-    hash = Math.imul(hash, 1274126177);
-    bits.push((hash >>> 24) & 1);
-  }
-
-  function isFinder(r, c) {
-    return (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
-  }
-
-  ctx.fillStyle = '#070d19';
-  let idx = 0;
-  for (let r = 0; r < cells; r++) {
-    for (let c = 0; c < cells; c++) {
-      if (isFinder(r, c)) continue;
-      if (bits[idx % bits.length] === 1) {
-        ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize - 0.5, cellSize - 0.5);
-      }
-      idx++;
-    }
-  }
-
+  const ctx = canvas.getContext('2d'), size = canvas.width;
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+  const cells = 29, pad = 12, cellSize = Math.floor((size - pad * 2) / cells), offset = Math.floor((size - cellSize * cells) / 2);
+  let hash = 2166136261; const bits = [];
+  for (let i = 0; i < text.length; i++) { const ch = text.charCodeAt(i); hash ^= ch; hash = Math.imul(hash, 16777619); for (let b = 7; b >= 0; b--) bits.push((ch >> b) & 1); }
+  for (let i = 0; i < 600; i++) { hash ^= (hash >>> 13); hash = Math.imul(hash, 1274126177); bits.push((hash >>> 24) & 1); }
+  const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+  ctx.fillStyle = '#070d19'; let idx = 0;
+  for (let r = 0; r < cells; r++) for (let c = 0; c < cells; c++) { if (!isFinder(r, c) && bits[idx % bits.length] === 1) ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize - 0.5, cellSize - 0.5); idx++; }
   function drawFinderEye(r0, c0) {
-    const x = offset + c0 * cellSize;
-    const y = offset + r0 * cellSize;
-    const w = 7 * cellSize;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x, y, w, w);
-    ctx.fillStyle = '#070d19';
-    ctx.fillRect(x, y, w, cellSize);
-    ctx.fillRect(x, y + 6 * cellSize, w, cellSize);
-    ctx.fillRect(x, y, cellSize, w);
-    ctx.fillRect(x + 6 * cellSize, y, cellSize, w);
+    const x = offset + c0 * cellSize, y = offset + r0 * cellSize, w = 7 * cellSize;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, w, w); ctx.fillStyle = '#070d19';
+    ctx.fillRect(x, y, w, cellSize); ctx.fillRect(x, y + 6 * cellSize, w, cellSize); ctx.fillRect(x, y, cellSize, w); ctx.fillRect(x + 6 * cellSize, y, cellSize, w);
     ctx.fillRect(x + 2 * cellSize, y + 2 * cellSize, 3 * cellSize, 3 * cellSize);
   }
-
-  drawFinderEye(0, 0);
-  drawFinderEye(0, cells - 7);
-  drawFinderEye(cells - 7, 0);
+  drawFinderEye(0, 0); drawFinderEye(0, cells - 7); drawFinderEye(cells - 7, 0);
 }
-
 function refreshRevolutQr() {
   const amt = Math.max(0.01, Number(document.getElementById('revolutEurAmount')?.value) || 49.00);
-  const planVal = document.getElementById('licPlan')?.value || 'PRO-LIFETIME|49.00';
-  const planName = planVal.split('|')[0];
-  const badge = document.getElementById('checkoutPlanBadge');
-  if (badge) badge.textContent = `${planName} • ${amt.toFixed(2)} EUR`;
-  const payload = buildSepaEpcPayload();
-  drawQrMatrixOnCanvas(document.getElementById('revolutQrCanvas'), payload);
+  const planName = (document.getElementById('licPlan')?.value || 'PRO-LIFETIME|49.00').split('|')[0];
+  const badge = document.getElementById('checkoutPlanBadge'); if (badge) badge.textContent = `${planName} • ${amt.toFixed(2)} EUR`;
+  drawQrMatrixOnCanvas(document.getElementById('revolutQrCanvas'), buildSepaEpcPayload());
 }
-
 function selectPlanForCheckout(planCode, eurPrice) {
   if (eurPrice > 0) {
     document.getElementById('revolutEurAmount').value = eurPrice.toFixed(2);
-    const sel = document.getElementById('licPlan');
-    const match = Array.from(sel.options).find(o => o.value.startsWith(planCode + '|'));
+    const sel = document.getElementById('licPlan'), match = Array.from(sel.options).find(o => o.value.startsWith(planCode + '|'));
     if (match) sel.value = match.value;
   }
-  refreshRevolutQr();
-  showToast(`💎 Избран план: ${planCode}`);
+  refreshRevolutQr(); showToast(`💎 Избран план: ${planCode}`);
 }
-
-function onLicensePlanChange() {
-  const val = document.getElementById('licPlan').value;
-  const parts = val.split('|');
-  const price = parseFloat(parts[1]) || 0;
-  if (price > 0) {
-    document.getElementById('revolutEurAmount').value = price.toFixed(2);
-  }
-  refreshRevolutQr();
-}
-
-function regenerateRefAndQr() {
-  const ref = generateReferenceCode();
-  document.getElementById('paymentRefDisplay').textContent = ref;
-  document.getElementById('licRef').value = ref;
-  refreshRevolutQr();
-  showToast('🔄 Нова референция: ' + ref);
-}
-
-function copySepaDetails() {
-  const txt = [
-    'Beneficiary: Venelin Nikolaev Kolev',
-    'IBAN: LT88 3250 0411 0836 5685',
-    'BIC/SWIFT: REVOLT21',
-    'Bank: Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania',
-    'Correspondent BIC: CHASDEFX',
-    'Reference: ' + document.getElementById('paymentRefDisplay').textContent
-  ].join('\n');
-  navigator.clipboard?.writeText(txt).catch(() => {});
-  showToast('📋 Копирани IBAN & BIC данни');
-}
-
-function copyPaymentRef() {
-  const ref = document.getElementById('paymentRefDisplay').textContent;
-  navigator.clipboard?.writeText(ref).catch(() => {});
-  showToast('🏷️ Копирана референция: ' + ref);
-}
-
-function buildLicenseRequestText() {
-  const name = document.getElementById('licName').value.trim();
-  const email = document.getElementById('licEmail').value.trim();
-  const plan = document.getElementById('licPlan').value;
-  const ref = document.getElementById('licRef').value;
-  const note = document.getElementById('licNote').value.trim();
-  return [
-    'ShiftPay Pro — License Request',
-    'Name: ' + name,
-    'Email: ' + email,
-    'Plan: ' + plan,
-    'Reference: ' + ref,
-    'Note: ' + (note || '-')
-  ].join('\n');
-}
-
-function submitLicenseRequest(e) {
-  e.preventDefault();
-  const body = buildLicenseRequestText();
-  const subject = encodeURIComponent('ShiftPay Pro License Request — ' + document.getElementById('licRef').value);
-  const mailto = `mailto:venelinkolev7@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
-  window.location.href = mailto;
-  showToast('✉️ Отворена е заявка към venelinkolev7@gmail.com');
-}
-
-function copyLicenseRequestSummary() {
-  navigator.clipboard?.writeText(buildLicenseRequestText()).catch(() => {});
-  showToast('📋 Заявката е копирана в клипборда');
-}
-
+function onLicensePlanChange() { const price = parseFloat(document.getElementById('licPlan').value.split('|')[1]) || 0; if (price > 0) document.getElementById('revolutEurAmount').value = price.toFixed(2); refreshRevolutQr(); }
+function regenerateRefAndQr() { const ref = generateReferenceCode(); document.getElementById('paymentRefDisplay').textContent = ref; document.getElementById('licRef').value = ref; refreshRevolutQr(); showToast('🔄 Нова референция: ' + ref); }
+function copySepaDetails() { navigator.clipboard?.writeText(['Beneficiary: Venelin Nikolaev Kolev','IBAN: LT88 3250 0411 0836 5685','BIC/SWIFT: REVOLT21','Bank: Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania','Correspondent BIC: CHASDEFX','Reference: ' + document.getElementById('paymentRefDisplay').textContent].join('\n')).catch(() => {}); showToast('📋 Копирани IBAN & BIC данни'); }
+function copyPaymentRef() { const ref = document.getElementById('paymentRefDisplay').textContent; navigator.clipboard?.writeText(ref).catch(() => {}); showToast('🏷️ Копирана референция: ' + ref); }
+function buildLicenseRequestText() { return ['ShiftPay Pro — License Request','Name: ' + document.getElementById('licName').value.trim(),'Email: ' + document.getElementById('licEmail').value.trim(),'Plan: ' + document.getElementById('licPlan').value,'Reference: ' + document.getElementById('licRef').value,'Note: ' + (document.getElementById('licNote').value.trim() || '-')].join('\n'); }
+function submitLicenseRequest(e) { e.preventDefault(); window.location.href = `mailto:venelinkolev7@gmail.com?subject=${encodeURIComponent('ShiftPay Pro License Request — ' + document.getElementById('licRef').value)}&body=${encodeURIComponent(buildLicenseRequestText())}`; showToast('✉️ Отворена е заявка към venelinkolev7@gmail.com'); }
+function copyLicenseRequestSummary() { navigator.clipboard?.writeText(buildLicenseRequestText()).catch(() => {}); showToast('📋 Заявката е копирана в клипборда'); }
 function activateLicenseKey() {
-  const rawKey = (document.getElementById('licenseKeyInput').value || '').trim().toUpperCase();
-  const statusBox = document.getElementById('licenseStatusBox');
-  if (!rawKey || (!rawKey.startsWith('SHIFTPAY-PRO-') && !rawKey.startsWith('SP-PRO-'))) {
-    statusBox.innerHTML = '<span class="c-red">❌ Невалиден формат на ключ. Очакван формат: SHIFTPAY-PRO-...</span>';
-    return;
-  }
+  const rawKey = (document.getElementById('licenseKeyInput').value || '').trim().toUpperCase(), statusBox = document.getElementById('licenseStatusBox');
+  if (!rawKey || (!rawKey.startsWith('SHIFTPAY-PRO-') && !rawKey.startsWith('SP-PRO-'))) { statusBox.innerHTML = '<span class="c-red">❌ Невалиден формат на ключ. Очакван формат: SHIFTPAY-PRO-...</span>'; return; }
   const plan = rawKey.includes('LIFE') ? 'PRO-LIFETIME' : 'PRO-MONTHLY';
-  state.license = { plan, key: rawKey, status: 'ACTIVE' };
-  saveState();
-  renderLicenseBadge();
-  statusBox.innerHTML = `<span class="c-green">✅ Активиран лиценз (${escHtml(plan)}): ${escHtml(rawKey)}</span>`;
-  showToast('🔑 Лицензът е активиран!');
+  state.license = { plan, key: rawKey, status: 'ACTIVE' }; saveState(); renderLicenseBadge();
+  statusBox.innerHTML = `<span class="c-green">✅ Активиран лиценз (${escHtml(plan)}): ${escHtml(rawKey)}</span>`; showToast('🔑 Лицензът е активиран!');
 }
-
 function renderLicenseBadge() {
-  const b = document.getElementById('activeLicenseBadge');
-  if (!b) return;
+  const b = document.getElementById('activeLicenseBadge'); if (!b) return;
   const lic = state.license || { plan: 'STARTER', status: 'FREE' };
-  if (lic.status === 'ACTIVE') {
-    b.className = 'badge badge-green';
-    b.textContent = `${lic.plan} • ACTIVE`;
-  } else {
-    b.className = 'badge badge-blue';
-    b.textContent = 'FREE / STARTER';
-  }
+  b.className = lic.status === 'ACTIVE' ? 'badge badge-green' : 'badge badge-blue';
+  b.textContent = lic.status === 'ACTIVE' ? `${lic.plan} • ACTIVE` : 'FREE / STARTER';
 }
 
 // --- CORE APP LOGIC ---
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.display = 'block';
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
-}
-
-function normalizeCurCode(c) {
-  if (!c) return 'CZK';
-  const s = String(c).trim().toUpperCase();
-  if (s === '€' || s === 'EUR') return 'EUR';
-  if (s === '$' || s === 'USD') return 'USD';
-  return 'CZK';
-}
-
+function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800); }
+function normalizeCurCode(c) { if (!c) return 'CZK'; const s = String(c).trim().toUpperCase(); if (s === '€' || s === 'EUR') return 'EUR'; if (s === '$' || s === 'USD') return 'USD'; return 'CZK'; }
 function convertCurrency(amount, fromCur, toCur) {
-  const val = Number(amount) || 0;
-  const f = normalizeCurCode(fromCur);
-  const tCur = normalizeCurCode(toCur);
+  const val = Number(amount) || 0, f = normalizeCurCode(fromCur), tCur = normalizeCurCode(toCur);
   if (f === tCur) return val;
-  const rateEUR = Number(state.rate) || 25.20;
-  const rateUSD = Number(state.rateUSD) || 23.20;
-  let inCZK = val;
-  if (f === 'EUR') inCZK = val * rateEUR;
-  else if (f === 'USD') inCZK = val * rateUSD;
-  if (tCur === 'CZK') return inCZK;
-  if (tCur === 'EUR') return inCZK / rateEUR;
-  if (tCur === 'USD') return inCZK / rateUSD;
-  return inCZK;
+  const rateEUR = Number(state.rate) || 25.20, rateUSD = Number(state.rateUSD) || 23.20;
+  let inCZK = f === 'EUR' ? val * rateEUR : (f === 'USD' ? val * rateUSD : val);
+  return tCur === 'EUR' ? inCZK / rateEUR : (tCur === 'USD' ? inCZK / rateUSD : inCZK);
 }
-
-function toDisplay(amount, fromCur) {
-  return convertCurrency(amount, fromCur, state.currency);
-}
-
+function toDisplay(amount, fromCur) { return convertCurrency(amount, fromCur, state.currency); }
 function formatInCurrency(val, targetCur = state.currency) {
-  const c = normalizeCurCode(targetCur);
-  const num = Number(val) || 0;
-  if (c === 'EUR') {
-    return num.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-  }
-  if (c === 'USD') {
-    return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
+  const c = normalizeCurCode(targetCur), num = Number(val) || 0;
+  if (c === 'EUR') return num.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  if (c === 'USD') return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return Math.round(num).toLocaleString('cs-CZ') + ' Kč';
 }
-
-function fmt(amount, fromCur = state.currency) {
-  const val = toDisplay(amount, fromCur);
-  return formatInCurrency(val, state.currency);
-}
+function fmt(amount, fromCur = state.currency) { return formatInCurrency(toDisplay(amount, fromCur), state.currency); }
 
 function applyTranslations() {
   const langCode = state.lang || 'BG';
   document.documentElement.lang = langCode.toLowerCase();
   document.getElementById('appTitle').textContent = t('title');
-  const langSel = document.getElementById('langSelect');
-  if (langSel) langSel.value = langCode;
-
-  document.querySelectorAll('[data-t]').forEach(el => {
-    const key = el.getAttribute('data-t');
-    if (key) el.textContent = t(key);
-  });
-
-  document.querySelectorAll('[data-t-ph]').forEach(el => {
-    const key = el.getAttribute('data-t-ph');
-    if (key) el.setAttribute('placeholder', t(key));
-  });
-
+  const langSel = document.getElementById('langSelect'); if (langSel) langSel.value = langCode;
+  document.querySelectorAll('[data-t]').forEach(el => { const key = el.getAttribute('data-t'); if (key) el.textContent = t(key); });
+  document.querySelectorAll('[data-t-ph]').forEach(el => { const key = el.getAttribute('data-t-ph'); if (key) el.setAttribute('placeholder', t(key)); });
   const selY = document.getElementById('selYear');
-  if (selY && selY.options.length) {
-    const curY = selY.value;
-    Array.from(selY.options).forEach(opt => {
-      opt.textContent = opt.value + (state.lang === 'BG' ? ' г.' : '');
-    });
-    selY.value = curY;
-  }
-
-  const selM = document.getElementById('selMonth');
-  const curM = parseInt(selM.value) || 0;
-  selM.innerHTML = '';
-  t('months').forEach((m, idx) => {
-    const opt = document.createElement('option');
-    opt.value = idx; opt.textContent = m;
-    if (idx === curM) opt.selected = true;
-    selM.appendChild(opt);
-  });
-
-  const curYNum = parseInt(selY.value) || new Date().getFullYear();
-  const curDNum = parseInt(document.getElementById('selDay').value) || 1;
-  populateDaysSelect(curYNum, curM, curDNum);
-
-  populateCategorySelect();
-  updateCloudStatusBadge();
-  renderLicenseBadge();
+  if (selY && selY.options.length) { const curY = selY.value; Array.from(selY.options).forEach(opt => { opt.textContent = opt.value + (state.lang === 'BG' ? ' г.' : ''); }); selY.value = curY; }
+  const selM = document.getElementById('selMonth'), curM = parseInt(selM.value) || 0;
+  selM.innerHTML = ''; t('months').forEach((m, idx) => { const opt = document.createElement('option'); opt.value = idx; opt.textContent = m; if (idx === curM) opt.selected = true; selM.appendChild(opt); });
+  populateDaysSelect(parseInt(selY.value) || new Date().getFullYear(), curM, parseInt(document.getElementById('selDay').value) || 1);
+  populateCategorySelect(); updateCloudStatusBadge(); renderLicenseBadge();
 }
 
-function setLang(lang) {
-  state.lang = lang;
-  saveState();
-  applyTranslations();
-  loadSalaryUIForCurrentSelection();
-  if (typeof renderWorkHours === 'function') renderWorkHours();
-  renderAll();
-  if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts();
-}
-
-function updateCurrencyButtons() {
-  const c = state.currency;
-  ['curCZK', 'fcCurCZK'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', c === 'CZK'); });
-  ['curEUR', 'fcCurEUR'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', c === 'EUR'); });
-  ['curUSD', 'fcCurUSD'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', c === 'USD'); });
-}
-
-function setCurrency(cur) {
-  state.currency = normalizeCurCode(cur);
-  updateCurrencyButtons();
-  saveState();
-  renderAll();
-  if (document.getElementById('tab-forecasts').classList.contains('active')) {
-    renderForecasts();
-  }
-}
+function setLang(lang) { state.lang = lang; saveState(); applyTranslations(); loadSalaryUIForCurrentSelection(); if (typeof renderWorkHours === 'function') renderWorkHours(); renderAll(); if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts(); }
+function updateCurrencyButtons() { const c = state.currency; ['curCZK', 'fcCurCZK'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', c === 'CZK'); }); ['curEUR', 'fcCurEUR'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', c === 'EUR'); }); ['curUSD', 'fcCurUSD'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', c === 'USD'); }); }
+function setCurrency(cur) { state.currency = normalizeCurCode(cur); updateCurrencyButtons(); saveState(); renderAll(); if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts(); }
 
 function initDateSelectors() {
-  const now = new Date();
-  const curY = now.getFullYear();
-  const curM = now.getMonth();
-  const curD = now.getDate();
-
-  const selY = document.getElementById('selYear');
-  selY.innerHTML = '';
-  for (let y = 2024; y <= 2050; y++) {
-    const opt = document.createElement('option');
-    opt.value = y; opt.textContent = y + (state.lang === 'BG' ? ' г.' : '');
-    if (y === curY) opt.selected = true;
-    selY.appendChild(opt);
-  }
-
-  const selM = document.getElementById('selMonth');
-  selM.innerHTML = '';
-  t('months').forEach((m, idx) => {
-    const opt = document.createElement('option');
-    opt.value = idx; opt.textContent = m;
-    if (idx === curM) opt.selected = true;
-    selM.appendChild(opt);
-  });
-
+  const now = new Date(), curY = now.getFullYear(), curM = now.getMonth(), curD = now.getDate();
+  const selY = document.getElementById('selYear'); selY.innerHTML = '';
+  for (let y = 2024; y <= 2050; y++) { const opt = document.createElement('option'); opt.value = y; opt.textContent = y + (state.lang === 'BG' ? ' г.' : ''); if (y === curY) opt.selected = true; selY.appendChild(opt); }
+  const selM = document.getElementById('selMonth'); selM.innerHTML = '';
+  t('months').forEach((m, idx) => { const opt = document.createElement('option'); opt.value = idx; opt.textContent = m; if (idx === curM) opt.selected = true; selM.appendChild(opt); });
   populateDaysSelect(curY, curM, curD);
   document.getElementById('txDate').value = `${curY}-${String(curM + 1).padStart(2, '0')}-${String(curD).padStart(2, '0')}`;
   document.getElementById('advDate').value = document.getElementById('txDate').value;
 }
-
 function populateDaysSelect(year, month, selectedDay = 1) {
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const selD = document.getElementById('selDay');
-  selD.innerHTML = '';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const opt = document.createElement('option');
-    opt.value = d; opt.textContent = d + '. ' + t('months')[month].slice(0, 3);
-    if (d === Math.min(selectedDay, daysInMonth)) opt.selected = true;
-    selD.appendChild(opt);
-  }
+  const daysInMonth = new Date(year, month + 1, 0).getDate(), selD = document.getElementById('selDay'); selD.innerHTML = '';
+  for (let d = 1; d <= daysInMonth; d++) { const opt = document.createElement('option'); opt.value = d; opt.textContent = d + '. ' + t('months')[month].slice(0, 3); if (d === Math.min(selectedDay, daysInMonth)) opt.selected = true; selD.appendChild(opt); }
 }
-
-function onDateChange() {
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
-  const prevD = parseInt(document.getElementById('selDay').value) || 1;
-  populateDaysSelect(y, m, prevD);
-  loadSalaryUIForCurrentSelection();
-  renderAll();
-  if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts();
-}
-
-function goToday() {
-  const now = new Date();
-  document.getElementById('selYear').value = now.getFullYear();
-  document.getElementById('selMonth').value = now.getMonth();
-  populateDaysSelect(now.getFullYear(), now.getMonth(), now.getDate());
-  loadSalaryUIForCurrentSelection();
-  renderAll();
-  if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts();
-}
-
-function toggleRollover() {
-  state.rollover = document.getElementById('rolloverToggle').checked;
-  saveState();
-  renderAll();
-  if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts();
-}
+function onDateChange() { populateDaysSelect(parseInt(document.getElementById('selYear').value), parseInt(document.getElementById('selMonth').value), parseInt(document.getElementById('selDay').value) || 1); loadSalaryUIForCurrentSelection(); renderAll(); if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts(); }
+function goToday() { const now = new Date(); document.getElementById('selYear').value = now.getFullYear(); document.getElementById('selMonth').value = now.getMonth(); populateDaysSelect(now.getFullYear(), now.getMonth(), now.getDate()); loadSalaryUIForCurrentSelection(); renderAll(); if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts(); }
+function toggleRollover() { state.rollover = document.getElementById('rolloverToggle').checked; saveState(); renderAll(); if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts(); }
 
 function switchTab(tabId) {
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -2398,377 +2181,143 @@ function switchTab(tabId) {
 
 function renderUsersBar() {
   const bar = document.getElementById('usersBar');
-  let html = `<button class="user-chip ${state.activeUserId === 'all' ? 'active' : ''}" onclick="selectUser('all')">
-    <span class="user-dot" style="background:linear-gradient(135deg,#38bdf8,#a855f7)"></span> ${escHtml(t('allHousehold'))}
-  </button>`;
-  state.users.forEach(u => {
-    html += `<button class="user-chip ${state.activeUserId === u.id ? 'active' : ''}" onclick="selectUser('${escHtml(u.id)}')">
-      <span class="user-dot" style="background:${escHtml(u.color)}"></span> ${escHtml(u.name)}
-    </button>`;
-  });
+  let html = `<button class="user-chip ${state.activeUserId === 'all' ? 'active' : ''}" onclick="selectUser('all')"><span class="user-dot" style="background:linear-gradient(135deg,#38bdf8,#a855f7)"></span> ${escHtml(t('allHousehold'))}</button>`;
+  state.users.forEach(u => { html += `<button class="user-chip ${state.activeUserId === u.id ? 'active' : ''}" onclick="selectUser('${escHtml(u.id)}')"><span class="user-dot" style="background:${escHtml(u.color)}"></span> ${escHtml(u.name)}</button>`; });
   html += `<button class="user-chip" onclick="openUserModal()">+ ${escHtml(t('usersBtn'))}</button>`;
   bar.innerHTML = html;
-
   const txUser = document.getElementById('txUser');
-  if (txUser) {
-    txUser.innerHTML = state.users.map(u => `<option value="${escHtml(u.id)}">${escHtml(u.name)}</option>`).join('');
-    if (state.activeUserId !== 'all') txUser.value = state.activeUserId;
-  }
+  if (txUser) { txUser.innerHTML = state.users.map(u => `<option value="${escHtml(u.id)}">${escHtml(u.name)}</option>`).join(''); if (state.activeUserId !== 'all') txUser.value = state.activeUserId; }
 }
+function selectUser(uid) { state.activeUserId = uid; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (typeof window.whSyncAccountFromUser === 'function') window.whSyncAccountFromUser(uid); loadSalaryUIForCurrentSelection(); renderAll(); if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts(); }
+function openUserModal() { renderUsersManageList(); document.getElementById('userModal').classList.add('open'); }
+function renderUsersManageList() { document.getElementById('usersManageList').innerHTML = state.users.map(u => `<div class="tx-item"><div class="tx-left"><span class="user-dot" style="background:${escHtml(u.color)};width:14px;height:14px;"></span><strong>${escHtml(u.name)}</strong></div><div class="tx-right"><button class="btn-edit" onclick="editUser('${escHtml(u.id)}')">✏️</button>${state.users.length > 1 ? `<button class="btn-red" onclick="deleteUser('${escHtml(u.id)}')">🗑️</button>` : ''}</div></div>`).join(''); }
+function editUser(id) { const u = state.users.find(x => x.id === id); if (!u) return; document.getElementById('editUserId').value = u.id; document.getElementById('newUserName').value = u.name; document.getElementById('newUserColor').value = u.color; }
+function saveUser() { const id = document.getElementById('editUserId').value, name = document.getElementById('newUserName').value.trim(), color = document.getElementById('newUserColor').value; if (!name) return; if (id) { const u = state.users.find(x => x.id === id); if (u) { u.name = name; u.color = color; } } else state.users.push({ id: 'u_' + Date.now(), name, color }); document.getElementById('editUserId').value = ''; document.getElementById('newUserName').value = ''; saveState(); renderUsersManageList(); renderAll(); }
+function deleteUser(id) { state.users = state.users.filter(u => u.id !== id); if (state.activeUserId === id) state.activeUserId = 'all'; saveState(); renderUsersManageList(); renderAll(); }
 
-function selectUser(uid) {
-  state.activeUserId = uid;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  if (typeof window.whSyncAccountFromUser === 'function') window.whSyncAccountFromUser(uid);
-  loadSalaryUIForCurrentSelection();
-  renderAll();
-  if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts();
-}
-
-function openUserModal() {
-  renderUsersManageList();
-  document.getElementById('userModal').classList.add('open');
-}
-
-function renderUsersManageList() {
-  const list = document.getElementById('usersManageList');
-  list.innerHTML = state.users.map(u => `
-    <div class="tx-item">
-      <div class="tx-left">
-        <span class="user-dot" style="background:${escHtml(u.color)};width:14px;height:14px;"></span>
-        <strong>${escHtml(u.name)}</strong>
-      </div>
-      <div class="tx-right">
-        <button class="btn-edit" onclick="editUser('${escHtml(u.id)}')">✏️</button>
-        ${state.users.length > 1 ? `<button class="btn-red" onclick="deleteUser('${escHtml(u.id)}')">🗑️</button>` : ''}
-      </div>
-    </div>
-  `).join('');
-}
-
-function editUser(id) {
-  const u = state.users.find(x => x.id === id);
-  if (!u) return;
-  document.getElementById('editUserId').value = u.id;
-  document.getElementById('newUserName').value = u.name;
-  document.getElementById('newUserColor').value = u.color;
-}
-
-function saveUser() {
-  const id = document.getElementById('editUserId').value;
-  const name = document.getElementById('newUserName').value.trim();
-  const color = document.getElementById('newUserColor').value;
-  if (!name) return;
-  if (id) {
-    const u = state.users.find(x => x.id === id);
-    if (u) { u.name = name; u.color = color; }
-  } else {
-    state.users.push({ id: 'u_' + Date.now(), name, color });
-  }
-  document.getElementById('editUserId').value = '';
-  document.getElementById('newUserName').value = '';
-  saveState();
-  renderUsersManageList();
-  renderAll();
-}
-
-function deleteUser(id) {
-  state.users = state.users.filter(u => u.id !== id);
-  if (state.activeUserId === id) state.activeUserId = 'all';
-  saveState();
-  renderUsersManageList();
-  renderAll();
-}
-
-function getActiveSalaryUser() {
-  if (state.activeUserId !== 'all') return state.users.find(u => u.id === state.activeUserId) || state.users[0];
-  return state.users[0];
-}
-
-function getPrevMonthYM(year, monthIdx) {
-  let y = year, m = monthIdx - 1;
-  if (m < 0) { m = 11; y -= 1; }
-  return { year: y, monthIdx: m };
-}
-
-function getSalaryKey(userId, year, monthIdx) {
-  return `${userId}_${year}-${String(monthIdx + 1).padStart(2, '0')}`;
-}
+function getActiveSalaryUser() { return state.activeUserId !== 'all' ? (state.users.find(u => u.id === state.activeUserId) || state.users[0]) : state.users[0]; }
+function getPrevMonthYM(year, monthIdx) { let y = year, m = monthIdx - 1; if (m < 0) { m = 11; y -= 1; } return { year: y, monthIdx: m }; }
+function getSalaryKey(userId, year, monthIdx) { return `${userId}_${year}-${String(monthIdx + 1).padStart(2, '0')}`; }
 
 function getOrCreateSalaryRecord(userId, year, monthIdx) {
   const key = getSalaryKey(userId, year, monthIdx);
   if (state.salaries[key]) return state.salaries[key];
   const userKeys = Object.keys(state.salaries).filter(k => k.startsWith(userId + '_')).sort();
   for (let i = userKeys.length - 1; i >= 0; i--) {
-    if (userKeys[i] < key) {
-      const clone = JSON.parse(JSON.stringify(state.salaries[userKeys[i]]));
-      clone.advances = [];
-      return clone;
-    }
+    if (userKeys[i] < key) { const clone = JSON.parse(JSON.stringify(state.salaries[userKeys[i]])); clone.advances = []; return clone; }
   }
-  return {
-    country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes',
-    hourlyRate: 155, monthlyGross: 32000, hours: 168,
-    nightHours: 0, weekendHours: 0, overtimeHours: 0,
-    bonus: 0, mealVoucher: 0, taxDiscount: 2570,
-    advances: []
-  };
+  const ts = ensureTaxSettings();
+  return { country: 'CZ', contract: 'HPP', payMode: 'net_hourly', calcGrossByLaw: 'yes', hourlyRate: 155, monthlyGross: 32000, hours: 168, nightHours: 0, weekendHours: 0, overtimeHours: 0, bonus: 0, mealVoucher: 0, taxDiscount: ts.enabled ? (Number(ts.customAmount) || 0) : 0, advances: [] };
 }
 
-function getSalaryCur(country) {
-  if (country === 'CZ') return 'CZK';
-  if (country === 'US') return 'USD';
-  return 'EUR';
-}
-
+function getSalaryCur(country) { return country === 'CZ' ? 'CZK' : (country === 'US' ? 'USD' : 'EUR'); }
 function calcNetFromGross(gross, rec) {
   let social = 0, health = 0, tax = 0;
   if (rec.country === 'CZ') {
-    if (rec.contract === 'HPP') {
-      social = Math.round(gross * 0.071);
-      health = Math.round(gross * 0.045);
-      const rawTax = Math.ceil(gross / 100) * 100 * 0.15;
-      tax = Math.max(0, Math.round(rawTax - (Number(rec.taxDiscount) || 0)));
-    } else {
-      if (gross > 11500) { social = Math.round(gross * 0.071); health = Math.round(gross * 0.045); }
-      tax = Math.max(0, Math.round(gross * 0.15) - (Number(rec.taxDiscount) || 0));
-    }
+    if (rec.contract === 'HPP') { social = Math.round(gross * 0.071); health = Math.round(gross * 0.045); tax = Math.max(0, Math.round(Math.ceil(gross / 100) * 100 * 0.15) - (Number(rec.taxDiscount) || 0)); }
+    else { if (gross > 11500) { social = Math.round(gross * 0.071); health = Math.round(gross * 0.045); } tax = Math.max(0, Math.round(gross * 0.15) - (Number(rec.taxDiscount) || 0)); }
     return { netBeforeMeal: gross - social - health - tax, social, health, tax };
   } else if (rec.country === 'US') {
-    social = gross * 0.0765;
-    tax = Math.max(0, gross - (Number(rec.taxDiscount) || 0)) * 0.12;
+    social = gross * 0.0765; tax = Math.max(0, gross - (Number(rec.taxDiscount) || 0)) * 0.12;
     return { netBeforeMeal: gross - social - tax, social, health: 0, tax };
   } else {
-    const insBase = Math.min(gross, 2111.64);
-    social = rec.contract === 'HPP' ? insBase * 0.1378 : insBase * 0.0978;
-    tax = Math.max(0, gross - social - (Number(rec.taxDiscount) || 0)) * 0.10;
+    const insBase = Math.min(gross, 2111.64); social = rec.contract === 'HPP' ? insBase * 0.1378 : insBase * 0.0978; tax = Math.max(0, gross - social - (Number(rec.taxDiscount) || 0)) * 0.10;
     return { netBeforeMeal: gross - social - tax, social, health: 0, tax };
   }
 }
-
 function solveGrossFromTargetNet(targetNetBeforeMeal, rec) {
   if (targetNetBeforeMeal <= 0) return 0;
   let lo = targetNetBeforeMeal * 0.8, hi = targetNetBeforeMeal * 2.2 + 5000;
-  for (let i = 0; i < 60; i++) {
-    const mid = (lo + hi) / 2;
-    if (calcNetFromGross(mid, rec).netBeforeMeal < targetNetBeforeMeal) lo = mid;
-    else hi = mid;
-  }
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (calcNetFromGross(mid, rec).netBeforeMeal < targetNetBeforeMeal) lo = mid; else hi = mid; }
   return Math.round(((lo + hi) / 2) * 100) / 100;
 }
-
 function computeSalaryNumbers(rec) {
-  const baseHours = Number(rec.hours) || 0;
-  const rateInput = Number(rec.hourlyRate) || 0;
-  const bonus = Number(rec.bonus) || 0;
-  const mealVoucher = Number(rec.mealVoucher) || 0;
-  const calcByLaw = (rec.calcGrossByLaw || 'yes') === 'yes';
-  const cur = getSalaryCur(rec.country);
-
+  const baseHours = Number(rec.hours) || 0, rateInput = Number(rec.hourlyRate) || 0, bonus = Number(rec.bonus) || 0, mealVoucher = Number(rec.mealVoucher) || 0, calcByLaw = (rec.calcGrossByLaw || 'yes') === 'yes', cur = getSalaryCur(rec.country);
   let totalGross = 0, social = 0, health = 0, tax = 0, net = 0;
   if (rec.payMode === 'net_hourly') {
-    const targetNetBeforeMeal = rateInput * baseHours
-      + (Number(rec.nightHours) || 0) * rateInput * 0.10
-      + (Number(rec.weekendHours) || 0) * rateInput * 0.10
-      + (Number(rec.overtimeHours) || 0) * rateInput * 0.25;
-    if (calcByLaw) {
-      totalGross = solveGrossFromTargetNet(targetNetBeforeMeal, rec) + bonus;
-      const bd = calcNetFromGross(totalGross, rec);
-      social = bd.social; health = bd.health; tax = bd.tax;
-      net = bd.netBeforeMeal + mealVoucher;
-    } else {
-      net = targetNetBeforeMeal + bonus + mealVoucher;
-    }
+    const targetNetBeforeMeal = rateInput * baseHours + (Number(rec.nightHours) || 0) * rateInput * 0.10 + (Number(rec.weekendHours) || 0) * rateInput * 0.10 + (Number(rec.overtimeHours) || 0) * rateInput * 0.25;
+    if (calcByLaw) { totalGross = solveGrossFromTargetNet(targetNetBeforeMeal, rec) + bonus; const bd = calcNetFromGross(totalGross, rec); social = bd.social; health = bd.health; tax = bd.tax; net = bd.netBeforeMeal + mealVoucher; }
+    else net = targetNetBeforeMeal + bonus + mealVoucher;
   } else {
     const hourly = rec.payMode === 'hourly' ? rateInput : (baseHours > 0 ? (Number(rec.monthlyGross) || 0) / baseHours : 0);
-    const baseGross = rec.payMode === 'hourly' ? hourly * baseHours : (Number(rec.monthlyGross) || 0);
-    totalGross = baseGross
-      + (Number(rec.nightHours) || 0) * hourly * 0.10
-      + (Number(rec.weekendHours) || 0) * hourly * 0.10
-      + (Number(rec.overtimeHours) || 0) * hourly * 0.25
-      + bonus;
-    if (calcByLaw) {
-      const bd = calcNetFromGross(totalGross, rec);
-      social = bd.social; health = bd.health; tax = bd.tax;
-      net = bd.netBeforeMeal + mealVoucher;
-    } else {
-      net = totalGross + mealVoucher;
-    }
+    totalGross = (rec.payMode === 'hourly' ? hourly * baseHours : (Number(rec.monthlyGross) || 0)) + (Number(rec.nightHours) || 0) * hourly * 0.10 + (Number(rec.weekendHours) || 0) * hourly * 0.10 + (Number(rec.overtimeHours) || 0) * hourly * 0.25 + bonus;
+    if (calcByLaw) { const bd = calcNetFromGross(totalGross, rec); social = bd.social; health = bd.health; tax = bd.tax; net = bd.netBeforeMeal + mealVoucher; }
+    else net = totalGross + mealVoucher;
   }
-
-  const advancesList = rec.advances || [];
-  const advancesSum = advancesList.reduce((acc, a) => {
-    return acc + convertCurrency(Number(a.amount) || 0, normalizeCurCode(a.currency || cur), cur);
-  }, 0);
-
+  const advancesList = rec.advances || [], advancesSum = advancesList.reduce((acc, a) => acc + convertCurrency(Number(a.amount) || 0, normalizeCurCode(a.currency || cur), cur), 0);
   return { cur, totalGross, social, health, tax, mealVoucher, calcByLaw, deductions: social + health + tax, net, advancesSum, advancesList, remaining: net - advancesSum };
 }
 
 function loadSalaryUIForCurrentSelection() {
-  const user = getActiveSalaryUser();
-  if (!user) return;
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
+  const user = getActiveSalaryUser(); if (!user) return;
+  const y = parseInt(document.getElementById('selYear').value), m = parseInt(document.getElementById('selMonth').value);
   document.getElementById('salaryUserBadge').textContent = `${user.name} • ${t('months')[m]} ${y}`;
-  const rec = getOrCreateSalaryRecord(user.id, y, m);
-  document.getElementById('salCountry').value = rec.country;
-  document.getElementById('salContract').value = rec.contract;
-  document.getElementById('salPayMode').value = rec.payMode || 'net_hourly';
-  document.getElementById('salCalcGrossByLaw').value = rec.calcGrossByLaw || 'yes';
-  document.getElementById('salHourlyRate').value = rec.hourlyRate;
-  document.getElementById('salMonthlyGross').value = rec.monthlyGross;
-  document.getElementById('salHours').value = rec.hours;
-  document.getElementById('salNightHours').value = rec.nightHours || 0;
-  document.getElementById('salWeekendHours').value = rec.weekendHours || 0;
-  document.getElementById('salOvertimeHours').value = rec.overtimeHours || 0;
-  document.getElementById('salBonus').value = rec.bonus || 0;
-  document.getElementById('salMealVoucher').value = rec.mealVoucher || 0;
-  document.getElementById('salTaxDiscount').value = rec.taxDiscount ?? (rec.country === 'CZ' ? 2570 : 0);
-  togglePayModeUI(false);
-  updateSalaryLabels();
-  calcSalaryPreview();
-  renderAdvancesList(rec);
+  const rec = getOrCreateSalaryRecord(user.id, y, m), _ts = ensureTaxSettings();
+  document.getElementById('salCountry').value = rec.country; document.getElementById('salContract').value = rec.contract;
+  document.getElementById('salPayMode').value = rec.payMode || 'net_hourly'; document.getElementById('salCalcGrossByLaw').value = rec.calcGrossByLaw || 'yes';
+  document.getElementById('salHourlyRate').value = rec.hourlyRate; document.getElementById('salMonthlyGross').value = rec.monthlyGross;
+  document.getElementById('salHours').value = rec.hours; document.getElementById('salNightHours').value = rec.nightHours || 0;
+  document.getElementById('salWeekendHours').value = rec.weekendHours || 0; document.getElementById('salOvertimeHours').value = rec.overtimeHours || 0;
+  document.getElementById('salBonus').value = rec.bonus || 0; document.getElementById('salMealVoucher').value = rec.mealVoucher || 0;
+  document.getElementById('salTaxDiscount').value = _ts.enabled ? (Number(_ts.customAmount) || 0) : 0;
+  togglePayModeUI(false); updateSalaryLabels(); calcSalaryPreview(); renderAdvancesList(rec);
 }
-
-function onCountryChange() {
-  const c = document.getElementById('salCountry').value;
-  document.getElementById('salTaxDiscount').value = c === 'CZ' ? 2570 : 0;
-  updateSalaryLabels();
-  calcSalaryPreview();
-}
-
+function onCountryChange() { updateSalaryLabels(); calcSalaryPreview(); }
 function updateSalaryLabels() {
-  const c = document.getElementById('salCountry').value;
-  const unit = c === 'CZ' ? 'Kč' : (c === 'US' ? '$' : '€');
-  const isNetHourly = document.getElementById('salPayMode').value === 'net_hourly';
+  const c = document.getElementById('salCountry').value, unit = c === 'CZ' ? 'Kč' : (c === 'US' ? '$' : '€'), isNetHourly = document.getElementById('salPayMode').value === 'net_hourly';
   document.getElementById('hourlyRateLabel').textContent = isNetHourly ? `Net / ${unit}/h` : `Gross / ${unit}/h`;
   document.getElementById('monthlyGrossLabel').textContent = `Monthly Gross (${unit})`;
 }
-
 function togglePayModeUI(recalc = true) {
   const mode = document.getElementById('salPayMode').value;
   document.getElementById('hourlyRateWrap').style.display = (mode === 'hourly' || mode === 'net_hourly') ? 'flex' : 'none';
   document.getElementById('monthlyGrossWrap').style.display = mode === 'monthly' ? 'flex' : 'none';
-  updateSalaryLabels();
-  if (recalc) calcSalaryPreview();
+  updateSalaryLabels(); if (recalc) calcSalaryPreview();
 }
-
 function addSalHours(h) { const el = document.getElementById('salHours'); el.value = (Number(el.value) || 0) + h; calcSalaryPreview(); }
 function setSalHours(h) { document.getElementById('salHours').value = h; calcSalaryPreview(); }
 
 function readSalaryFromForm() {
-  const user = getActiveSalaryUser();
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
-  const existing = getOrCreateSalaryRecord(user.id, y, m);
-  return {
-    country: document.getElementById('salCountry').value,
-    contract: document.getElementById('salContract').value,
-    payMode: document.getElementById('salPayMode').value,
-    calcGrossByLaw: document.getElementById('salCalcGrossByLaw').value,
-    hourlyRate: Number(document.getElementById('salHourlyRate').value) || 0,
-    monthlyGross: Number(document.getElementById('salMonthlyGross').value) || 0,
-    hours: Number(document.getElementById('salHours').value) || 0,
-    nightHours: Number(document.getElementById('salNightHours').value) || 0,
-    weekendHours: Number(document.getElementById('salWeekendHours').value) || 0,
-    overtimeHours: Number(document.getElementById('salOvertimeHours').value) || 0,
-    bonus: Number(document.getElementById('salBonus').value) || 0,
-    mealVoucher: Number(document.getElementById('salMealVoucher').value) || 0,
-    taxDiscount: Number(document.getElementById('salTaxDiscount').value) || 0,
-    advances: existing.advances || []
-  };
+  const user = getActiveSalaryUser(), y = parseInt(document.getElementById('selYear').value), m = parseInt(document.getElementById('selMonth').value), existing = getOrCreateSalaryRecord(user.id, y, m);
+  return { country: document.getElementById('salCountry').value, contract: document.getElementById('salContract').value, payMode: document.getElementById('salPayMode').value, calcGrossByLaw: document.getElementById('salCalcGrossByLaw').value, hourlyRate: Number(document.getElementById('salHourlyRate').value) || 0, monthlyGross: Number(document.getElementById('salMonthlyGross').value) || 0, hours: Number(document.getElementById('salHours').value) || 0, nightHours: Number(document.getElementById('salNightHours').value) || 0, weekendHours: Number(document.getElementById('salWeekendHours').value) || 0, overtimeHours: Number(document.getElementById('salOvertimeHours').value) || 0, bonus: Number(document.getElementById('salBonus').value) || 0, mealVoucher: Number(document.getElementById('salMealVoucher').value) || 0, taxDiscount: Number(document.getElementById('salTaxDiscount').value) || 0, advances: existing.advances || [] };
 }
-
 function calcSalaryPreview() {
-  const rec = readSalaryFromForm();
-  const res = computeSalaryNumbers(rec);
-  const f = (v) => formatInCurrency(v, res.cur);
+  const rec = readSalaryFromForm(), res = computeSalaryNumbers(rec), f = (v) => formatInCurrency(v, res.cur);
   document.getElementById('resGross').textContent = res.calcByLaw ? f(res.totalGross) : '—';
   document.getElementById('resDeductions').textContent = res.calcByLaw ? ('-' + f(res.deductions)) : '—';
-  document.getElementById('resNet').textContent = f(res.net);
-  document.getElementById('resRemaining').textContent = f(res.remaining);
+  document.getElementById('resNet').textContent = f(res.net); document.getElementById('resRemaining').textContent = f(res.remaining);
   document.getElementById('salBreakdownText').textContent = `${t('netSalary')}: ${f(res.net)} • ${t('advAmount')}: -${f(res.advancesSum)} • ${t('remainingPay')}: ${f(res.remaining)}`;
 }
-
 function saveAndSyncSalary(copyTo2050 = false) {
-  const user = getActiveSalaryUser();
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
-  const rec = readSalaryFromForm();
-  if (!copyTo2050) {
-    state.salaries[getSalaryKey(user.id, y, m)] = rec;
-    showToast(t('toastSaved'));
-  } else {
-    for (let yr = y; yr <= 2050; yr++) {
-      const startM = (yr === y) ? m : 0;
-      for (let mo = startM; mo < 12; mo++) {
-        const clone = JSON.parse(JSON.stringify(rec));
-        if (yr !== y || mo !== m) clone.advances = [];
-        state.salaries[getSalaryKey(user.id, yr, mo)] = clone;
-      }
-    }
+  const user = getActiveSalaryUser(), y = parseInt(document.getElementById('selYear').value), m = parseInt(document.getElementById('selMonth').value), rec = readSalaryFromForm();
+  if (!copyTo2050) { state.salaries[getSalaryKey(user.id, y, m)] = rec; showToast(t('toastSaved')); }
+  else {
+    for (let yr = y; yr <= 2050; yr++) { const startM = (yr === y) ? m : 0; for (let mo = startM; mo < 12; mo++) { const clone = JSON.parse(JSON.stringify(rec)); if (yr !== y || mo !== m) clone.advances = []; state.salaries[getSalaryKey(user.id, yr, mo)] = clone; } }
     showToast(t('toastCopied2050'));
   }
-  saveState();
-  renderAll();
+  saveState(); renderAll();
 }
-
 function addAdvance() {
-  const amount = Number(document.getElementById('advAmount').value);
-  if (!amount || amount <= 0) return;
-  const user = getActiveSalaryUser();
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
-  const key = getSalaryKey(user.id, y, m);
-  const rec = readSalaryFromForm();
-  rec.advances.push({
-    id: 'adv_' + Date.now(), amount, currency: getSalaryCur(rec.country),
-    date: document.getElementById('advDate').value || `${y}-${String(m + 1).padStart(2, '0')}-15`,
-    note: document.getElementById('advNote').value.trim() || t('defaultAdvanceNote')
-  });
-  state.salaries[key] = rec;
-  document.getElementById('advAmount').value = '';
-  document.getElementById('advNote').value = '';
+  const amount = Number(document.getElementById('advAmount').value); if (!amount || amount <= 0) return;
+  const user = getActiveSalaryUser(), y = parseInt(document.getElementById('selYear').value), m = parseInt(document.getElementById('selMonth').value), key = getSalaryKey(user.id, y, m), rec = readSalaryFromForm();
+  rec.advances.push({ id: 'adv_' + Date.now(), amount, currency: getSalaryCur(rec.country), date: document.getElementById('advDate').value || `${y}-${String(m + 1).padStart(2, '0')}-15`, note: document.getElementById('advNote').value.trim() || t('defaultAdvanceNote') });
+  state.salaries[key] = rec; document.getElementById('advAmount').value = ''; document.getElementById('advNote').value = '';
   saveState(); calcSalaryPreview(); renderAdvancesList(rec); renderAll();
 }
-
 function quickAdvance(amount, forcedCur = null) {
-  const user = getActiveSalaryUser();
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
-  const key = getSalaryKey(user.id, y, m);
-  const rec = readSalaryFromForm();
-  rec.advances.push({
-    id: 'adv_' + Date.now(), amount, currency: forcedCur || getSalaryCur(rec.country),
-    date: `${y}-${String(m + 1).padStart(2, '0')}-15`, note: t('quickAdvanceNote')
-  });
-  state.salaries[key] = rec;
-  saveState(); calcSalaryPreview(); renderAdvancesList(rec); renderAll();
+  const user = getActiveSalaryUser(), y = parseInt(document.getElementById('selYear').value), m = parseInt(document.getElementById('selMonth').value), key = getSalaryKey(user.id, y, m), rec = readSalaryFromForm();
+  rec.advances.push({ id: 'adv_' + Date.now(), amount, currency: forcedCur || getSalaryCur(rec.country), date: `${y}-${String(m + 1).padStart(2, '0')}-15`, note: t('quickAdvanceNote') });
+  state.salaries[key] = rec; saveState(); calcSalaryPreview(); renderAdvancesList(rec); renderAll();
 }
-
 function deleteAdvance(advId) {
-  const user = getActiveSalaryUser();
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
-  const key = getSalaryKey(user.id, y, m);
-  const rec = getOrCreateSalaryRecord(user.id, y, m);
-  rec.advances = (rec.advances || []).filter(a => a.id !== advId);
-  state.salaries[key] = rec;
+  const user = getActiveSalaryUser(), y = parseInt(document.getElementById('selYear').value), m = parseInt(document.getElementById('selMonth').value), key = getSalaryKey(user.id, y, m), rec = getOrCreateSalaryRecord(user.id, y, m);
+  rec.advances = (rec.advances || []).filter(a => a.id !== advId); state.salaries[key] = rec;
   saveState(); calcSalaryPreview(); renderAdvancesList(rec); renderAll();
 }
-
 function renderAdvancesList(rec) {
   const list = document.getElementById('advancesList');
-  if (!rec.advances || !rec.advances.length) {
-    list.innerHTML = `<div class="hint">${escHtml(t('noAdvances'))}</div>`;
-    return;
-  }
-  list.innerHTML = rec.advances.map(a => `
-    <div class="tx-item">
-      <div class="tx-left"><div class="tx-ico">💸</div><div><div class="tx-name">${escHtml(a.note)}</div><div class="tx-meta">${escHtml(a.date)} • ${escHtml(a.amount)} ${escHtml(a.currency)}</div></div></div>
-      <div class="tx-right"><span class="tx-amt c-amber">${fmt(a.amount, a.currency)}</span><button class="btn-red" onclick="deleteAdvance('${escHtml(a.id)}')">🗑️</button></div>
-    </div>
-  `).join('');
+  if (!rec.advances || !rec.advances.length) { list.innerHTML = `<div class="hint">${escHtml(t('noAdvances'))}</div>`; return; }
+  list.innerHTML = rec.advances.map(a => `<div class="tx-item"><div class="tx-left"><div class="tx-ico">💸</div><div><div class="tx-name">${escHtml(a.note)}</div><div class="tx-meta">${escHtml(a.date)} • ${escHtml(a.amount)} ${escHtml(a.currency)}</div></div></div><div class="tx-right"><span class="tx-amt c-amber">${fmt(a.amount, a.currency)}</span><button class="btn-red" onclick="deleteAdvance('${escHtml(a.id)}')">🗑️</button></div></div>`).join('');
 }
 
 function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
@@ -2778,60 +2327,32 @@ function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
     if (userFilter !== 'all' && tx.userId !== userFilter) return;
     const [ty, tm, td] = tx.date.split('-').map(Number);
     if (year * 12 + monthIdx < ty * 12 + (tm - 1)) return;
-    let matchesMonth = (tx.repeat === 'once' && ty === year && (tm - 1) === monthIdx)
-      || (tx.repeat === 'monthly' && year <= 2050)
-      || (tx.repeat === 'yearly' && (tm - 1) === monthIdx && year <= 2050);
-    if (matchesMonth) {
+    if ((tx.repeat === 'once' && ty === year && (tm - 1) === monthIdx) || (tx.repeat === 'monthly' && year <= 2050) || (tx.repeat === 'yearly' && (tm - 1) === monthIdx && year <= 2050)) {
       const day = Math.min(td, new Date(year, monthIdx + 1, 0).getDate());
       items.push({ ...tx, virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, day, isSalary: false });
     }
   });
-
-  const prevYM = getPrevMonthYM(year, monthIdx);
-  const targetUsers = userFilter === 'all' ? state.users : state.users.filter(u => u.id === userFilter);
-  const earnedPrefix = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}-`;
-  const earnedMonthKey = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}`;
-  const earnedDim = new Date(prevYM.year, prevYM.monthIdx + 1, 0).getDate();
-  const earnedLabel = `${t('months')[prevYM.monthIdx]} ${prevYM.year}`;
-
+  const prevYM = getPrevMonthYM(year, monthIdx), targetUsers = userFilter === 'all' ? state.users : state.users.filter(u => u.id === userFilter);
+  const earnedPrefix = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}-`, earnedMonthKey = `${prevYM.year}-${String(prevYM.monthIdx + 1).padStart(2, '0')}`, earnedDim = new Date(prevYM.year, prevYM.monthIdx + 1, 0).getDate(), earnedLabel = `${t('months')[prevYM.monthIdx]} ${prevYM.year}`;
   targetUsers.forEach(u => {
     const accKey = (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) ? 'emilia' : 'venelin';
-    let whData = null;
-    try { whData = JSON.parse(localStorage.getItem('fin_kompas_workhours_' + accKey) || 'null'); } catch (e) {}
+    let whData = null; try { whData = JSON.parse(localStorage.getItem('fin_kompas_workhours_' + accKey) || 'null'); } catch (e) {}
     let totalH = 0, totalEx = 0, totalAdv = 0, hasWhEntries = false;
     if (whData && whData.days) {
       for (let d = 1; d <= earnedDim; d++) {
-        const r = whData.days[earnedPrefix + String(d).padStart(2, '0')] || {};
-        const hrs = (r.w === 'no' ? 0 : (parseFloat(r.h) || 0));
-        const ex = parseFloat(r.ex) || 0;
-        const adv = parseFloat(r.advAmt) || 0;
+        const r = whData.days[earnedPrefix + String(d).padStart(2, '0')] || {}, hrs = (r.w === 'no' ? 0 : (parseFloat(r.h) || 0)), ex = parseFloat(r.ex) || 0, adv = parseFloat(r.advAmt) || 0;
         if (hrs > 0 || ex > 0 || adv > 0 || r.w === 'yes') hasWhEntries = true;
         totalH += hrs; totalEx += ex; totalAdv += adv;
       }
     }
     if (whData && hasWhEntries && totalH > 0) {
-      const rate = parseFloat(whData.rate) || 0;
-      const curRaw = whData.cur || 'Kč';
-      const mr = (whData.rent && whData.rent[earnedMonthKey]) || {};
-      const payoutAmount = Math.max(0, totalH * rate + totalEx + (parseFloat(mr.car) || 0) - totalAdv - (mr.paid ? (parseFloat(mr.amt) || 0) : 0));
-      items.push({
-        id: 'sal_wh_' + accKey + '_' + earnedMonthKey, userId: u.id, type: 'income', categoryId: 'c_sal',
-        amount: payoutAmount, currency: normalizeCurCode(curRaw),
-        virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`, day: 16, status: 'paid',
-        note: `${t('salaryForWord')} ${earnedLabel} (${u.name} • ${totalH}${t('whHourShort')} × ${rate} ${curRaw})`, isSalary: true
-      });
+      const rate = parseFloat(whData.rate) || 0, curRaw = whData.cur || 'Kč', mr = (whData.rent && whData.rent[earnedMonthKey]) || {};
+      items.push({ id: 'sal_wh_' + accKey + '_' + earnedMonthKey, userId: u.id, type: 'income', categoryId: 'c_sal', amount: Math.max(0, totalH * rate + totalEx + (parseFloat(mr.car) || 0) - totalAdv - (mr.paid ? (parseFloat(mr.amt) || 0) : 0)), currency: normalizeCurCode(curRaw), virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`, day: 16, status: 'paid', note: `${t('salaryForWord')} ${earnedLabel} (${u.name} • ${totalH}${t('whHourShort')} × ${rate} ${curRaw})`, isSalary: true });
     } else {
       const rec = state.salaries[getSalaryKey(u.id, prevYM.year, prevYM.monthIdx)];
       if (rec && (Number(rec.hours) > 0 || Number(rec.monthlyGross) > 0)) {
         const calc = computeSalaryNumbers(rec);
-        if (calc.net > 0) {
-          items.push({
-            id: 'sal_' + getSalaryKey(u.id, prevYM.year, prevYM.monthIdx), userId: u.id, type: 'income', categoryId: 'c_sal',
-            amount: Math.max(0, calc.remaining), currency: calc.cur,
-            virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`, day: 16, status: 'paid',
-            note: `${t('salaryForWord')} ${earnedLabel} (${u.name} • ${rec.hours}${t('whHourShort')})`, isSalary: true
-          });
-        }
+        if (calc.net > 0) items.push({ id: 'sal_' + getSalaryKey(u.id, prevYM.year, prevYM.monthIdx), userId: u.id, type: 'income', categoryId: 'c_sal', amount: Math.max(0, calc.remaining), currency: calc.cur, virtualDate: `${year}-${String(monthIdx + 1).padStart(2, '0')}-16`, day: 16, status: 'paid', note: `${t('salaryForWord')} ${earnedLabel} (${u.name} • ${rec.hours}${t('whHourShort')})`, isSalary: true });
       }
     }
   });
@@ -2841,509 +2362,188 @@ function getMonthItems(year, monthIdx, userFilter = state.activeUserId) {
 function calculateRolloverBalance(year, monthIdx, userFilter) {
   if (!state.rollover) return 0;
   let running = 0;
-  for (let y = 2024; y <= year; y++) {
-    const endM = (y === year) ? monthIdx : 12;
-    for (let m = 0; m < endM; m++) {
-      getMonthItems(y, m, userFilter).forEach(it => {
-        const val = toDisplay(it.amount, it.currency);
-        running += it.type === 'income' ? val : -val;
-      });
-    }
-  }
+  for (let y = 2024; y <= year; y++) { const endM = (y === year) ? monthIdx : 12; for (let m = 0; m < endM; m++) getMonthItems(y, m, userFilter).forEach(it => { const val = toDisplay(it.amount, it.currency); running += it.type === 'income' ? val : -val; }); }
   return running;
 }
 
 function renderAll() {
-  renderUsersBar();
-  document.getElementById('rateLabel').textContent = `${Number(state.rate).toFixed(2)} / ${Number(state.rateUSD).toFixed(2)}`;
-  document.getElementById('rolloverToggle').checked = state.rollover;
-  updateCurrencyButtons();
-
-  const gran = document.getElementById('viewGranularity').value;
-  const year = parseInt(document.getElementById('selYear').value);
-  const month = parseInt(document.getElementById('selMonth').value);
-  const day = parseInt(document.getElementById('selDay').value) || 1;
-
-  document.getElementById('selMonth').style.display = gran === 'year' ? 'none' : 'inline-block';
-  document.getElementById('selDay').style.display = gran === 'day' ? 'inline-block' : 'none';
-
+  renderUsersBar(); document.getElementById('rateLabel').textContent = `${Number(state.rate).toFixed(2)} / ${Number(state.rateUSD).toFixed(2)}`;
+  document.getElementById('rolloverToggle').checked = state.rollover; updateCurrencyButtons();
+  const gran = document.getElementById('viewGranularity').value, year = parseInt(document.getElementById('selYear').value), month = parseInt(document.getElementById('selMonth').value), day = parseInt(document.getElementById('selDay').value) || 1;
+  document.getElementById('selMonth').style.display = gran === 'year' ? 'none' : 'inline-block'; document.getElementById('selDay').style.display = gran === 'day' ? 'inline-block' : 'none';
   let items = [];
-  if (gran === 'year') {
-    for (let m = 0; m < 12; m++) items = items.concat(getMonthItems(year, m));
-  } else {
-    items = getMonthItems(year, month);
-    if (gran === 'day') items = items.filter(it => it.day === day);
-  }
-
-  let inc = 0, exp = 0;
-  items.forEach(it => {
-    const v = toDisplay(it.amount, it.currency);
-    if (it.type === 'income') inc += v; else exp += v;
-  });
-
-  const prevRollover = (gran === 'month' && state.rollover) ? calculateRolloverBalance(year, month, state.activeUserId) : 0;
-  const totalBal = inc - exp + prevRollover;
-  const fmtCur = (v) => formatInCurrency(v, state.currency);
-
-  document.getElementById('kpiIncome').textContent = fmtCur(inc);
-  document.getElementById('kpiExpense').textContent = fmtCur(exp);
-  document.getElementById('kpiBalance').textContent = fmtCur(totalBal);
-  document.getElementById('kpiBalance').className = 'kpi-val ' + (totalBal >= 0 ? 'c-blue' : 'c-red');
+  if (gran === 'year') { for (let m = 0; m < 12; m++) items = items.concat(getMonthItems(year, m)); } else { items = getMonthItems(year, month); if (gran === 'day') items = items.filter(it => it.day === day); }
+  let inc = 0, exp = 0; items.forEach(it => { const v = toDisplay(it.amount, it.currency); if (it.type === 'income') inc += v; else exp += v; });
+  const prevRollover = (gran === 'month' && state.rollover) ? calculateRolloverBalance(year, month, state.activeUserId) : 0, totalBal = inc - exp + prevRollover, fmtCur = (v) => formatInCurrency(v, state.currency);
+  document.getElementById('kpiIncome').textContent = fmtCur(inc); document.getElementById('kpiExpense').textContent = fmtCur(exp);
+  document.getElementById('kpiBalance').textContent = fmtCur(totalBal); document.getElementById('kpiBalance').className = 'kpi-val ' + (totalBal >= 0 ? 'c-blue' : 'c-red');
   document.getElementById('kpiRolloverSub').textContent = state.rollover && gran === 'month' ? `${t('withRollover')} ${fmtCur(prevRollover)}` : t('noRollover');
-
-  const now = new Date();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const remDays = (year === now.getFullYear() && month === now.getMonth()) ? Math.max(1, daysInMonth - now.getDate() + 1) : daysInMonth;
-  document.getElementById('kpiSafeDaily').textContent = fmtCur(Math.max(0, totalBal / remDays));
-  document.getElementById('kpiSafeSub').textContent = t('remDaysSub').replace('{n}', remDays);
-
-  renderDaysStrip(year, month, gran === 'day' ? day : null);
-  renderQuickTemplates();
-  renderFamilySplit(year, month);
-  renderDashboardTxList(items);
-  renderTransactionsList();
-  renderCharts(items, year);
-  renderPots();
-  renderOptimization();
+  const now = new Date(), daysInMonth = new Date(year, month + 1, 0).getDate(), remDays = (year === now.getFullYear() && month === now.getMonth()) ? Math.max(1, daysInMonth - now.getDate() + 1) : daysInMonth;
+  document.getElementById('kpiSafeDaily').textContent = fmtCur(Math.max(0, totalBal / remDays)); document.getElementById('kpiSafeSub').textContent = t('remDaysSub').replace('{n}', remDays);
+  renderDaysStrip(year, month, gran === 'day' ? day : null); renderQuickTemplates(); renderFamilySplit(year, month); renderDashboardTxList(items); renderTransactionsList(); renderCharts(items, year); renderPots(); renderOptimization();
 }
 
 function renderDaysStrip(year, month, activeDay) {
-  const strip = document.getElementById('daysStrip');
-  const monthItems = getMonthItems(year, month);
-  const daysInM = new Date(year, month + 1, 0).getDate();
+  const strip = document.getElementById('daysStrip'), monthItems = getMonthItems(year, month), daysInM = new Date(year, month + 1, 0).getDate();
   document.getElementById('selectedDayLabel').textContent = activeDay ? `${t('selectedDayLabel')} ${activeDay}. ${t('months')[month]} ${year}` : `${t('months')[month]} ${year} (${t('allDaysLabel')})`;
   let html = '';
-  for (let d = 1; d <= daysInM; d++) {
-    const dayIts = monthItems.filter(x => x.day === d);
-    html += `<div class="day-box ${activeDay === d ? 'active' : ''}" onclick="selectDayFromStrip(${d})"><strong>${d}</strong><div class="day-dots">${dayIts.some(x => x.type === 'income') ? '<span class="dot-in"></span>' : ''}${dayIts.some(x => x.type === 'expense') ? '<span class="dot-out"></span>' : ''}</div></div>`;
-  }
+  for (let d = 1; d <= daysInM; d++) { const dayIts = monthItems.filter(x => x.day === d); html += `<div class="day-box ${activeDay === d ? 'active' : ''}" onclick="selectDayFromStrip(${d})"><strong>${d}</strong><div class="day-dots">${dayIts.some(x => x.type === 'income') ? '<span class="dot-in"></span>' : ''}${dayIts.some(x => x.type === 'expense') ? '<span class="dot-out"></span>' : ''}</div></div>`; }
   strip.innerHTML = html;
 }
-
-function selectDayFromStrip(d) {
-  const gran = document.getElementById('viewGranularity');
-  const selD = document.getElementById('selDay');
-  if (gran.value === 'day' && parseInt(selD.value) === d) gran.value = 'month';
-  else { gran.value = 'day'; selD.value = d; }
-  renderAll();
-}
-
-function renderQuickTemplates() {
-  const wrap = document.getElementById('quickTemplates');
-  wrap.innerHTML = state.templates.map(tItem => {
-    const cat = state.categories.find(c => c.id === tItem.categoryId) || { icon: '⚡' };
-    return `<button class="tpl-chip" onclick="useTemplate('${escHtml(tItem.id)}')"><span>${escHtml(cat.icon)}</span><span>${escHtml(tItem.name)}</span><strong class="${tItem.type === 'income' ? 'c-green' : 'c-red'}">${fmt(tItem.amount, tItem.currency)}</strong></button>`;
-  }).join('');
-}
-
+function selectDayFromStrip(d) { const gran = document.getElementById('viewGranularity'), selD = document.getElementById('selDay'); if (gran.value === 'day' && parseInt(selD.value) === d) gran.value = 'month'; else { gran.value = 'day'; selD.value = d; } renderAll(); }
+function renderQuickTemplates() { document.getElementById('quickTemplates').innerHTML = state.templates.map(tItem => { const cat = state.categories.find(c => c.id === tItem.categoryId) || { icon: '⚡' }; return `<button class="tpl-chip" onclick="useTemplate('${escHtml(tItem.id)}')"><span>${escHtml(cat.icon)}</span><span>${escHtml(tItem.name)}</span><strong class="${tItem.type === 'income' ? 'c-green' : 'c-red'}">${fmt(tItem.amount, tItem.currency)}</strong></button>`; }).join(''); }
 function useTemplate(tplId) {
-  const tpl = state.templates.find(x => x.id === tplId);
-  if (!tpl) return;
-  const y = parseInt(document.getElementById('selYear').value);
-  const m = parseInt(document.getElementById('selMonth').value);
-  const now = new Date();
-  const d = (y === now.getFullYear() && m === now.getMonth()) ? now.getDate() : 1;
-  state.transactions.unshift({
-    id: 'tx_' + Date.now(), userId: state.activeUserId === 'all' ? state.users[0].id : state.activeUserId,
-    type: tpl.type, categoryId: tpl.categoryId, amount: tpl.amount, currency: tpl.currency,
-    date: `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, repeat: 'once', status: 'paid', note: tpl.name
-  });
+  const tpl = state.templates.find(x => x.id === tplId); if (!tpl) return;
+  const y = parseInt(document.getElementById('selYear').value), m = parseInt(document.getElementById('selMonth').value), now = new Date(), d = (y === now.getFullYear() && m === now.getMonth()) ? now.getDate() : 1;
+  state.transactions.unshift({ id: 'tx_' + Date.now(), userId: state.activeUserId === 'all' ? state.users[0].id : state.activeUserId, type: tpl.type, categoryId: tpl.categoryId, amount: tpl.amount, currency: tpl.currency, date: `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, repeat: 'once', status: 'paid', note: tpl.name });
   saveState(); renderAll(); showToast(`+ ${tpl.name}`);
 }
-
 function renderFamilySplit(year, month) {
-  const card = document.getElementById('familySplitCard');
-  if (state.users.length < 2) { card.style.display = 'none'; return; }
-  card.style.display = 'block';
-  const mode = document.getElementById('splitMode').value;
-  state.splitMode = mode;
-  const userStats = state.users.map(u => {
-    const its = getMonthItems(year, month, u.id);
-    return { ...u, inc: its.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0), exp: its.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) };
-  });
-  const totalInc = userStats.reduce((s, u) => s + u.inc, 0);
-  const totalExp = userStats.reduce((s, u) => s + u.exp, 0);
-  const fmtCur = (v) => formatInCurrency(v, state.currency);
+  const card = document.getElementById('familySplitCard'); if (state.users.length < 2) { card.style.display = 'none'; return; }
+  card.style.display = 'block'; const mode = document.getElementById('splitMode').value; state.splitMode = mode;
+  const userStats = state.users.map(u => { const its = getMonthItems(year, month, u.id); return { ...u, inc: its.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0), exp: its.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) }; });
+  const totalInc = userStats.reduce((s, u) => s + u.inc, 0), totalExp = userStats.reduce((s, u) => s + u.exp, 0), fmtCur = (v) => formatInCurrency(v, state.currency);
   document.getElementById('familySplitContent').innerHTML = userStats.map(u => {
-    const shareRatio = mode === 'equal' ? (1 / userStats.length) : (totalInc > 0 ? u.inc / totalInc : 1 / userStats.length);
-    const diff = u.exp - totalExp * shareRatio;
-    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.1);">
-      <div><strong style="color:${escHtml(u.color)}">${escHtml(u.name)}</strong> • ${escHtml(t('thInc'))}: ${fmtCur(u.inc)} • ${escHtml(t('thExp'))}: ${fmtCur(u.exp)}</div>
-      <div>${diff >= 0 ? `<span class="badge badge-green">${escHtml(t('overpaid'))} ${fmtCur(diff)}</span>` : `<span class="badge badge-amber">${escHtml(t('owes'))} ${fmtCur(Math.abs(diff))}</span>`}</div>
-    </div>`;
+    const shareRatio = mode === 'equal' ? (1 / userStats.length) : (totalInc > 0 ? u.inc / totalInc : 1 / userStats.length), diff = u.exp - totalExp * shareRatio;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.1);"><div><strong style="color:${escHtml(u.color)}">${escHtml(u.name)}</strong> • ${escHtml(t('thInc'))}: ${fmtCur(u.inc)} • ${escHtml(t('thExp'))}: ${fmtCur(u.exp)}</div><div>${diff >= 0 ? `<span class="badge badge-green">${escHtml(t('overpaid'))} ${fmtCur(diff)}</span>` : `<span class="badge badge-amber">${escHtml(t('owes'))} ${fmtCur(Math.abs(diff))}</span>`}</div></div>`;
   }).join('');
 }
 
 function renderTxRow(it) {
-  const cat = state.categories.find(c => c.id === it.categoryId);
-  const catLabel = getCatName(cat);
-  const user = state.users.find(u => u.id === it.userId) || { name: 'All', color: '#94a3b8' };
-  return `<div class="tx-item">
-    <div class="tx-left">
-      <div class="tx-ico">${escHtml(cat ? cat.icon : '💳')}</div>
-      <div style="min-width:0;">
-        <div class="tx-name">${escHtml(it.note || catLabel)}</div>
-        <div class="tx-meta"><span style="color:${escHtml(user.color)}">● ${escHtml(user.name)}</span> • ${escHtml(catLabel)} • ${escHtml(it.virtualDate || it.date)}</div>
-      </div>
-    </div>
-    <div class="tx-right">
-      <div class="tx-amt ${it.type === 'income' ? 'c-green' : 'c-red'}">${it.type === 'income' ? '+' : '-'}${fmt(it.amount, it.currency)}</div>
-      ${!it.isSalary ? `<button class="btn-edit" onclick="editTransaction('${escHtml(it.id)}')">✏️</button><button class="btn-red" onclick="deleteTransaction('${escHtml(it.id)}')">🗑️</button>` : ''}
-    </div>
-  </div>`;
+  const cat = state.categories.find(c => c.id === it.categoryId), catLabel = getCatName(cat), user = state.users.find(u => u.id === it.userId) || { name: 'All', color: '#94a3b8' };
+  return `<div class="tx-item"><div class="tx-left"><div class="tx-ico">${escHtml(cat ? cat.icon : '💳')}</div><div style="min-width:0;"><div class="tx-name">${escHtml(it.note || catLabel)}</div><div class="tx-meta"><span style="color:${escHtml(user.color)}">● ${escHtml(user.name)}</span> • ${escHtml(catLabel)} • ${escHtml(it.virtualDate || it.date)}</div></div></div><div class="tx-right"><div class="tx-amt ${it.type === 'income' ? 'c-green' : 'c-red'}">${it.type === 'income' ? '+' : '-'}${fmt(it.amount, it.currency)}</div>${!it.isSalary ? `<button class="btn-edit" onclick="editTransaction('${escHtml(it.id)}')">✏️</button><button class="btn-red" onclick="deleteTransaction('${escHtml(it.id)}')">🗑️</button>` : ''}</div></div>`;
 }
-
-function renderDashboardTxList(items) {
-  const box = document.getElementById('dashboardTxList');
-  box.innerHTML = items.length ? items.slice(0, 12).map(it => renderTxRow(it)).join('') : `<div class="hint">${escHtml(t('noMoves'))}</div>`;
-}
-
-function populateCategorySelect() {
-  const type = document.getElementById('txType').value;
-  document.getElementById('txCategory').innerHTML = state.categories.filter(c => c.type === type).map(c => `<option value="${escHtml(c.id)}">${escHtml(c.icon)} ${escHtml(getCatName(c))}</option>`).join('');
-}
+function renderDashboardTxList(items) { document.getElementById('dashboardTxList').innerHTML = items.length ? items.slice(0, 12).map(it => renderTxRow(it)).join('') : `<div class="hint">${escHtml(t('noMoves'))}</div>`; }
+function populateCategorySelect() { const type = document.getElementById('txType').value; document.getElementById('txCategory').innerHTML = state.categories.filter(c => c.type === type).map(c => `<option value="${escHtml(c.id)}">${escHtml(c.icon)} ${escHtml(getCatName(c))}</option>`).join(''); }
 
 function saveTransaction(e) {
-  e.preventDefault();
-  const editId = document.getElementById('txEditId').value;
-  const obj = {
-    id: editId || 'tx_' + Date.now(),
-    type: document.getElementById('txType').value,
-    userId: document.getElementById('txUser').value,
-    categoryId: document.getElementById('txCategory').value,
-    amount: Number(document.getElementById('txAmount').value),
-    currency: document.getElementById('txCurrency').value,
-    date: document.getElementById('txDate').value,
-    repeat: document.getElementById('txRepeat').value,
-    status: document.getElementById('txStatus').value,
-    note: document.getElementById('txNote').value.trim()
-  };
-  if (editId) {
-    const idx = state.transactions.findIndex(x => x.id === editId);
-    if (idx !== -1) state.transactions[idx] = obj;
-  } else {
-    state.transactions.unshift(obj);
-  }
+  e.preventDefault(); const editId = document.getElementById('txEditId').value;
+  const obj = { id: editId || 'tx_' + Date.now(), type: document.getElementById('txType').value, userId: document.getElementById('txUser').value, categoryId: document.getElementById('txCategory').value, amount: Number(document.getElementById('txAmount').value), currency: document.getElementById('txCurrency').value, date: document.getElementById('txDate').value, repeat: document.getElementById('txRepeat').value, status: document.getElementById('txStatus').value, note: document.getElementById('txNote').value.trim() };
+  if (editId) { const idx = state.transactions.findIndex(x => x.id === editId); if (idx !== -1) state.transactions[idx] = obj; } else state.transactions.unshift(obj);
   resetTxForm(); saveState(); renderAll(); showToast(t('toastSaved'));
 }
-
 function editTransaction(id) {
-  const tx = state.transactions.find(x => x.id === id);
-  if (!tx) return;
-  switchTab('transactions');
-  document.getElementById('txEditId').value = tx.id;
-  document.getElementById('txType').value = tx.type;
-  populateCategorySelect();
-  document.getElementById('txUser').value = tx.userId;
-  document.getElementById('txCategory').value = tx.categoryId;
-  document.getElementById('txAmount').value = tx.amount;
-  document.getElementById('txCurrency').value = normalizeCurCode(tx.currency);
-  document.getElementById('txDate').value = tx.date;
-  document.getElementById('txRepeat').value = tx.repeat || 'once';
-  document.getElementById('txStatus').value = tx.status || 'paid';
-  document.getElementById('txNote').value = tx.note || '';
-  document.getElementById('txFormTitle').textContent = t('editMoveTitle');
-  document.getElementById('txCancelEdit').style.display = 'inline-block';
+  const tx = state.transactions.find(x => x.id === id); if (!tx) return; switchTab('transactions');
+  document.getElementById('txEditId').value = tx.id; document.getElementById('txType').value = tx.type; populateCategorySelect();
+  document.getElementById('txUser').value = tx.userId; document.getElementById('txCategory').value = tx.categoryId; document.getElementById('txAmount').value = tx.amount;
+  document.getElementById('txCurrency').value = normalizeCurCode(tx.currency); document.getElementById('txDate').value = tx.date; document.getElementById('txRepeat').value = tx.repeat || 'once';
+  document.getElementById('txStatus').value = tx.status || 'paid'; document.getElementById('txNote').value = tx.note || ''; document.getElementById('txFormTitle').textContent = t('editMoveTitle'); document.getElementById('txCancelEdit').style.display = 'inline-block';
 }
-
-function resetTxForm() {
-  document.getElementById('txEditId').value = '';
-  document.getElementById('txAmount').value = '';
-  document.getElementById('txNote').value = '';
-  document.getElementById('txRepeat').value = 'once';
-  document.getElementById('txFormTitle').textContent = t('addMoveTitle');
-  document.getElementById('txCancelEdit').style.display = 'none';
-}
-
+function resetTxForm() { document.getElementById('txEditId').value = ''; document.getElementById('txAmount').value = ''; document.getElementById('txNote').value = ''; document.getElementById('txRepeat').value = 'once'; document.getElementById('txFormTitle').textContent = t('addMoveTitle'); document.getElementById('txCancelEdit').style.display = 'none'; }
 function deleteTransaction(id) { state.transactions = state.transactions.filter(x => x.id !== id); saveState(); renderAll(); }
-
 function deleteAllFilteredTransactions() {
-  const year = parseInt(document.getElementById('selYear').value);
-  const month = parseInt(document.getElementById('selMonth').value);
-  const query = (document.getElementById('txSearch').value || '').toLowerCase();
+  const year = parseInt(document.getElementById('selYear').value), month = parseInt(document.getElementById('selMonth').value), query = (document.getElementById('txSearch').value || '').toLowerCase();
   const visibleItems = getMonthItems(year, month).filter(it => !it.isSalary && (!query || (it.note || '').toLowerCase().includes(query) || getCatName(state.categories.find(c => c.id === it.categoryId)).toLowerCase().includes(query)));
   if (!visibleItems.length) { showToast(t('toastNoDelete')); return; }
   if (!confirm(t('confirmDeleteAll').replace('{n}', visibleItems.length))) return;
-  const ids = new Set(visibleItems.map(x => x.id));
-  state.transactions = state.transactions.filter(x => !ids.has(x.id));
-  saveState(); renderAll(); showToast(t('toastDeleted'));
+  const ids = new Set(visibleItems.map(x => x.id)); state.transactions = state.transactions.filter(x => !ids.has(x.id)); saveState(); renderAll(); showToast(t('toastDeleted'));
 }
-
 function renderTransactionsList() {
-  const year = parseInt(document.getElementById('selYear').value);
-  const month = parseInt(document.getElementById('selMonth').value);
-  const query = (document.getElementById('txSearch').value || '').toLowerCase();
-  let items = getMonthItems(year, month);
-  if (query) items = items.filter(it => (it.note || '').toLowerCase().includes(query) || getCatName(state.categories.find(c => c.id === it.categoryId)).toLowerCase().includes(query));
+  const year = parseInt(document.getElementById('selYear').value), month = parseInt(document.getElementById('selMonth').value), query = (document.getElementById('txSearch').value || '').toLowerCase();
+  let items = getMonthItems(year, month); if (query) items = items.filter(it => (it.note || '').toLowerCase().includes(query) || getCatName(state.categories.find(c => c.id === it.categoryId)).toLowerCase().includes(query));
   document.getElementById('allTxList').innerHTML = items.length ? items.map(it => renderTxRow(it)).join('') : `<div class="hint">${escHtml(t('noMoves'))}</div>`;
 }
 
 function openCategoryModal() { renderCategoriesManage(); document.getElementById('categoryModal').classList.add('open'); }
-function renderCategoriesManage() {
-  document.getElementById('categoriesManageList').innerHTML = state.categories.map(c => `<div class="tx-item"><div class="tx-left"><span>${escHtml(c.icon)}</span><strong>${escHtml(getCatName(c))}</strong></div><button class="btn-red" onclick="deleteCategory('${escHtml(c.id)}')">🗑️</button></div>`).join('');
-}
-function addCategory() {
-  const name = document.getElementById('newCatName').value.trim();
-  if (!name) return;
-  state.categories.push({ id: 'cat_' + Date.now(), nameCZ: name, nameBG: name, nameEN: name, icon: document.getElementById('newCatIcon').value || '📌', type: document.getElementById('newCatType').value });
-  document.getElementById('newCatName').value = '';
-  saveState(); populateCategorySelect(); renderCategoriesManage(); renderAll();
-}
+function renderCategoriesManage() { document.getElementById('categoriesManageList').innerHTML = state.categories.map(c => `<div class="tx-item"><div class="tx-left"><span>${escHtml(c.icon)}</span><strong>${escHtml(getCatName(c))}</strong></div><button class="btn-red" onclick="deleteCategory('${escHtml(c.id)}')">🗑️</button></div>`).join(''); }
+function addCategory() { const name = document.getElementById('newCatName').value.trim(); if (!name) return; state.categories.push({ id: 'cat_' + Date.now(), nameCZ: name, nameBG: name, nameEN: name, icon: document.getElementById('newCatIcon').value || '📌', type: document.getElementById('newCatType').value }); document.getElementById('newCatName').value = ''; saveState(); populateCategorySelect(); renderCategoriesManage(); renderAll(); }
 function deleteCategory(id) { state.categories = state.categories.filter(c => c.id !== id); saveState(); populateCategorySelect(); renderCategoriesManage(); renderAll(); }
 
-function openTemplateModal() {
-  document.getElementById('tplCategory').innerHTML = state.categories.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.icon)} ${escHtml(getCatName(c))}</option>`).join('');
-  renderTemplatesManage(); document.getElementById('templateModal').classList.add('open');
-}
-function renderTemplatesManage() {
-  document.getElementById('templatesManageList').innerHTML = state.templates.map(tp => `<div class="tx-item"><div><strong>${escHtml(tp.name)}</strong> (${fmt(tp.amount, tp.currency)})</div><button class="btn-red" onclick="deleteTemplate('${escHtml(tp.id)}')">🗑️</button></div>`).join('');
-}
-function addTemplate() {
-  const name = document.getElementById('tplName').value.trim();
-  const amount = Number(document.getElementById('tplAmount').value);
-  if (!name || !amount) return;
-  state.templates.push({ id: 'tpl_' + Date.now(), name, type: document.getElementById('tplType').value, categoryId: document.getElementById('tplCategory').value, amount, currency: document.getElementById('tplCurrency').value });
-  document.getElementById('tplName').value = ''; document.getElementById('tplAmount').value = '';
-  saveState(); renderTemplatesManage(); renderQuickTemplates();
-}
+function openTemplateModal() { document.getElementById('tplCategory').innerHTML = state.categories.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.icon)} ${escHtml(getCatName(c))}</option>`).join(''); renderTemplatesManage(); document.getElementById('templateModal').classList.add('open'); }
+function renderTemplatesManage() { document.getElementById('templatesManageList').innerHTML = state.templates.map(tp => `<div class="tx-item"><div><strong>${escHtml(tp.name)}</strong> (${fmt(tp.amount, tp.currency)})</div><button class="btn-red" onclick="deleteTemplate('${escHtml(tp.id)}')">🗑️</button></div>`).join(''); }
+function addTemplate() { const name = document.getElementById('tplName').value.trim(), amount = Number(document.getElementById('tplAmount').value); if (!name || !amount) return; state.templates.push({ id: 'tpl_' + Date.now(), name, type: document.getElementById('tplType').value, categoryId: document.getElementById('tplCategory').value, amount, currency: document.getElementById('tplCurrency').value }); document.getElementById('tplName').value = ''; document.getElementById('tplAmount').value = ''; saveState(); renderTemplatesManage(); renderQuickTemplates(); }
 function deleteTemplate(id) { state.templates = state.templates.filter(tp => tp.id !== id); saveState(); renderTemplatesManage(); renderQuickTemplates(); }
 
 function openPotModal(id = null) {
-  if (id) {
-    const p = state.pots.find(x => x.id === id);
-    document.getElementById('editPotId').value = p.id; document.getElementById('potName').value = getPotName(p);
-    document.getElementById('potIcon').value = p.icon; document.getElementById('potTarget').value = p.target;
-    document.getElementById('potSaved').value = p.saved; document.getElementById('potMonthly').value = p.monthly;
-    document.getElementById('potCurrency').value = normalizeCurCode(p.currency);
-  } else {
-    document.getElementById('editPotId').value = ''; document.getElementById('potName').value = '';
-    document.getElementById('potTarget').value = ''; document.getElementById('potSaved').value = 0; document.getElementById('potMonthly').value = 5000;
-  }
+  if (id) { const p = state.pots.find(x => x.id === id); document.getElementById('editPotId').value = p.id; document.getElementById('potName').value = getPotName(p); document.getElementById('potIcon').value = p.icon; document.getElementById('potTarget').value = p.target; document.getElementById('potSaved').value = p.saved; document.getElementById('potMonthly').value = p.monthly; document.getElementById('potCurrency').value = normalizeCurCode(p.currency); }
+  else { document.getElementById('editPotId').value = ''; document.getElementById('potName').value = ''; document.getElementById('potTarget').value = ''; document.getElementById('potSaved').value = 0; document.getElementById('potMonthly').value = 5000; }
   document.getElementById('potModal').classList.add('open');
 }
 function savePot() {
-  const id = document.getElementById('editPotId').value;
-  const enteredName = document.getElementById('potName').value.trim() || 'Goal';
+  const id = document.getElementById('editPotId').value, enteredName = document.getElementById('potName').value.trim() || 'Goal';
   const obj = { id: id || 'pot_' + Date.now(), name: enteredName, nameBG: enteredName, nameCZ: enteredName, nameEN: enteredName, icon: document.getElementById('potIcon').value || '🎯', target: Number(document.getElementById('potTarget').value) || 10000, saved: Number(document.getElementById('potSaved').value) || 0, monthly: Number(document.getElementById('potMonthly').value) || 0, currency: document.getElementById('potCurrency').value };
   if (id) { const idx = state.pots.findIndex(x => x.id === id); if (idx !== -1) state.pots[idx] = obj; } else state.pots.push(obj);
   closeModal('potModal'); saveState(); renderPots();
 }
 function addMoneyToPot(id, delta) { const p = state.pots.find(x => x.id === id); if (p) { p.saved = Math.max(0, p.saved + delta); saveState(); renderPots(); } }
 function deletePot(id) { state.pots = state.pots.filter(x => x.id !== id); saveState(); renderPots(); }
-
 function renderPots() {
-  const box = document.getElementById('potsList');
-  const moUnit = state.lang.startsWith('EN') ? 'mo.' : 'м.';
+  const box = document.getElementById('potsList'), moUnit = state.lang.startsWith('EN') ? 'mo.' : 'м.';
   box.innerHTML = state.pots.map(p => {
-    const pct = Math.min(100, Math.round((p.saved / Math.max(1, p.target)) * 100));
-    const rem = Math.max(0, p.target - p.saved);
-    const monthsNeeded = p.monthly > 0 ? Math.ceil(rem / p.monthly) : null;
-    let etaText = rem === 0 ? '🎉 100%' : (monthsNeeded !== null ? `ETA: ${t('months')[new Date(new Date().setMonth(new Date().getMonth() + monthsNeeded)).getMonth()]} ${new Date(new Date().setMonth(new Date().getMonth() + monthsNeeded)).getFullYear()} (${monthsNeeded} ${moUnit})` : '');
+    const pct = Math.min(100, Math.round((p.saved / Math.max(1, p.target)) * 100)), rem = Math.max(0, p.target - p.saved), monthsNeeded = p.monthly > 0 ? Math.ceil(rem / p.monthly) : null;
+    const etaText = rem === 0 ? '🎉 100%' : (monthsNeeded !== null ? `ETA: ${t('months')[new Date(new Date().setMonth(new Date().getMonth() + monthsNeeded)).getMonth()]} ${new Date(new Date().setMonth(new Date().getMonth() + monthsNeeded)).getFullYear()} (${monthsNeeded} ${moUnit})` : '');
     return `<div style="padding:10px 0;border-bottom:1px solid rgba(148,163,184,0.12);"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${escHtml(p.icon)} ${escHtml(getPotName(p))}</strong> <span class="badge badge-blue">${pct}%</span></div><div style="display:flex;gap:5px;"><button class="btn-sm" onclick="addMoneyToPot('${escHtml(p.id)}', ${Number(p.monthly) || 1000})">${escHtml(t('depositBtn'))}</button><button class="btn-edit" onclick="openPotModal('${escHtml(p.id)}')">✏️</button><button class="btn-red" onclick="deletePot('${escHtml(p.id)}')">🗑️</button></div></div><div class="progress"><div style="width:${pct}%;background:linear-gradient(90deg,#38bdf8,#10b981);"></div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span><strong style="color:#fff">${fmt(p.saved, p.currency)}</strong> / ${fmt(p.target, p.currency)}</span><span>${escHtml(etaText)}</span></div></div>`;
   }).join('');
 }
 
-function applyOptPreset(preset) {
-  state.categories.filter(c => c.type === 'expense').forEach(c => {
-    state.optDiscounts[c.id] = preset === 'normal' ? 0 : (c.id === 'c_rent' ? 0 : (preset === 'moderate' ? 15 : 30));
-  });
-  saveState(); renderOptimization();
-}
+function applyOptPreset(preset) { state.categories.filter(c => c.type === 'expense').forEach(c => { state.optDiscounts[c.id] = preset === 'normal' ? 0 : (c.id === 'c_rent' ? 0 : (preset === 'moderate' ? 15 : 30)); }); saveState(); renderOptimization(); }
 function updateOptSlider(catId, val) { state.optDiscounts[catId] = Number(val); saveState(); renderOptimization(); }
-
 function renderOptimization() {
-  const year = parseInt(document.getElementById('selYear').value);
-  const month = parseInt(document.getElementById('selMonth').value);
-  const items = getMonthItems(year, month);
-  const expCats = state.categories.filter(c => c.type === 'expense');
-  let totalInc = items.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0);
-  let totalExp = 0, monthlySave = 0;
-
+  const year = parseInt(document.getElementById('selYear').value), month = parseInt(document.getElementById('selMonth').value), items = getMonthItems(year, month), expCats = state.categories.filter(c => c.type === 'expense');
+  let totalInc = items.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0), totalExp = 0, monthlySave = 0;
   document.getElementById('optSliders').innerHTML = expCats.map(c => {
     const catExp = items.filter(x => x.type === 'expense' && x.categoryId === c.id).reduce((s, x) => s + toDisplay(x.amount, x.currency), 0);
-    totalExp += catExp;
-    const disc = state.optDiscounts[c.id] || 0;
-    const saved = catExp * (disc / 100);
-    monthlySave += saved;
+    totalExp += catExp; const disc = state.optDiscounts[c.id] || 0, saved = catExp * (disc / 100); monthlySave += saved;
     return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;"><span>${escHtml(c.icon)} ${escHtml(getCatName(c))} (${formatInCurrency(catExp, state.currency)})</span><strong class="c-green">-${disc}% (${formatInCurrency(saved, state.currency)})</strong></div><input type="range" min="0" max="60" step="5" value="${disc}" style="width:100%;" oninput="updateOptSlider('${escHtml(c.id)}', this.value)" /></div>`;
   }).join('');
-
-  const monthsTo2050 = Math.max(1, (2050 - year) * 12 + (12 - month));
-  const fmtCur = (v) => formatInCurrency(v, state.currency);
-  document.getElementById('optMonthlySave').textContent = fmtCur(monthlySave);
-  document.getElementById('optYearlySave').textContent = fmtCur(monthlySave * 12);
-  document.getElementById('opt2050Save').textContent = fmtCur(monthlySave * monthsTo2050);
-  document.getElementById('optNewBalance').textContent = fmtCur(totalInc - totalExp + monthlySave);
+  const monthsTo2050 = Math.max(1, (2050 - year) * 12 + (12 - month)), fmtCur = (v) => formatInCurrency(v, state.currency);
+  document.getElementById('optMonthlySave').textContent = fmtCur(monthlySave); document.getElementById('optYearlySave').textContent = fmtCur(monthlySave * 12);
+  document.getElementById('opt2050Save').textContent = fmtCur(monthlySave * monthsTo2050); document.getElementById('optNewBalance').textContent = fmtCur(totalInc - totalExp + monthlySave);
 }
 
-function saveForecastParams() {
-  state.forecastParams = { incomeGrowth: Number(document.getElementById('fcIncomeGrowth').value) || 0, inflation: Number(document.getElementById('fcInflation').value) || 0, useOpt: document.getElementById('fcUseOpt').value };
-  saveState();
-}
-
-function getMonthlyOptSavings(year, month) {
-  if (state.forecastParams.useOpt !== 'yes') return 0;
-  return getMonthItems(year, month).filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency) * ((state.optDiscounts[x.categoryId] || 0) / 100), 0);
-}
+function saveForecastParams() { state.forecastParams = { incomeGrowth: Number(document.getElementById('fcIncomeGrowth').value) || 0, inflation: Number(document.getElementById('fcInflation').value) || 0, useOpt: document.getElementById('fcUseOpt').value }; saveState(); }
+function getMonthlyOptSavings(year, month) { if (state.forecastParams.useOpt !== 'yes') return 0; return getMonthItems(year, month).filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency) * ((state.optDiscounts[x.categoryId] || 0) / 100), 0); }
 
 function renderForecasts() {
   updateCurrencyButtons();
-  const mode = document.getElementById('forecastMode').value;
-  const startY = parseInt(document.getElementById('selYear').value);
-  const startM = parseInt(document.getElementById('selMonth').value);
-  const gInc = (Number(document.getElementById('fcIncomeGrowth').value) || 0) / 100;
-  const gInf = (Number(document.getElementById('fcInflation').value) || 0) / 100;
-  let cumulative = calculateRolloverBalance(startY, startM, state.activeUserId);
-  const labels = [], dataCap = [], dataNet = [];
-  let rowsHtml = '';
-  const fmtCur = (v) => formatInCurrency(v, state.currency);
-
+  const mode = document.getElementById('forecastMode').value, startY = parseInt(document.getElementById('selYear').value), startM = parseInt(document.getElementById('selMonth').value), gInc = (Number(document.getElementById('fcIncomeGrowth').value) || 0) / 100, gInf = (Number(document.getElementById('fcInflation').value) || 0) / 100;
+  let cumulative = calculateRolloverBalance(startY, startM, state.activeUserId); const labels = [], dataCap = [], dataNet = []; let rowsHtml = ''; const fmtCur = (v) => formatInCurrency(v, state.currency);
   if (mode === 'yearly') {
     for (let y = startY; y <= 2050; y++) {
-      const yearsDiff = y - startY;
-      let yInc = 0, yExp = 0;
-      for (let m = (y === startY ? startM : 0); m < 12; m++) {
-        const items = getMonthItems(y, m);
-        const optSave = getMonthlyOptSavings(y, m);
-        yInc += items.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) * Math.pow(1 + gInc, yearsDiff);
-        yExp += Math.max(0, items.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) - optSave) * Math.pow(1 + gInf, yearsDiff);
-      }
-      const net = yInc - yExp; cumulative += net;
-      labels.push(String(y));
-      dataCap.push(state.currency === 'CZK' ? Math.round(cumulative) : Number(cumulative.toFixed(2)));
-      dataNet.push(state.currency === 'CZK' ? Math.round(net) : Number(net.toFixed(2)));
+      const yearsDiff = y - startY; let yInc = 0, yExp = 0;
+      for (let m = (y === startY ? startM : 0); m < 12; m++) { const items = getMonthItems(y, m), optSave = getMonthlyOptSavings(y, m); yInc += items.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) * Math.pow(1 + gInc, yearsDiff); yExp += Math.max(0, items.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) - optSave) * Math.pow(1 + gInf, yearsDiff); }
+      const net = yInc - yExp; cumulative += net; labels.push(String(y)); dataCap.push(state.currency === 'CZK' ? Math.round(cumulative) : Number(cumulative.toFixed(2))); dataNet.push(state.currency === 'CZK' ? Math.round(net) : Number(net.toFixed(2)));
       rowsHtml += `<tr><td><strong>${y}</strong></td><td class="c-green">${fmtCur(yInc)}</td><td class="c-red">${fmtCur(yExp)}</td><td class="${net >= 0 ? 'c-blue' : 'c-red'}">${fmtCur(net)}</td><td><strong>${fmtCur(cumulative)}</strong></td></tr>`;
     }
   } else {
     for (let i = 0; i < 24; i++) {
-      const totalM = startY * 12 + startM + i;
-      const y = Math.floor(totalM / 12), m = totalM % 12;
-      if (y > 2050) break;
+      const totalM = startY * 12 + startM + i, y = Math.floor(totalM / 12), m = totalM % 12; if (y > 2050) break;
       const yearsDiff = y - startY, items = getMonthItems(y, m), optSave = getMonthlyOptSavings(y, m);
-      const mInc = items.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) * Math.pow(1 + gInc, yearsDiff);
-      const mExp = Math.max(0, items.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) - optSave) * Math.pow(1 + gInf, yearsDiff);
-      const net = mInc - mExp; cumulative += net;
-      labels.push(`${t('months')[m].slice(0, 3)} ${y}`);
-      dataCap.push(state.currency === 'CZK' ? Math.round(cumulative) : Number(cumulative.toFixed(2)));
-      dataNet.push(state.currency === 'CZK' ? Math.round(net) : Number(net.toFixed(2)));
+      const mInc = items.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) * Math.pow(1 + gInc, yearsDiff), mExp = Math.max(0, items.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0) - optSave) * Math.pow(1 + gInf, yearsDiff), net = mInc - mExp;
+      cumulative += net; labels.push(`${t('months')[m].slice(0, 3)} ${y}`); dataCap.push(state.currency === 'CZK' ? Math.round(cumulative) : Number(cumulative.toFixed(2))); dataNet.push(state.currency === 'CZK' ? Math.round(net) : Number(net.toFixed(2)));
       rowsHtml += `<tr><td><strong>${escHtml(t('months')[m])} ${y}</strong></td><td class="c-green">${fmtCur(mInc)}</td><td class="c-red">${fmtCur(mExp)}</td><td class="${net >= 0 ? 'c-blue' : 'c-red'}">${fmtCur(net)}</td><td><strong>${fmtCur(cumulative)}</strong></td></tr>`;
     }
   }
   document.getElementById('forecastTableBody').innerHTML = rowsHtml;
   if (forecastChartInstance) forecastChartInstance.destroy();
-  forecastChartInstance = safeRenderChart(document.getElementById('forecastChart'), {
-    type: 'line',
-    data: { labels, datasets: [{ label: `${t('thCap')} (${state.currency})`, data: dataCap, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.18)', fill: true, tension: 0.3 }, { label: `${t('thNet')} (${state.currency})`, data: dataNet, borderColor: '#10b981', backgroundColor: 'transparent', borderDash: [5, 5], tension: 0.3 }] },
-    options: { responsive: true, plugins: { legend: { labels: { color: '#f1f5f9' } } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } } } }
-  });
+  forecastChartInstance = safeRenderChart(document.getElementById('forecastChart'), { type: 'line', data: { labels, datasets: [{ label: `${t('thCap')} (${state.currency})`, data: dataCap, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.18)', fill: true, tension: 0.3 }, { label: `${t('thNet')} (${state.currency})`, data: dataNet, borderColor: '#10b981', backgroundColor: 'transparent', borderDash: [5, 5], tension: 0.3 }] }, options: { responsive: true, plugins: { legend: { labels: { color: '#f1f5f9' } } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } } } } });
 }
 
 function renderCharts(items, year) {
   const monthlyInc = [], monthlyExp = [];
-  for (let m = 0; m < 12; m++) {
-    const mItems = getMonthItems(year, m);
-    const incVal = mItems.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0);
-    const expVal = mItems.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0);
-    monthlyInc.push(state.currency === 'CZK' ? Math.round(incVal) : Number(incVal.toFixed(2)));
-    monthlyExp.push(state.currency === 'CZK' ? Math.round(expVal) : Number(expVal.toFixed(2)));
-  }
+  for (let m = 0; m < 12; m++) { const mItems = getMonthItems(year, m); const incVal = mItems.filter(x => x.type === 'income').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0), expVal = mItems.filter(x => x.type === 'expense').reduce((s, x) => s + toDisplay(x.amount, x.currency), 0); monthlyInc.push(state.currency === 'CZK' ? Math.round(incVal) : Number(incVal.toFixed(2))); monthlyExp.push(state.currency === 'CZK' ? Math.round(expVal) : Number(expVal.toFixed(2))); }
   if (barChartInstance) barChartInstance.destroy();
-  barChartInstance = safeRenderChart(document.getElementById('barChart'), {
-    type: 'bar',
-    data: { labels: t('months').map(m => m.slice(0, 3)), datasets: [{ label: t('thInc'), data: monthlyInc, backgroundColor: '#10b981', borderRadius: 6 }, { label: t('thExp'), data: monthlyExp, backgroundColor: '#f43f5e', borderRadius: 6 }] },
-    options: { responsive: true, plugins: { legend: { labels: { color: '#f1f5f9' } } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { display: false } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } } } }
-  });
-
-  const catMap = {};
-  items.filter(x => x.type === 'expense').forEach(x => {
-    const label = getCatName(state.categories.find(c => c.id === x.categoryId));
-    catMap[label] = (catMap[label] || 0) + toDisplay(x.amount, x.currency);
-  });
+  barChartInstance = safeRenderChart(document.getElementById('barChart'), { type: 'bar', data: { labels: t('months').map(m => m.slice(0, 3)), datasets: [{ label: t('thInc'), data: monthlyInc, backgroundColor: '#10b981', borderRadius: 6 }, { label: t('thExp'), data: monthlyExp, backgroundColor: '#f43f5e', borderRadius: 6 }] }, options: { responsive: true, plugins: { legend: { labels: { color: '#f1f5f9' } } }, scales: { x: { ticks: { color: '#94a3b8' }, grid: { display: false } }, y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } } } } });
+  const catMap = {}; items.filter(x => x.type === 'expense').forEach(x => { const label = getCatName(state.categories.find(c => c.id === x.categoryId)); catMap[label] = (catMap[label] || 0) + toDisplay(x.amount, x.currency); });
   if (doughnutChartInstance) doughnutChartInstance.destroy();
-  doughnutChartInstance = safeRenderChart(document.getElementById('doughnutChart'), {
-    type: 'doughnut',
-    data: { labels: Object.keys(catMap).length ? Object.keys(catMap) : ['0'], datasets: [{ data: Object.values(catMap).length ? Object.values(catMap).map(v => Math.round(v * 100) / 100) : [1], backgroundColor: ['#38bdf8', '#f43f5e', '#f59e0b', '#10b981', '#a855f7', '#ec4899', '#6366f1'] }] },
-    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#f1f5f9', font: { size: 11 } } } } }
-  });
+  doughnutChartInstance = safeRenderChart(document.getElementById('doughnutChart'), { type: 'doughnut', data: { labels: Object.keys(catMap).length ? Object.keys(catMap) : ['0'], datasets: [{ data: Object.values(catMap).length ? Object.values(catMap).map(v => Math.round(v * 100) / 100) : [1], backgroundColor: ['#38bdf8', '#f43f5e', '#f59e0b', '#10b981', '#a855f7', '#ec4899', '#6366f1'] }] }, options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#f1f5f9', font: { size: 11 } } } } } });
 }
 
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function openRateModal() { document.getElementById('rateEurInput').value = state.rate || 25.20; document.getElementById('rateUsdInput').value = state.rateUSD || 23.20; document.getElementById('rateModal').classList.add('open'); }
-function saveRate() {
-  const rEur = Number(document.getElementById('rateEurInput').value), rUsd = Number(document.getElementById('rateUsdInput').value);
-  if (rEur > 0) state.rate = rEur; if (rUsd > 0) state.rateUSD = rUsd;
-  saveState(); closeModal('rateModal'); renderAll();
-  if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts();
-}
+function saveRate() { const rEur = Number(document.getElementById('rateEurInput').value), rUsd = Number(document.getElementById('rateUsdInput').value); if (rEur > 0) state.rate = rEur; if (rUsd > 0) state.rateUSD = rUsd; saveState(); closeModal('rateModal'); renderAll(); if (document.getElementById('tab-forecasts').classList.contains('active')) renderForecasts(); }
 
 function openCloudModal() { document.getElementById('fbDbUrl').value = state.cloud?.dbUrl || ''; document.getElementById('fbRoomId').value = state.cloud?.roomId || 'venko-emilia-2026'; document.getElementById('cloudModal').classList.add('open'); }
-function saveCloudSettings() {
-  state.cloud = { dbUrl: document.getElementById('fbDbUrl').value.trim().replace(/\/$/, ''), roomId: document.getElementById('fbRoomId').value.trim() || 'venko-emilia-2026' };
-  saveState(true); updateCloudStatusBadge(); closeModal('cloudModal');
-  if (state.cloud.dbUrl && typeof pullFromCloud === 'function') pullFromCloud(true);
-}
-function updateCloudStatusBadge() {
-  const el = document.getElementById('cloudStatus');
-  if (state.cloud && state.cloud.dbUrl) { el.textContent = `🛡️ AES-GCM + Firebase: ${state.cloud.roomId}`; el.style.color = '#10b981'; }
-  else { el.textContent = `🛡️ AES-GCM + ${t('syncLabel')} • venko-emilia-2026`; el.style.color = '#94a3b8'; }
-}
-async function pushToCloud(notify = true) {
-  if (!state.cloud || !state.cloud.dbUrl) return;
-  try {
-    const passToUse = activeCryptoKey || getCurrentVaultPass();
-    const payload = await encryptPayload(state, passToUse);
-    await fetch(`${state.cloud.dbUrl}/finansov_kompas/${encodeURIComponent(state.cloud.roomId)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    if (notify) showToast('☁️ Encrypted Firebase Sync OK');
-  } catch (e) { if (notify) showToast('⚠️ Firebase Error'); }
-}
-async function pullFromCloud(notify = true) {
-  if (!state.cloud || !state.cloud.dbUrl) return;
-  try {
-    const res = await fetch(`${state.cloud.dbUrl}/finansov_kompas/${encodeURIComponent(state.cloud.roomId)}.json`);
-    const data = await res.json();
-    if (!data) return;
-    let decoded = null;
-    if (data.ct && data.salt && data.iv) {
-      decoded = await decryptPayload(data, activeCryptoKey || getCurrentVaultPass());
-    } else if (data.users) {
-      decoded = data;
-    }
-    if (decoded && decoded.users) {
-      const keepCloud = state.cloud;
-      state = { ...state, ...decoded, cloud: keepCloud };
-      saveState(true); applyTranslations(); renderAll();
-      if (notify) showToast('☁️ Firebase Sync OK');
-    }
-  } catch (e) { if (notify) showToast('⚠️ Firebase Error'); }
-}
+function saveCloudSettings() { state.cloud = { dbUrl: document.getElementById('fbDbUrl').value.trim().replace(/\/$/, ''), roomId: document.getElementById('fbRoomId').value.trim() || 'venko-emilia-2026' }; saveState(true); updateCloudStatusBadge(); closeModal('cloudModal'); if (state.cloud.dbUrl && typeof pullFromCloud === 'function') pullFromCloud(true); }
+function updateCloudStatusBadge() { const el = document.getElementById('cloudStatus'); if (state.cloud && state.cloud.dbUrl) { el.textContent = `🛡️ AES-GCM + Firebase: ${state.cloud.roomId}`; el.style.color = '#10b981'; } else { el.textContent = `🛡️ AES-GCM + ${t('syncLabel')} • venko-emilia-2026`; el.style.color = '#94a3b8'; } }
+async function pushToCloud(notify = true) { if (!state.cloud || !state.cloud.dbUrl) return; try { const payload = await encryptPayload(state, activeCryptoKey || getCurrentVaultPass()); await fetch(`${state.cloud.dbUrl}/finansov_kompas/${encodeURIComponent(state.cloud.roomId)}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); if (notify) showToast('☁️ Encrypted Firebase Sync OK'); } catch (e) { if (notify) showToast('⚠️ Firebase Error'); } }
+async function pullFromCloud(notify = true) { if (!state.cloud || !state.cloud.dbUrl) return; try { const res = await fetch(`${state.cloud.dbUrl}/finansov_kompas/${encodeURIComponent(state.cloud.roomId)}.json`); const data = await res.json(); if (!data) return; let decoded = (data.ct && data.salt && data.iv) ? await decryptPayload(data, activeCryptoKey || getCurrentVaultPass()) : (data.users ? data : null); if (decoded && decoded.users) { const keepCloud = state.cloud; state = { ...state, ...decoded, cloud: keepCloud }; saveState(true); applyTranslations(); renderAll(); if (notify) showToast('☁️ Firebase Sync OK'); } } catch (e) { if (notify) showToast('⚠️ Firebase Error'); } }
 
 function openBackupModal() { document.getElementById('backupModal').classList.add('open'); }
-function exportJSON() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `shiftpay-pro-${new Date().toISOString().slice(0, 10)}.json`; a.click();
-}
-function importJSON(e) {
-  const file = e.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    try {
-      state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(ev.target.result) };
-      saveState(); closeModal('backupModal'); applyTranslations(); renderAll(); showToast('✅ JSON OK');
-    } catch (err) { showToast('⚠️ Invalid JSON'); }
-  };
-  reader.readAsText(file);
-}
-function exportCSV() {
-  const rows = [[t('thPeriod'), t('thInc'), t('thExp'), t('thNet'), t('thCap')]];
-  document.querySelectorAll('#forecastTableBody tr').forEach(tr => rows.push(Array.from(tr.children).map(td => `"${td.textContent.trim()}"`)));
-  const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `forecast-2050-${state.currency}.csv`; a.click();
-}
-async function clearAppCache() {
-  if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); for (let r of regs) await r.unregister(); }
-  if ('caches' in window) { const keys = await caches.keys(); for (let k of keys) await caches.delete(k); }
-  location.reload(true);
-}
+function exportJSON() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `shiftpay-pro-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }
+function importJSON(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (ev) => { try { state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(ev.target.result) }; saveState(); closeModal('backupModal'); applyTranslations(); renderAll(); showToast('✅ JSON OK'); } catch (err) { showToast('⚠️ Invalid JSON'); } }; reader.readAsText(file); }
+function exportCSV() { const rows = [[t('thPeriod'), t('thInc'), t('thExp'), t('thNet'), t('thCap')]]; document.querySelectorAll('#forecastTableBody tr').forEach(tr => rows.push(Array.from(tr.children).map(td => `"${td.textContent.trim()}"`))); const blob = new Blob(['\uFEFF' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `forecast-2050-${state.currency}.csv`; a.click(); }
+async function clearAppCache() { if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); for (let r of regs) await r.unregister(); } if ('caches' in window) { const keys = await caches.keys(); for (let k of keys) await caches.delete(k); } location.reload(true); }
 function resetDemoData() { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); closeModal('backupModal'); applyTranslations(); renderAll(); }
 
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBtn').style.display = 'inline-flex'; });
@@ -3356,107 +2556,33 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navi
   let whAcc = 'venelin', whDate = new Date(), whYearView = false;
   function getWhShifts() { return [['', '–'], ['1', t('whShift1')], ['2', t('whShift2')], ['3', t('whShift3')]]; }
   function whStorageKey(acc) { return 'fin_kompas_workhours_' + acc; }
-  function whGetData(acc) {
-    try {
-      const raw = JSON.parse(localStorage.getItem(whStorageKey(acc)));
-      if (raw && raw.days) { if (!Array.isArray(raw.depts) || !raw.depts.length) raw.depts = WH_DEFAULT_DEPTS.slice(); return raw; }
-    } catch (e) {}
-    return { cur: 'Kč', rate: '155', dayHours: '8', firm: 'Plakor Czech s.r.o.', depts: WH_DEFAULT_DEPTS.slice(), days: {}, weeks: {}, rent: {} };
-  }
+  function whGetData(acc) { try { const raw = JSON.parse(localStorage.getItem(whStorageKey(acc))); if (raw && raw.days) { if (!Array.isArray(raw.depts) || !raw.depts.length) raw.depts = WH_DEFAULT_DEPTS.slice(); return raw; } } catch (e) {} return { cur: 'Kč', rate: '155', dayHours: '8', firm: 'Plakor Czech s.r.o.', depts: WH_DEFAULT_DEPTS.slice(), days: {}, weeks: {}, rent: {} }; }
   function whSaveData(acc, d) { try { localStorage.setItem(whStorageKey(acc), JSON.stringify(d)); } catch (e) {} }
   function whYmd(dt) { return dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0'); }
-  function whRebuildRates(cur, selectedVal) {
-    const sel = document.getElementById('whRate'); if (!sel) return;
-    sel.innerHTML = '<option value="">–</option>';
-    if (cur === '€' || cur === '$') {
-      for (let i = 50; i <= 150; i++) sel.add(new Option(cur === '$' ? ('$' + (i / 10).toFixed(2)) : ((i / 10).toFixed(2) + ' €'), String(i / 10)));
-    } else {
-      for (let k = 150; k <= 250; k += 5) sel.add(new Option(k + ' Kč', String(k)));
-    }
-    if (selectedVal) sel.value = selectedVal;
-  }
-  function whFillDayHours(selectedVal) {
-    const sel = document.getElementById('whDayHours'); if (!sel) return;
-    sel.innerHTML = '<option value="">–</option>';
-    for (let h = 7; h <= 12; h += 0.5) sel.add(new Option(String(h).replace('.', ',') + ' ' + t('whHourShort'), String(h)));
-    if (selectedVal) sel.value = selectedVal;
-  }
+  function whRebuildRates(cur, selectedVal) { const sel = document.getElementById('whRate'); if (!sel) return; sel.innerHTML = '<option value="">–</option>'; if (cur === '€' || cur === '$') { for (let i = 50; i <= 150; i++) sel.add(new Option(cur === '$' ? ('$' + (i / 10).toFixed(2)) : ((i / 10).toFixed(2) + ' €'), String(i / 10))); } else { for (let k = 150; k <= 250; k += 5) sel.add(new Option(k + ' Kč', String(k))); } if (selectedVal) sel.value = selectedVal; }
+  function whFillDayHours(selectedVal) { const sel = document.getElementById('whDayHours'); if (!sel) return; sel.innerHTML = '<option value="">–</option>'; for (let h = 7; h <= 12; h += 0.5) sel.add(new Option(String(h).replace('.', ',') + ' ' + t('whHourShort'), String(h))); if (selectedVal) sel.value = selectedVal; }
 
-  window.whChangeAccount = function(acc) {
-    whAcc = acc;
-    if (typeof state !== 'undefined' && state && Array.isArray(state.users)) {
-      const targetUser = state.users.find(u => acc === 'emilia' ? (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) : (u.id === 'u1' || (u.name && u.name.toLowerCase().includes('ven'))));
-      if (targetUser && state.activeUserId !== targetUser.id) {
-        state.activeUserId = targetUser.id; localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        if (typeof renderUsersBar === 'function') renderUsersBar();
-        if (typeof loadSalaryUIForCurrentSelection === 'function') loadSalaryUIForCurrentSelection();
-      }
-    }
-    renderWorkHours();
-  };
-  window.whSyncAccountFromUser = function(uid) {
-    if (!uid || uid === 'all') return;
-    const u = state.users.find(x => x.id === uid); if (!u) return;
-    const targetAcc = (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) ? 'emilia' : 'venelin';
-    if (whAcc !== targetAcc) { whAcc = targetAcc; renderWorkHours(); }
-  };
+  window.whChangeAccount = function(acc) { whAcc = acc; if (typeof state !== 'undefined' && state && Array.isArray(state.users)) { const targetUser = state.users.find(u => acc === 'emilia' ? (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) : (u.id === 'u1' || (u.name && u.name.toLowerCase().includes('ven')))); if (targetUser && state.activeUserId !== targetUser.id) { state.activeUserId = targetUser.id; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (typeof renderUsersBar === 'function') renderUsersBar(); if (typeof loadSalaryUIForCurrentSelection === 'function') loadSalaryUIForCurrentSelection(); } } renderWorkHours(); };
+  window.whSyncAccountFromUser = function(uid) { if (!uid || uid === 'all') return; const u = state.users.find(x => x.id === uid); if (!u) return; const targetAcc = (u.id === 'u2' || (u.name && u.name.toLowerCase().includes('emil'))) ? 'emilia' : 'venelin'; if (whAcc !== targetAcc) { whAcc = targetAcc; renderWorkHours(); } };
   window.whShiftMonth = function(delta) { whDate = new Date(whDate.getFullYear(), whDate.getMonth() + delta, 1); renderWorkHours(); };
   window.whToggleYear = function() { whYearView = !whYearView; renderWorkHours(); };
-  window.whUpdatePrefs = function() {
-    const d = whGetData(whAcc), prevCur = d.cur;
-    d.cur = document.getElementById('whCur').value || 'Kč';
-    if (prevCur !== d.cur) { whRebuildRates(d.cur, ''); d.rate = ''; } else d.rate = document.getElementById('whRate').value;
-    d.dayHours = document.getElementById('whDayHours').value; d.firm = document.getElementById('whFirm').value;
-    whSaveData(whAcc, d); renderWorkHours(); renderAll();
-  };
-  window.whAddDept = function() {
-    const inp = document.getElementById('whNewDept'), name = (inp.value || '').trim();
-    if (!name) return;
-    const d = whGetData(whAcc);
-    if (!d.depts.includes(name)) d.depts.push(name);
-    inp.value = ''; whSaveData(whAcc, d); renderWorkHours();
-  };
+  window.whUpdatePrefs = function() { const d = whGetData(whAcc), prevCur = d.cur; d.cur = document.getElementById('whCur').value || 'Kč'; if (prevCur !== d.cur) { whRebuildRates(d.cur, ''); d.rate = ''; } else d.rate = document.getElementById('whRate').value; d.dayHours = document.getElementById('whDayHours').value; d.firm = document.getElementById('whFirm').value; whSaveData(whAcc, d); renderWorkHours(); renderAll(); };
+  window.whAddDept = function() { const inp = document.getElementById('whNewDept'), name = (inp.value || '').trim(); if (!name) return; const d = whGetData(whAcc); if (!d.depts.includes(name)) d.depts.push(name); inp.value = ''; whSaveData(whAcc, d); renderWorkHours(); };
   window.whRemoveDept = function(idx) { const d = whGetData(whAcc); d.depts.splice(idx, 1); if (!d.depts.length) d.depts = ['M Montáže']; whSaveData(whAcc, d); renderWorkHours(); };
-  window.whUpdateRentCar = function() {
-    const d = whGetData(whAcc), key = whDate.getFullYear() + '-' + String(whDate.getMonth()+1).padStart(2,'0');
-    d.rent[key] = d.rent[key] || {}; d.rent[key].paid = !!document.getElementById('whRentPaid').checked;
-    d.rent[key].amt = document.getElementById('whRentAmt').value; d.rent[key].car = document.getElementById('whCarAmt').value;
-    whSaveData(whAcc, d); renderWorkHours(); renderAll();
-  };
-  window.whAutofillMonthDays = function() {
-    const d = whGetData(whAcc); d.days = d.days || {}; d.weeks = d.weeks || {}; if (!d.rate) d.rate = '155';
-    const y = whDate.getFullYear(), m = whDate.getMonth(), dim = new Date(y, m + 1, 0).getDate(), defH = d.dayHours || '8';
-    for (let day = 1; day <= dim; day++) {
-      const dow = new Date(y, m, day).getDay(); if (dow === 0 || dow === 6) continue;
-      const k = y + '-' + String(m+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
-      const recD = d.days[k] || (d.days[k] = {});
-      if (!recD.w) recD.w = 'yes'; if (!recD.h) recD.h = defH;
-    }
-    whSaveData(whAcc, d); renderWorkHours(); renderAll();
-  };
+  window.whUpdateRentCar = function() { const d = whGetData(whAcc), key = whDate.getFullYear() + '-' + String(whDate.getMonth()+1).padStart(2,'0'); d.rent[key] = d.rent[key] || {}; d.rent[key].paid = !!document.getElementById('whRentPaid').checked; d.rent[key].amt = document.getElementById('whRentAmt').value; d.rent[key].car = document.getElementById('whCarAmt').value; whSaveData(whAcc, d); renderWorkHours(); renderAll(); };
+  window.whAutofillMonthDays = function() { const d = whGetData(whAcc); d.days = d.days || {}; d.weeks = d.weeks || {}; if (!d.rate) d.rate = '155'; const y = whDate.getFullYear(), m = whDate.getMonth(), dim = new Date(y, m + 1, 0).getDate(), defH = d.dayHours || '8'; for (let day = 1; day <= dim; day++) { const dow = new Date(y, m, day).getDay(); if (dow === 0 || dow === 6) continue; const k = y + '-' + String(m+1).padStart(2,'0') + '-' + String(day).padStart(2,'0'), recD = d.days[k] || (d.days[k] = {}); if (!recD.w) recD.w = 'yes'; if (!recD.h) recD.h = defH; } whSaveData(whAcc, d); renderWorkHours(); renderAll(); };
 
   window.renderWorkHours = function() {
     const d = whGetData(whAcc), monthsArr = t('months'), daysArr = t('daysShort'), shiftsArr = getWhShifts(), hUnit = t('whHourShort');
-    document.getElementById('whAccSelect').value = whAcc; document.getElementById('whCur').value = d.cur || 'Kč';
-    whFillDayHours(d.dayHours || '8'); whRebuildRates(d.cur || 'Kč', d.rate || '155'); document.getElementById('whFirm').value = d.firm || '';
-    const y = whDate.getFullYear(), m = whDate.getMonth();
-    document.getElementById('whMonthLabel').textContent = whYearView ? String(y) : (monthsArr[m] + ' ' + y);
-    document.getElementById('whYearToggleBtn').textContent = whYearView ? t('whMonthBtn') : t('whYearBtn');
-    document.getElementById('whMonthContainer').style.display = whYearView ? 'none' : 'block';
-    document.getElementById('whYearContainer').style.display = whYearView ? 'block' : 'none';
-
-    const chips = document.getElementById('whDeptChips'); chips.innerHTML = '';
-    d.depts.forEach((dep, idx) => { const sp = document.createElement('span'); sp.className = 'wh-chip'; sp.innerHTML = `<span>${escHtml(dep)}</span><button type="button" onclick="whRemoveDept(${idx})">×</button>`; chips.appendChild(sp); });
-
+    document.getElementById('whAccSelect').value = whAcc; document.getElementById('whCur').value = d.cur || 'Kč'; whFillDayHours(d.dayHours || '8'); whRebuildRates(d.cur || 'Kč', d.rate || '155'); document.getElementById('whFirm').value = d.firm || '';
+    const y = whDate.getFullYear(), m = whDate.getMonth(); document.getElementById('whMonthLabel').textContent = whYearView ? String(y) : (monthsArr[m] + ' ' + y); document.getElementById('whYearToggleBtn').textContent = whYearView ? t('whMonthBtn') : t('whYearBtn');
+    document.getElementById('whMonthContainer').style.display = whYearView ? 'none' : 'block'; document.getElementById('whYearContainer').style.display = whYearView ? 'block' : 'none';
+    const chips = document.getElementById('whDeptChips'); chips.innerHTML = ''; d.depts.forEach((dep, idx) => { const sp = document.createElement('span'); sp.className = 'wh-chip'; sp.innerHTML = `<span>${escHtml(dep)}</span><button type="button" onclick="whRemoveDept(${idx})">×</button>`; chips.appendChild(sp); });
     if (whYearView) {
-      let rowsHtml = '', totH = 0, totEarn = 0, totAdv = 0, totRem = 0;
-      const rate = parseFloat(d.rate) || 0;
+      let rowsHtml = '', totH = 0, totEarn = 0, totAdv = 0, totRem = 0; const rate = parseFloat(d.rate) || 0;
       for (let mo = 0; mo < 12; mo++) {
         const dim = new Date(y, mo + 1, 0).getDate(); let mh = 0, madv = 0, mex = 0;
-        for (let day = 1; day <= dim; day++) {
-          const r = d.days[y + '-' + String(mo+1).padStart(2,'0') + '-' + String(day).padStart(2,'0')] || {};
-          mh += (r.w === 'no' ? 0 : (parseFloat(r.h) || 0)); madv += parseFloat(r.advAmt) || 0; mex += parseFloat(r.ex) || 0;
-        }
+        for (let day = 1; day <= dim; day++) { const r = d.days[y + '-' + String(mo+1).padStart(2,'0') + '-' + String(day).padStart(2,'0')] || {}; mh += (r.w === 'no' ? 0 : (parseFloat(r.h) || 0)); madv += parseFloat(r.advAmt) || 0; mex += parseFloat(r.ex) || 0; }
         const mr = d.rent[y + '-' + String(mo+1).padStart(2,'0')] || {}, earn = mh * rate + mex, rem = earn + (parseFloat(mr.car) || 0) - madv - (mr.paid ? (parseFloat(mr.amt) || 0) : 0);
         totH += mh; totEarn += earn; totAdv += madv; totRem += rem;
         rowsHtml += `<tr><td>${escHtml(monthsArr[mo])}</td><td>${mh} ${escHtml(hUnit)}</td><td>${Math.round(earn)} ${escHtml(d.cur)}</td><td>${Math.round(madv)} ${escHtml(d.cur)}</td><td><b>${Math.round(rem)} ${escHtml(d.cur)}</b></td></tr>`;
@@ -3464,113 +2590,68 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navi
       document.getElementById('whYearContainer').innerHTML = `<h3 style="margin:0 0 10px;">${escHtml(t('whYearReportTitle'))} ${y} (${whAcc === 'venelin' ? 'Venko' : 'Emilia'})</h3><div class="table-wrap"><table><thead><tr><th>${escHtml(t('whThMonth'))}</th><th>${escHtml(t('whThHours'))}</th><th>${escHtml(t('whThEarn'))}</th><th>${escHtml(t('whThAdv'))}</th><th>${escHtml(t('whThRem'))}</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr><td>${escHtml(t('whTotalWord'))}</td><td>${totH} ${escHtml(hUnit)}</td><td>${Math.round(totEarn)} ${escHtml(d.cur)}</td><td>${Math.round(totAdv)} ${escHtml(d.cur)}</td><td>${Math.round(totRem)} ${escHtml(d.cur)}</td></tr></tfoot></table></div>`;
       return;
     }
-
-    const first = new Date(y, m, 1), last = new Date(y, m + 1, 0), startMon = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
-    const weeksWrap = document.getElementById('whWeeks'); weeksWrap.innerHTML = '';
-    let mh = 0, madv = 0, mex = 0, wdays = 0, wkIdx = 0;
-    const rate = parseFloat(d.rate) || 0;
-
+    const first = new Date(y, m, 1), last = new Date(y, m + 1, 0), startMon = new Date(y, m, 1 - ((first.getDay() + 6) % 7)), weeksWrap = document.getElementById('whWeeks'); weeksWrap.innerHTML = '';
+    let mh = 0, madv = 0, mex = 0, wdays = 0, wkIdx = 0; const rate = parseFloat(d.rate) || 0;
     for (let s = new Date(startMon); s <= last; s = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 7)) {
-      wkIdx++; const wkKey = whYmd(s), wkDef = d.weeks[wkKey] || {}, wkCard = document.createElement('div');
-      wkCard.className = 'wh-week';
+      wkIdx++; const wkKey = whYmd(s), wkDef = d.weeks[wkKey] || {}, wkCard = document.createElement('div'); wkCard.className = 'wh-week';
       let wh = 0, wa = 0, we = 0, daysHtml = '';
       for (let i = 0; i < 7; i++) {
         const dt = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i); if (dt.getMonth() !== m) continue;
         const k = whYmd(dt), r = d.days[k] || {}, hrs = (r.w === 'no' ? 0 : (parseFloat(r.h) || 0)), ex = parseFloat(r.ex) || 0, adv = parseFloat(r.advAmt) || 0;
         wh += hrs; wa += adv; we += ex; if (r.w === 'yes') wdays++;
-        const shOpts = shiftsArr.map(o => `<option value="${escHtml(o[0])}" ${r.s === o[0] ? 'selected' : ''}>${escHtml(o[1])}</option>`).join('');
-        const depOpts = ['<option value="">–</option>'].concat(d.depts.map(dp => `<option value="${escHtml(dp)}" ${r.sec === dp ? 'selected' : ''}>${escHtml(dp)}</option>`)).join('');
+        const shOpts = shiftsArr.map(o => `<option value="${escHtml(o[0])}" ${r.s === o[0] ? 'selected' : ''}>${escHtml(o[1])}</option>`).join(''), depOpts = ['<option value="">–</option>'].concat(d.depts.map(dp => `<option value="${escHtml(dp)}" ${r.sec === dp ? 'selected' : ''}>${escHtml(dp)}</option>`)).join('');
         daysHtml += `<div class="wh-day"><button type="button" class="wh-mark ${r.w === 'yes' ? 'yes' : (r.w === 'no' ? 'no' : '')}" data-wh-mark="${k}">${r.w === 'yes' ? '✓' : (r.w === 'no' ? '✗' : '')}</button><div><b>${escHtml(daysArr[(dt.getDay()+6)%7])}</b> <span>${dt.getDate()}</span></div><select data-wh-s="${k}">${shOpts}</select><select data-wh-sec="${k}">${depOpts}</select><input type="number" step="0.5" min="0" max="24" placeholder="${escHtml(hUnit)}" value="${escHtml(r.h ?? '')}" data-wh-h="${k}"><input type="number" step="1" min="0" placeholder="+ ${escHtml(d.cur)}" value="${escHtml(r.ex ?? '')}" data-wh-ex="${k}"></div>`;
         if (dt.getDay() === 5) daysHtml += `<div class="wh-adv"><label><input type="checkbox" ${r.adv ? 'checked' : ''} data-wh-advcb="${k}"> ${escHtml(t('whTookAdv'))}</label><input type="number" step="1" min="0" placeholder="${escHtml(t('whSumPh'))} ${escHtml(d.cur)}" value="${escHtml(r.advAmt ?? '')}" data-wh-advamt="${k}" style="max-width:130px;"></div>`;
       }
       mh += wh; madv += wa; mex += we;
-      const shWeekOpts = shiftsArr.map(o => `<option value="${escHtml(o[0])}" ${wkDef.s === o[0] ? 'selected' : ''}>${escHtml(o[1])}</option>`).join('');
-      const secWeekOpts = ['<option value="">–</option>'].concat(d.depts.map(dp => `<option value="${escHtml(dp)}" ${wkDef.sec === dp ? 'selected' : ''}>${escHtml(dp)}</option>`)).join('');
+      const shWeekOpts = shiftsArr.map(o => `<option value="${escHtml(o[0])}" ${wkDef.s === o[0] ? 'selected' : ''}>${escHtml(o[1])}</option>`).join(''), secWeekOpts = ['<option value="">–</option>'].concat(d.depts.map(dp => `<option value="${escHtml(dp)}" ${wkDef.sec === dp ? 'selected' : ''}>${escHtml(dp)}</option>`)).join('');
       wkCard.innerHTML = `<div class="wh-wk-head"><span>${escHtml(t('whWeekWord'))} ${wkIdx}</span><span>${wh} ${escHtml(hUnit)} · ${Math.round(wh * rate + we)} ${escHtml(d.cur)}${wa ? ' · ' + escHtml(t('advanceWord')) + ' ' + Math.round(wa) + ' ' + escHtml(d.cur) : ''}</span></div><div class="wh-wk-ctl"><label>${escHtml(t('whShiftWord'))}: <select data-wh-wks="${wkKey}">${shWeekOpts}</select></label><label>${escHtml(t('whSectionWord'))}: <select data-wh-wksec="${wkKey}">${secWeekOpts}</select></label></div>${daysHtml}`;
       weeksWrap.appendChild(wkCard);
     }
-
-    const rKey = y + '-' + String(m+1).padStart(2,'0'), mr = d.rent[rKey] || {};
+    const mKey = y + '-' + String(m+1).padStart(2,'0'), mr = d.rent[mKey] || {};
     document.getElementById('whRentPaid').checked = !!mr.paid; document.getElementById('whRentAmt').value = mr.amt ?? ''; document.getElementById('whCarAmt').value = mr.car ?? '';
-    const earn = mh * rate + mex, rentAmt = mr.paid ? (parseFloat(mr.amt) || 0) : 0, carAmt = parseFloat(mr.car) || 0, rem = earn + carAmt - madv - rentAmt;
+    const earn = mh * rate + mex, rentDed = mr.paid ? (parseFloat(mr.amt) || 0) : 0, carAdd = parseFloat(mr.car) || 0, rem = earn + carAdd - madv - rentDed;
     document.getElementById('whKpiRow').innerHTML = `<div class="wh-kpi"><small>${escHtml(t('whKpiHours'))}</small><b>${mh} ${escHtml(hUnit)}</b></div><div class="wh-kpi"><small>${escHtml(t('whKpiDays'))}</small><b>${wdays}</b></div><div class="wh-kpi"><small>${escHtml(t('whKpiEarn'))}</small><b>${Math.round(earn)} ${escHtml(d.cur)}</b></div><div class="wh-kpi"><small>${escHtml(t('whKpiRem'))}</small><b>${Math.round(rem)} ${escHtml(d.cur)}</b></div>`;
-    document.getElementById('whSummaryBox').innerHTML = `<h3 style="margin:0 0 8px;">${escHtml(t('whSummaryTitle'))} ${escHtml(monthsArr[m])} ${y} (${whAcc === 'venelin' ? 'Venko' : 'Emilia'})</h3><div>${escHtml(t('whThHours'))}: <b>${mh} ${escHtml(hUnit)}</b> · ${escHtml(t('whKpiEarn'))}: <b>${Math.round(earn)} ${escHtml(d.cur)}</b> · ${escHtml(t('whAdvancesShort'))}: <b>-${Math.round(madv)} ${escHtml(d.cur)}</b>${mr.paid ? ' · ' + escHtml(t('whRentShort')) + ': <b>-' + Math.round(rentAmt) + ' ' + escHtml(d.cur) + '</b>' : ''}${carAmt ? ' · ' + escHtml(t('whCarShort')) + ': <b>+' + Math.round(carAmt) + ' ' + escHtml(d.cur) + '</b>' : ''} · ${escHtml(t('remainingPay'))}: <b>${Math.round(rem)} ${escHtml(d.cur)}</b></div>`;
-
-    weeksWrap.querySelectorAll('[data-wh-mark]').forEach(btn => btn.addEventListener('click', () => {
-      const k = btn.getAttribute('data-wh-mark'), curD = whGetData(whAcc), rec = curD.days[k] || (curD.days[k] = {});
-      if (!rec.w) { rec.w = 'yes'; if (!rec.h) rec.h = curD.dayHours || '8'; } else if (rec.w === 'yes') { rec.w = 'no'; rec.h = ''; } else { rec.w = ''; rec.h = ''; }
-      whSaveData(whAcc, curD); renderWorkHours(); renderAll();
-    }));
-    weeksWrap.querySelectorAll('[data-wh-s]').forEach(sel => sel.addEventListener('change', () => { const k = sel.getAttribute('data-wh-s'), curD = whGetData(whAcc); (curD.days[k] || (curD.days[k] = {})).s = sel.value; whSaveData(whAcc, curD); }));
-    weeksWrap.querySelectorAll('[data-wh-sec]').forEach(sel => sel.addEventListener('change', () => { const k = sel.getAttribute('data-wh-sec'), curD = whGetData(whAcc); (curD.days[k] || (curD.days[k] = {})).sec = sel.value; whSaveData(whAcc, curD); }));
-    weeksWrap.querySelectorAll('[data-wh-h]').forEach(inp => inp.addEventListener('input', () => { const k = inp.getAttribute('data-wh-h'), curD = whGetData(whAcc), rec = curD.days[k] || (curD.days[k] = {}); rec.h = inp.value; if (parseFloat(inp.value) > 0 && !rec.w) rec.w = 'yes'; whSaveData(whAcc, curD); renderWorkHours(); renderAll(); }));
-    weeksWrap.querySelectorAll('[data-wh-ex]').forEach(inp => inp.addEventListener('input', () => { const k = inp.getAttribute('data-wh-ex'), curD = whGetData(whAcc); (curD.days[k] || (curD.days[k] = {})).ex = inp.value; whSaveData(whAcc, curD); renderWorkHours(); renderAll(); }));
-    weeksWrap.querySelectorAll('[data-wh-advcb]').forEach(cb => cb.addEventListener('change', () => { const k = cb.getAttribute('data-wh-advcb'), curD = whGetData(whAcc); (curD.days[k] || (curD.days[k] = {})).adv = cb.checked; whSaveData(whAcc, curD); }));
-    weeksWrap.querySelectorAll('[data-wh-advamt]').forEach(inp => inp.addEventListener('input', () => { const k = inp.getAttribute('data-wh-advamt'), curD = whGetData(whAcc); (curD.days[k] || (curD.days[k] = {})).advAmt = inp.value; whSaveData(whAcc, curD); renderWorkHours(); renderAll(); }));
-    weeksWrap.querySelectorAll('[data-wh-wks]').forEach(sel => sel.addEventListener('change', () => {
-      const wk = sel.getAttribute('data-wh-wks'), curD = whGetData(whAcc); curD.weeks[wk] = curD.weeks[wk] || {}; curD.weeks[wk].s = sel.value;
-      const [wy, wm, wd] = wk.split('-').map(Number);
-      for (let i = 0; i < 7; i++) { const dt = new Date(wy, wm - 1, wd + i); if (dt.getMonth() === wm - 1) { const dk = whYmd(dt); (curD.days[dk] || (curD.days[dk] = {})).s = sel.value; } }
-      whSaveData(whAcc, curD); renderWorkHours();
-    }));
-    weeksWrap.querySelectorAll('[data-wh-wksec]').forEach(sel => sel.addEventListener('change', () => {
-      const wk = sel.getAttribute('data-wh-wksec'), curD = whGetData(whAcc); curD.weeks[wk] = curD.weeks[wk] || {}; curD.weeks[wk].sec = sel.value;
-      const [wy, wm, wd] = wk.split('-').map(Number);
-      for (let i = 0; i < 7; i++) { const dt = new Date(wy, wm - 1, wd + i); if (dt.getMonth() === wm - 1) { const dk = whYmd(dt); (curD.days[dk] || (curD.days[dk] = {})).sec = sel.value; } }
-      whSaveData(whAcc, curD); renderWorkHours();
-    }));
+    document.getElementById('whSummaryBox').innerHTML = `<h3 style="margin:0 0 8px;">${escHtml(t('whSummaryTitle'))} ${escHtml(monthsArr[m])} ${y} (${whAcc === 'venelin' ? 'Venko' : 'Emilia'})</h3><div>${escHtml(t('whKpiEarn'))}: <b>${Math.round(earn)} ${escHtml(d.cur)}</b></div><div>${escHtml(t('whAdvancesShort'))}: <b>-${Math.round(madv)} ${escHtml(d.cur)}</b></div><div>${escHtml(t('whRentShort'))}: <b>-${Math.round(rentDed)} ${escHtml(d.cur)}</b></div><div>${escHtml(t('whCarShort'))}: <b>+${Math.round(carAdd)} ${escHtml(d.cur)}</b></div><hr style="border-color:var(--border);margin:8px 0;"><div style="font-size:16px;">${escHtml(t('whKpiRem'))}: <b>${Math.round(rem)} ${escHtml(d.cur)}</b></div>`;
   };
 
-  function whGetPass() { try { return localStorage.getItem('fin_kompas_wh_pass') || '1234'; } catch (e) { return '1234'; } }
-  window.whOpenPasswordModal = function() {
-    const box = document.getElementById('whPassModalBox');
-    document.getElementById('whPassModalTitle').textContent = t('whPassBtn');
-    document.getElementById('whCurPassInp').value = ''; document.getElementById('whNewPassInp1').value = ''; document.getElementById('whNewPassInp2').value = '';
-    document.getElementById('whPassFeedback').textContent = ''; box.style.display = 'flex';
-  };
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('[data-wh-mark]'); if (!btn) return;
+    const k = btn.getAttribute('data-wh-mark'), d = whGetData(whAcc); d.days = d.days || {}; const rec = d.days[k] || (d.days[k] = {});
+    if (rec.w === 'yes') { rec.w = 'no'; rec.h = ''; } else if (rec.w === 'no') { rec.w = ''; rec.h = ''; } else { rec.w = 'yes'; if (!rec.h) rec.h = d.dayHours || '8'; const dtObj = new Date(k + 'T00:00:00'), monStart = new Date(dtObj.getFullYear(), dtObj.getMonth(), dtObj.getDate() - ((dtObj.getDay() + 6) % 7)), wkDef = (d.weeks && d.weeks[whYmd(monStart)]) || {}; if (!rec.s && wkDef.s) rec.s = wkDef.s; if (!rec.sec && wkDef.sec) rec.sec = wkDef.sec; }
+    whSaveData(whAcc, d); renderWorkHours(); renderAll();
+  });
+
+  document.addEventListener('change', function(e) {
+    const el = e.target, d = whGetData(whAcc); d.days = d.days || {}; d.weeks = d.weeks || {};
+    if (el.hasAttribute('data-wh-s')) { (d.days[el.getAttribute('data-wh-s')] = d.days[el.getAttribute('data-wh-s')] || {}).s = el.value; whSaveData(whAcc, d); }
+    else if (el.hasAttribute('data-wh-sec')) { (d.days[el.getAttribute('data-wh-sec')] = d.days[el.getAttribute('data-wh-sec')] || {}).sec = el.value; whSaveData(whAcc, d); }
+    else if (el.hasAttribute('data-wh-h')) { const k = el.getAttribute('data-wh-h'), rec = d.days[k] || (d.days[k] = {}); rec.h = el.value; if (parseFloat(el.value) > 0) rec.w = 'yes'; whSaveData(whAcc, d); renderWorkHours(); renderAll(); }
+    else if (el.hasAttribute('data-wh-ex')) { (d.days[el.getAttribute('data-wh-ex')] = d.days[el.getAttribute('data-wh-ex')] || {}).ex = el.value; whSaveData(whAcc, d); renderWorkHours(); renderAll(); }
+    else if (el.hasAttribute('data-wh-advcb')) { (d.days[el.getAttribute('data-wh-advcb')] = d.days[el.getAttribute('data-wh-advcb')] || {}).adv = el.checked; whSaveData(whAcc, d); }
+    else if (el.hasAttribute('data-wh-advamt')) { (d.days[el.getAttribute('data-wh-advamt')] = d.days[el.getAttribute('data-wh-advamt')] || {}).advAmt = el.value; whSaveData(whAcc, d); renderWorkHours(); renderAll(); }
+    else if (el.hasAttribute('data-wh-wks')) { const wk = el.getAttribute('data-wh-wks'); (d.weeks[wk] = d.weeks[wk] || {}).s = el.value; const sDt = new Date(wk + 'T00:00:00'); for (let i = 0; i < 7; i++) { const dayDt = new Date(sDt.getFullYear(), sDt.getMonth(), sDt.getDate() + i); if (dayDt.getMonth() !== whDate.getMonth()) continue; const dk = whYmd(dayDt); (d.days[dk] = d.days[dk] || {}).s = el.value; } whSaveData(whAcc, d); renderWorkHours(); }
+    else if (el.hasAttribute('data-wh-wksec')) { const wk = el.getAttribute('data-wh-wksec'); (d.weeks[wk] = d.weeks[wk] || {}).sec = el.value; const sDt = new Date(wk + 'T00:00:00'); for (let i = 0; i < 7; i++) { const dayDt = new Date(sDt.getFullYear(), sDt.getMonth(), sDt.getDate() + i); if (dayDt.getMonth() !== whDate.getMonth()) continue; const dk = whYmd(dayDt); (d.days[dk] = d.days[dk] || {}).sec = el.value; } whSaveData(whAcc, d); renderWorkHours(); }
+  });
+
+  function getWhPassKey() { return 'fin_kompas_wh_pass_' + whAcc; }
+  function getWhPass() { return localStorage.getItem(getWhPassKey()) || '1234'; }
+  window.whOpenPasswordModal = function() { const box = document.getElementById('whPassModalBox'); if (!box) return; document.getElementById('whPassModalTitle').textContent = '🔑 ' + (whAcc === 'venelin' ? 'Venko' : 'Emilia') + ' (' + getWhPass() + ')'; document.getElementById('whCurPassInp').value = ''; document.getElementById('whNewPassInp1').value = ''; document.getElementById('whNewPassInp2').value = ''; document.getElementById('whPassFeedback').textContent = ''; box.style.display = 'flex'; };
   window.whClosePasswordModal = function() { const box = document.getElementById('whPassModalBox'); if (box) box.style.display = 'none'; };
-  window.whSavePasswordChange = function() {
-    const cur = document.getElementById('whCurPassInp').value, n1 = document.getElementById('whNewPassInp1').value, n2 = document.getElementById('whNewPassInp2').value, fb = document.getElementById('whPassFeedback');
-    if (cur !== whGetPass()) { fb.style.color = '#f87171'; fb.textContent = t('whPassWrong'); return; }
-    if (!n1 || n1.length < 4) { fb.style.color = '#f87171'; fb.textContent = t('whPassShort'); return; }
-    if (n1 !== n2) { fb.style.color = '#f87171'; fb.textContent = t('whPassMismatch'); return; }
-    try { localStorage.setItem('fin_kompas_wh_pass', n1); } catch (e) {}
-    fb.style.color = '#4ade80'; fb.textContent = t('whPassSaved');
-    setTimeout(() => { window.whClosePasswordModal(); }, 700);
-  };
-  window.whSyncSalaryNow = function() { renderAll(); if (typeof showToast === 'function') showToast(t('toastSynced')); };
+  window.whSavePasswordChange = function() { const cur = document.getElementById('whCurPassInp').value || '', n1 = document.getElementById('whNewPassInp1').value || '', n2 = document.getElementById('whNewPassInp2').value || '', fb = document.getElementById('whPassFeedback'); if (cur !== getWhPass()) { fb.style.color = '#f87171'; fb.textContent = t('whPassWrong'); return; } if (n1.length < 4) { fb.style.color = '#f87171'; fb.textContent = t('whPassShort'); return; } if (n1 !== n2) { fb.style.color = '#f87171'; fb.textContent = t('whPassMismatch'); return; } localStorage.setItem(getWhPassKey(), n1); fb.style.color = '#4ade80'; fb.textContent = t('whPassSaved'); document.getElementById('whPassModalTitle').textContent = '🔑 ' + (whAcc === 'venelin' ? 'Venko' : 'Emilia') + ' (' + n1 + ')'; setTimeout(() => { whClosePasswordModal(); }, 600); };
+  window.whSyncSalaryNow = function() { if (typeof renderAll === 'function') renderAll(); if (typeof loadSalaryUIForCurrentSelection === 'function') loadSalaryUIForCurrentSelection(); if (typeof showToast === 'function') showToast(t('toastSynced')); };
 })();
 
 // --- INITIALIZATION ---
 (function init() {
-  try {
-    const rawPlain = localStorage.getItem(STORAGE_KEY);
-    if (rawPlain) state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(rawPlain) };
-  } catch (e) {}
-  state.currency = normalizeCurCode(state.currency);
-  if (state.forecastParams) {
-    document.getElementById('fcIncomeGrowth').value = state.forecastParams.incomeGrowth ?? 3;
-    document.getElementById('fcInflation').value = state.forecastParams.inflation ?? 2.5;
-    document.getElementById('fcUseOpt').value = state.forecastParams.useOpt || 'yes';
-  }
-  initDateSelectors();
-  applyTranslations();
-  loadSalaryUIForCurrentSelection();
+  try { const rawPlain = localStorage.getItem(STORAGE_KEY); if (rawPlain) state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(rawPlain) }; } catch (e) {}
+  initDateSelectors(); applyTranslations(); loadSalaryUIForCurrentSelection();
   if (typeof renderWorkHours === 'function') renderWorkHours();
   renderAll();
-
-  const ref = generateReferenceCode();
-  document.getElementById('paymentRefDisplay').textContent = ref;
-  document.getElementById('licRef').value = ref;
-  refreshRevolutQr();
-
+  const initialRef = generateReferenceCode(); document.getElementById('paymentRefDisplay').textContent = initialRef; document.getElementById('licRef').value = initialRef; refreshRevolutQr();
   const secMeta = getSecurityMeta();
-  if (secMeta.requireLockOnStart) {
-    document.getElementById('lockScreen').classList.add('open');
-  } else {
-    activeCryptoKey = getCurrentVaultPass();
-    persistEncryptedState(true);
-  }
+  if (secMeta.requireLockOnStart || localStorage.getItem(VAULT_STORAGE_KEY)) lockVaultNow();
+  if (state.cloud && state.cloud.dbUrl) pullFromCloud(false);
 })();
 </script>
 </body>

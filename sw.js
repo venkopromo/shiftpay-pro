@@ -1,7 +1,8 @@
-const CACHE_NAME = 'shiftpay-pro-v2';
+const CACHE_NAME = 'shiftpay-pro-v3';
 const ASSETS = [
   './',
   './index.html',
+  './pricing.html',
   './manifest.json',
   './icon-192.svg',
   './icon-512.svg'
@@ -26,8 +27,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        if (response && response.ok && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
         return response;
       })
       .catch(() => caches.match(event.request))
