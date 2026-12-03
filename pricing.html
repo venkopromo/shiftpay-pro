@@ -10,7 +10,7 @@
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(900px 420px at 15% -10%, rgba(56,189,248,0.16), transparent 60%), var(--bg); color:var(--text); min-height:100vh; padding:20px 14px 48px; }
     .wrap { max-width:980px; margin:0 auto; }
     .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; }
-    .btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none; border:1px solid var(--border); background:var(--card); color:var(--text); padding:9px 14px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; border:1px solid var(--border); background:var(--card); color:var(--text); padding:9px 14px; border-radius:12px; font-weight:700; font-size:13px; cursor:pointer; }
     .btn-primary { background:linear-gradient(135deg,#0ea5e9,#2563eb); border:0; color:#fff; }
     .btn-green { background:linear-gradient(135deg,#10b981,#059669); border:0; color:#fff; }
     .btn-amber { background:linear-gradient(135deg,#f59e0b,#d97706); border:0; color:#070d19; }
@@ -19,8 +19,9 @@
     .card.featured { border-color:var(--primary); box-shadow:0 12px 30px rgba(56,189,248,0.16); }
     .price { font-size:28px; font-weight:900; margin:6px 0; }
     ul { list-style:none; padding:0; margin:0; display:grid; gap:7px; color:var(--muted); font-size:13px; }
-    .kv { background:#091021; border:1px solid var(--border); border-radius:14px; padding:12px; font-size:12px; line-height:1.6; }
+    .kv { background:#091021; border:1px solid var(--border); border-radius:14px; padding:14px; font-size:13px; line-height:1.7; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
+    .pay-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
   </style>
 </head>
 <body>
@@ -59,7 +60,7 @@
           <li>✓ Облачна синхронизация + лицензен ключ</li>
         </ul>
       </div>
-      <a class="btn btn-primary" href="./index.html#plans">Заяви PRO Monthly</a>
+      <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">Плати 9.90 € през Revolut / Карта</a>
     </div>
 
     <div class="card">
@@ -72,18 +73,21 @@
           <li>✓ JSON/CSV архивиране и приоритетен ключ</li>
         </ul>
       </div>
-      <a class="btn btn-amber" href="./index.html#plans">Вземи PRO Lifetime</a>
+      <a class="btn btn-amber" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">Плати 49.00 € през Revolut / Карта</a>
     </div>
   </div>
 
   <div class="card">
-    <strong style="font-size:15px;">🏦 Банкови данни за SEPA / Revolut EUR превод</strong>
+    <strong style="font-size:15px;">💳 Сигурно онлайн плащане (без разкриване на IBAN и лични данни)</strong>
     <div class="kv">
-      <div><strong>Бенефициент:</strong> Venelin Nikolaev Kolev</div>
-      <div><strong>IBAN:</strong> <span class="mono">LT88 3250 0411 0836 5685</span></div>
-      <div><strong>BIC / SWIFT:</strong> <span class="mono">REVOLT21</span></div>
-      <div><strong>Банка:</strong> Revolut Bank UAB, Konstitucijos ave. 21B, 08130, Vilnius, Lithuania</div>
-      <div><strong>Контакт за лиценз:</strong> <a href="mailto:venelinkolev7@gmail.com" style="color:#7dd3fc;">venelinkolev7@gmail.com</a></div>
+      <div><strong>Revolut Pay &amp; Банкова карта:</strong> <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="color:#7dd3fc;">https://revolut.me/venelin4dm</a> (<span class="mono">@venelin4dm</span>)</div>
+      <div><strong>Поддържани карти и портфейли:</strong> Visa, Mastercard, Apple Pay, Google Pay, Revolut (дори без регистрация в Revolut)</div>
+      <div><strong>Контакт за активиране на лиценз:</strong> <a href="mailto:venelinkolev7@gmail.com" style="color:#7dd3fc;">venelinkolev7@gmail.com</a></div>
+    </div>
+    <div class="pay-row">
+      <a class="btn btn-primary" href="https://revolut.me/venelin4dm" target="_blank" rel="noopener">⚡ Плати с Revolut или Карта (@venelin4dm)</a>
+      <button type="button" class="btn" style="opacity:0.75;" onclick="alert('Stripe бутонът е подготвен — добави Stripe Payment Link когато активираш акаунта.')">💳 Stripe (Скоро)</button>
+      <button type="button" class="btn" style="opacity:0.75;" onclick="alert('PayPal бутонът е подготвен — добави PayPal.me линка когато създадеш акаунт.')">🅿️ PayPal (Скоро)</button>
     </div>
   </div>
 </div>
