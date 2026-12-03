@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070d19" />
+  <title>ShiftPay Pro — Цени и Абонамент</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: rgba(15, 23, 42, 0.88);
+      --card-solid: #0f172a;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --green: #10b981;
+      --amber: #fbbf24;
+      --purple: #a855f7;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(950px 460px at 10% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(850px 420px at 92% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(750px 420px at 50% 100%, rgba(251, 191, 36, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 13, 25, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(145deg, #070d19, #132642);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+    }
+    .brand h1 { font-size: 16px; margin: 0; font-weight: 800; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, input {
+      background: #0b1326; border: 1px solid var(--border); color: var(--text);
+      border-radius: 11px; padding: 8px 11px; font-size: 13px; font-weight: 600; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); }
+    .pill-toggle {
+      display: inline-flex; background: var(--card-solid); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .pill-toggle button {
+      border: 0; background: transparent; color: var(--muted); font-weight: 700;
+      font-size: 12px; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: 0.2s;
+    }
+    .pill-toggle button.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
+    }
+    .btn-back {
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc; border-radius: 11px; padding: 8px 12px; font-size: 12px; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 26px 16px 60px; }
+
+    .hero { text-align: center; max-width: 740px; margin: 0 auto 30px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc; font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h2 {
+      font-size: clamp(26px, 4.5vw, 40px); margin: 0 0 12px; font-weight: 900; line-height: 1.15;
+      background: linear-gradient(95deg, #f8fafc, #7dd3fc, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
+
+    .plans-grid {
+      display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 34px;
+    }
+    @media (min-width: 840px) {
+      .plans-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+    }
+    .plan-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.35);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .plan-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.5); }
+    .plan-card.popular {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.96), rgba(14, 116, 144, 0.22));
+      border: 2px solid #38bdf8;
+      box-shadow: 0 18px 42px rgba(14, 165, 233, 0.22);
+    }
+    .plan-card.lifetime {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.96), rgba(245, 158, 11, 0.16));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+    }
+    .ribbon {
+      position: absolute; top: -12px; right: 18px;
+      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .ribbon-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; }
+    .ribbon-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16; }
+
+    .plan-name { font-size: 18px; font-weight: 800; margin: 0 0 6px; }
+    .plan-desc { font-size: 13px; color: var(--muted); margin: 0 0 18px; min-height: 36px; }
+    .price-box { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .price-main { font-size: 34px; font-weight: 900; letter-spacing: -0.5px; }
+    .price-period { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .price-note { font-size: 12px; color: #34d399; margin-top: 4px; font-weight: 600; }
+
+    ul.features { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-direction: column; gap: 10px; }
+    ul.features li { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.4; color: #e2e8f0; }
+    ul.features li span.chk { color: #10b981; font-weight: 900; flex-shrink: 0; }
+
+    .btn-plan {
+      width: 100%; border: 0; border-radius: 14px; padding: 13px 16px;
+      font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s;
+    }
+    .btn-plan-outline {
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #e0f2fe;
+    }
+    .btn-plan-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+    }
+    .btn-plan-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #090d16;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.3);
+    }
+
+    .trust-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; margin-bottom: 26px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #cbd5e1; }
+    .trust-ico {
+      width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.14);
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 460px; background: #0f172a; border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px; max-height: 92vh; overflow-y: auto;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pay-method {
+      border: 1px solid var(--border); background: #0b1326; color: var(--text);
+      border-radius: 12px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .pay-method.active { border-color: var(--primary); background: rgba(56, 189, 248, 0.16); }
+
+    footer {
+      margin-top: 24px; padding: 16px 18px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(30,41,59,0.78));
+      border: 1px solid rgba(56,189,248,0.32);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="spCombGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="52%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#fbbf24"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="16" stroke="url(#spCombGrad)" stroke-width="3.4"/>
+          <text x="12" y="34" fill="url(#spCombGrad)" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="900">SP</text>
+          <path d="M13 43H22L26 37L31 48L36 41H51" stroke="url(#spCombGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="49" cy="17" r="4.2" fill="#fbbf24"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ShiftPay Pro</h1>
+        <small id="navSubtitle">Пълен контрол над смени, заплати и бюджет</small>
+      </div>
+    </a>
+
+    <div class="controls">
+      <select id="langSelect" onchange="setLang(this.value)" aria-label="Language">
+        <option value="BG">🇧🇬 Български</option>
+        <option value="EN">🇬🇧 English</option>
+        <option value="CZ">🇨🇿 Čeština</option>
+        <option value="ES">🇪🇸 Español</option>
+        <option value="DE">🇩🇪 Deutsch</option>
+        <option value="FR">🇫🇷 Français</option>
+        <option value="IT">🇮🇹 Italiano</option>
+        <option value="EL">🇬🇷 Ελληνικά</option>
+        <option value="RO">🇷🇴 Română</option>
+        <option value="NL">🇳🇱 Nederlands</option>
+        <option value="HU">🇭🇺 Magyar</option>
+      </select>
+
+      <div class="pill-toggle">
+        <button id="curEUR" class="active" onclick="setCur('EUR')">EUR €</button>
+        <button id="curCZK" onclick="setCur('CZK')">CZK Kč</button>
+      </div>
+
+      <a href="index.html" class="btn-back" id="backBtn">← Към приложението</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-badge" id="heroBadge">✨ 11 езика • Cloud Sync • Без скрити такси</div>
+    <h2 id="heroTitle">Избери своя план за ShiftPay Pro</h2>
+    <p id="heroDesc">Започни с месечен абонамент или отключи приложението завинаги с еднократно плащане. Всички функции за смени, заплати, аванси и прогнози до 2050 г. на едно място.</p>
+  </section>
+
+  <section class="plans-grid">
+    <!-- PLAN 1: MONTHLY -->
+    <article class="plan-card">
+      <div>
+        <h3 class="plan-name" id="p1Name">Месечен Абонамент</h3>
+        <p class="plan-desc" id="p1Desc">Гъвкав месечен достъп без обвързване. Откажи по всяко време с 1 клик.</p>
+        <div class="price-box">
+          <div>
+            <span class="price-main" id="p1Price">4.99 €</span>
+            <span class="price-period" id="p1Period">/ месец</span>
+          </div>
+          <div class="price-note" id="p1Note">7 дни безплатен пробен период</div>
+        </div>
+        <ul class="features" id="p1Features"></ul>
+      </div>
+      <button class="btn-plan btn-plan-outline" onclick="openCheckout('monthly')" id="p1Btn">Започни месечен план</button>
+    </article>
+
+    <!-- PLAN 2: YEARLY -->
+    <article class="plan-card popular">
+      <div class="ribbon ribbon-blue" id="p2Ribbon">Най-избиран • -35%</div>
+      <div>
+        <h3 class="plan-name" id="p2Name">Годишен План Pro</h3>
+        <p class="plan-desc" id="p2Desc">Пълен достъп за цяла година с включена облачна синхронизация за двама.</p>
+        <div class="price-box">
+          <div>
+            <span class="price-main" id="p2Price">38.99 €</span>
+            <span class="price-period" id="p2Period">/ година</span>
+          </div>
+          <div class="price-note" id="p2Note">Спестяваш 20.89 € спрямо месечния</div>
+        </div>
+        <ul class="features" id="p2Features"></ul>
+      </div>
+      <button class="btn-plan btn-plan-primary" onclick="openCheckout('yearly')" id="p2Btn">Избери годишен план</button>
+    </article>
+
+    <!-- PLAN 3: LIFETIME -->
+    <article class="plan-card lifetime">
+      <div class="ribbon ribbon-gold" id="p3Ribbon">Завинаги • 1 плащане</div>
+      <div>
+        <h3 class="plan-name" id="p3Name">Пълно Закупуване (Lifetime)</h3>
+        <p class="plan-desc" id="p3Desc">Плащаш веднъж и притежаваш ShiftPay Pro завинаги, включително всички бъдещи обновления.</p>
+        <div class="price-box">
+          <div>
+            <span class="price-main" id="p3Price">79.00 €</span>
+            <span class="price-period" id="p3Period">еднократно</span>
+          </div>
+          <div class="price-note" id="p3Note">Без месечни такси никога повече</div>
+        </div>
+        <ul class="features" id="p3Features"></ul>
+      </div>
+      <button class="btn-plan btn-plan-gold" onclick="openCheckout('lifetime')" id="p3Btn">Купи завинаги</button>
+    </article>
+  </section>
+
+  <section class="trust-bar">
+    <div class="trust-item"><div class="trust-ico">🔒</div><span id="tr1">Сигурно плащане (Visa, Mastercard, Apple Pay, Google Pay, Revolut)</span></div>
+    <div class="trust-item"><div class="trust-ico">☁️</div><span id="tr2">Моментално активиране на лиценза за цялото семейство</span></div>
+    <div class="trust-item"><div class="trust-ico">📱</div><span id="tr3">Работи на Android, iPhone, таблет и компютър (PWA)</span></div>
+    <div class="trust-item"><div class="trust-ico">🛡️</div><span id="tr4">14 дни гаранция за връщане на сумата</span></div>
+  </section>
+
+  <footer>
+    <div style="display:inline-flex;align-items:center;gap:10px;">
+      <span style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#10b981);color:#06111d;font-weight:900;font-size:14px;">VK</span>
+      <div>
+        <div style="font-size:11px;color:#94a3b8;" id="createdBy">Създадено от</div>
+        <div style="font-size:15px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#34d399,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">venelinkolev<sup style="font-size:10px;-webkit-text-fill-color:#fbbf24;">®</sup></div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:11px;color:#94a3b8;" id="contactLbl">Имейл за контакт и поддръжка</div>
+      <a href="mailto:venelinkolev7@gmail.com" style="color:#7dd3fc;font-weight:600;text-decoration:none;">venelinkolev7@gmail.com</a>
+    </div>
+  </footer>
+</main>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-backdrop" id="checkoutModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:17px;" id="modalTitle">Активиране на ShiftPay Pro</h3>
+      <button onclick="closeCheckout()" style="background:transparent;border:1px solid var(--border);color:#fff;border-radius:8px;padding:4px 9px;cursor:pointer;">✕</button>
+    </div>
+
+    <div style="padding:12px;border-radius:14px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);margin-bottom:14px;">
+      <div style="font-size:12px;color:var(--muted);" id="modalPlanLabel">Избран план:</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
+        <strong id="modalPlanName" style="font-size:16px;">Годишен План Pro</strong>
+        <strong id="modalPlanPrice" style="font-size:20px;color:#38bdf8;">38.99 €</strong>
+      </div>
+    </div>
+
+    <div class="pay-methods">
+      <button type="button" class="pay-method active" onclick="selectPayMethod(this)">💳 Card</button>
+      <button type="button" class="pay-method" onclick="selectPayMethod(this)"> Pay / GPay</button>
+      <button type="button" class="pay-method" onclick="selectPayMethod(this)">🏦 Revolut / IBAN</button>
+    </div>
+
+    <form onsubmit="completePurchase(event)">
+      <div class="field">
+        <label id="lblFullName">Име и фамилия</label>
+        <input type="text" id="buyerName" required placeholder="Venelin Kolev" />
+      </div>
+      <div class="field">
+        <label id="lblEmail">Имейл за получаване на лиценза</label>
+        <input type="email" id="buyerEmail" required placeholder="name@email.com" />
+      </div>
+      <div class="field">
+        <label id="lblRoom">Код на стая / Профил (по желание)</label>
+        <input type="text" id="buyerRoom" placeholder="venko-emilia-2026" />
+      </div>
+      <button type="submit" class="btn-plan btn-plan-primary" id="confirmPayBtn" style="margin-top:6px;">✅ Завърши и активирай</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const RATE = 25.20;
+let currentLang = 'BG';
+let currentCur = 'EUR';
+let selectedPlan = 'yearly';
+
+const PRICES_EUR = {
+  monthly: 4.99,
+  yearly: 38.99,
+  lifetime: 79.00
+};
+
+const T = {
+  BG: {
+    navSubtitle: 'Пълен контрол над смени, заплати и бюджет',
+    backBtn: '← Към приложението',
+    heroBadge: '✨ 11 езика • Cloud Sync • Без скрити такси',
+    heroTitle: 'Избери своя план за ShiftPay Pro',
+    heroDesc: 'Започни с месечен абонамент или отключи приложението завинаги с еднократно плащане. Всички функции за смени, заплати, аванси и прогнози до 2050 г. на едно място.',
+    p1Name: 'Месечен Абонамент',
+    p1Desc: 'Гъвкав месечен достъп без обвързване. Откажи по всяко време с 1 клик.',
+    p1Period: '/ месец',
+    p1Note: '7 дни безплатен пробен период',
+    p1Btn: 'Започни месечен план',
+    p2Ribbon: 'Най-избиран • -35%',
+    p2Name: 'Годишен План Pro',
+    p2Desc: 'Пълен достъп за цяла година с включена облачна синхронизация за двама.',
+    p2Period: '/ година',
+    p2Note: 'Спестяваш 35% спрямо месечния',
+    p2Btn: 'Избери годишен план',
+    p3Ribbon: 'Завинаги • 1 плащане',
+    p3Name: 'Пълно Закупуване (Lifetime)',
+    p3Desc: 'Плащаш веднъж и притежаваш ShiftPay Pro завинаги, включително всички бъдещи обновления.',
+    p3Period: 'еднократно',
+    p3Note: 'Без месечни такси никога повече',
+    p3Btn: 'Купи завинаги',
+    fBase: [
+      'Калкулатор заплата (Нето / Бруто, CZ и BG)',
+      'Отчет на смени (1/2/3), часове и отдели',
+      'Следене на аванси, наем и разходи',
+      'Двувалутен режим EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Firebase Cloud синхронизация за семейство (2+ души)',
+      'Прогнози и натрупване на капитал до 2050 г.',
+      'Експорт в CSV и JSON архив'
+    ],
+    fLifeExtra: [
+      'Доживотен лиценз без абонамент',
+      'Всички бъдещи нови модули безплатно',
+      'Приоритетна поддръжка по имейл'
+    ],
+    tr1: 'Сигурно плащане (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Моментално активиране на лиценза за цялото семейство',
+    tr3: 'Работи на Android, iPhone, таблет и компютър (PWA)',
+    tr4: '14 дни гаранция за връщане на сумата',
+    createdBy: 'Създадено от',
+    contactLbl: 'Имейл за контакт и поддръжка',
+    modalTitle: 'Активиране на ShiftPay Pro',
+    modalPlanLabel: 'Избран план:',
+    lblFullName: 'Име и фамилия',
+    lblEmail: 'Имейл за получаване на лиценза',
+    lblRoom: 'Код на стая / Профил (по желание)',
+    confirmPayBtn: '✅ Завърши и активирай',
+    successMsg: 'Благодарим! Лицензът е активиран успешно и изпратен на вашия имейл.'
+  },
+  EN: {
+    navSubtitle: 'Full control over shifts, salaries & household budget',
+    backBtn: '← Back to App',
+    heroBadge: '✨ 11 Languages • Cloud Sync • No Hidden Fees',
+    heroTitle: 'Choose Your ShiftPay Pro Plan',
+    heroDesc: 'Start with a flexible monthly subscription or unlock the app forever with a one-time purchase. Track shifts, net/gross salaries, advances, and forecasts up to 2050.',
+    p1Name: 'Monthly Subscription',
+    p1Desc: 'Flexible monthly access with zero lock-in. Cancel anytime with 1 click.',
+    p1Period: '/ month',
+    p1Note: '7-day free trial included',
+    p1Btn: 'Start Monthly Plan',
+    p2Ribbon: 'Most Popular • -35%',
+    p2Name: 'Annual Plan Pro',
+    p2Desc: 'Full access for a whole year including real-time cloud sync for couples.',
+    p2Period: '/ year',
+    p2Note: 'Save 35% compared to monthly billing',
+    p2Btn: 'Choose Annual Plan',
+    p3Ribbon: 'Lifetime • 1 Payment',
+    p3Name: 'One-Time Purchase (Lifetime)',
+    p3Desc: 'Pay once and own ShiftPay Pro forever, including all future updates and features.',
+    p3Period: 'one-time',
+    p3Note: 'Never pay a monthly fee again',
+    p3Btn: 'Buy Lifetime Access',
+    fBase: [
+      'Salary calculator (Net / Gross, CZ & EU rules)',
+      'Shift tracker (1st/2nd/Night), hours & departments',
+      'Advances, rent & expense management',
+      'Dual-currency EUR ↔ CZK support'
+    ],
+    fProExtra: [
+      'Firebase Cloud sync for family (2+ members)',
+      'Long-term wealth forecasts up to 2050',
+      'CSV & JSON backup export'
+    ],
+    fLifeExtra: [
+      'Lifetime license with zero recurring fees',
+      'All future modules included free',
+      'Priority email support'
+    ],
+    tr1: 'Secure checkout (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Instant license activation for your whole household',
+    tr3: 'Works on Android, iPhone, tablet & desktop (PWA)',
+    tr4: '14-day money-back guarantee',
+    createdBy: 'Created by',
+    contactLbl: 'Contact & Support Email',
+    modalTitle: 'Activate ShiftPay Pro',
+    modalPlanLabel: 'Selected plan:',
+    lblFullName: 'Full Name',
+    lblEmail: 'Email for license delivery',
+    lblRoom: 'Room / Profile ID (optional)',
+    confirmPayBtn: '✅ Complete & Activate',
+    successMsg: 'Thank you! Your ShiftPay Pro license is now active and sent to your email.'
+  },
+  CZ: {
+    navSubtitle: 'Plná kontrola nad směnami, mzdou a rozpočtem',
+    backBtn: '← Zpět do aplikace',
+    heroBadge: '✨ 11 jazyků • Cloud Sync • Bez skrytých poplatků',
+    heroTitle: 'Vyberte si svůj plán ShiftPay Pro',
+    heroDesc: 'Začněte s měsíčním předplatným nebo odemkněte aplikaci navždy jednorázovým nákupem. Směny, čistá i hrubá mzda, zálohy a prognózy do roku 2050.',
+    p1Name: 'Měsíční předplatné',
+    p1Desc: 'Flexibilní měsíční přístup bez závazků. Zrušení kdykoliv jedním kliknutím.',
+    p1Period: '/ měsíc',
+    p1Note: '7 dní zkušební verze zdarma',
+    p1Btn: 'Začít měsíční plán',
+    p2Ribbon: 'Nejoblíbenější • -35%',
+    p2Name: 'Roční plán Pro',
+    p2Desc: 'Plný přístup na celý rok včetně cloudové synchronizace pro dva.',
+    p2Period: '/ rok',
+    p2Note: 'Ušetříte 35 % oproti měsíční platbě',
+    p2Btn: 'Vybrat roční plán',
+    p3Ribbon: 'Navždy • 1 platba',
+    p3Name: 'Jednorázový nákup (Lifetime)',
+    p3Desc: 'Zaplaťte jednou a vlastněte ShiftPay Pro navždy včetně všech budoucích aktualizací.',
+    p3Period: 'jednorázově',
+    p3Note: 'Už žádné měsíční poplatky',
+    p3Btn: 'Koupit navždy',
+    fBase: [
+      'Výpočet mzdy (Čistá / Hrubá, ČR 2026)',
+      'Evidence směn (1/2/3), hodin a oddělení',
+      'Přehled záloh, nájmu a výdajů',
+      'Dvě měny EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Firebase Cloud synchronizace pro rodinu (2+ osoby)',
+      'Finanční prognózy až do roku 2050',
+      'Export do CSV a záloha JSON'
+    ],
+    fLifeExtra: [
+      'Doživotní licence bez předplatného',
+      'Všechny budoucí funkce zdarma',
+      'Prioritní podpora e-mailem'
+    ],
+    tr1: 'Bezpečná platba (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Okamžitá aktivace licence pro celou domácnost',
+    tr3: 'Funguje na Androidu, iPhonu, tabletu i PC (PWA)',
+    tr4: '14denní záruka vrácení peněz',
+    createdBy: 'Vytvořil',
+    contactLbl: 'Kontaktní e-mail a podpora',
+    modalTitle: 'Aktivace ShiftPay Pro',
+    modalPlanLabel: 'Vybraný plán:',
+    lblFullName: 'Jméno a příjmení',
+    lblEmail: 'E-mail pro doručení licence',
+    lblRoom: 'Kód místnosti / Profil (volitelné)',
+    confirmPayBtn: '✅ Dokončit a aktivovat',
+    successMsg: 'Děkujeme! Licence ShiftPay Pro byla aktivována a odeslána na váš e-mail.'
+  },
+  ES: {
+    navSubtitle: 'Control total de turnos, salarios y presupuesto',
+    backBtn: '← Volver a la app',
+    heroBadge: '✨ 11 idiomas • Cloud Sync • Sin cargos ocultos',
+    heroTitle: 'Elige tu plan de ShiftPay Pro',
+    heroDesc: 'Empieza con una suscripción mensual o desbloquea la aplicación para siempre con un pago único. Turnos, salarios, anticipos y previsiones hasta 2050.',
+    p1Name: 'Suscripción Mensual',
+    p1Desc: 'Acceso mensual flexible sin compromiso. Cancela en cualquier momento con 1 clic.',
+    p1Period: '/ mes',
+    p1Note: '7 días de prueba gratis',
+    p1Btn: 'Empezar plan mensual',
+    p2Ribbon: 'Más elegido • -35%',
+    p2Name: 'Plan Anual Pro',
+    p2Desc: 'Acceso completo todo el año con sincronización en la nube para parejas.',
+    p2Period: '/ año',
+    p2Note: 'Ahorra un 35% frente al pago mensual',
+    p2Btn: 'Elegir plan anual',
+    p3Ribbon: 'Para siempre • 1 pago',
+    p3Name: 'Compra Única (De por vida)',
+    p3Desc: 'Paga una vez y ten ShiftPay Pro para siempre, incluidas todas las actualizaciones futuras.',
+    p3Period: 'pago único',
+    p3Note: 'Sin cuotas mensuales nunca más',
+    p3Btn: 'Comprar para siempre',
+    fBase: [
+      'Calculadora salarial (Neto / Bruto)',
+      'Registro de turnos (1/2/3), horas y departamentos',
+      'Control de anticipos, alquiler y gastos',
+      'Soporte bimoneda EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Sincronización Firebase Cloud para familias (2+ personas)',
+      'Previsiones de ahorro hasta 2050',
+      'Exportación CSV y copia JSON'
+    ],
+    fLifeExtra: [
+      'Licencia vitalicia sin suscripción',
+      'Nuevos módulos futuros gratis',
+      'Soporte prioritario por correo'
+    ],
+    tr1: 'Pago seguro (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Activación instantánea para toda la familia',
+    tr3: 'Funciona en Android, iPhone, tablet y PC (PWA)',
+    tr4: 'Garantía de devolución de 14 días',
+    createdBy: 'Creado por',
+    contactLbl: 'Correo de contacto y soporte',
+    modalTitle: 'Activar ShiftPay Pro',
+    modalPlanLabel: 'Plan seleccionado:',
+    lblFullName: 'Nombre completo',
+    lblEmail: 'Correo para recibir la licencia',
+    lblRoom: 'ID de sala / Perfil (opcional)',
+    confirmPayBtn: '✅ Completar y activar',
+    successMsg: '¡Gracias! Tu licencia de ShiftPay Pro está activa y enviada a tu correo.'
+  },
+  DE: {
+    navSubtitle: 'Volle Kontrolle über Schichten, Gehalt & Budget',
+    backBtn: '← Zurück zur App',
+    heroBadge: '✨ 11 Sprachen • Cloud Sync • Keine versteckten Gebühren',
+    heroTitle: 'Wähle deinen ShiftPay Pro Plan',
+    heroDesc: 'Starte mit einem monatlichen Abo oder schalte die App einmalig für immer frei. Schichten, Netto-/Bruttolohn, Vorschüsse und Prognosen bis 2050.',
+    p1Name: 'Monatsabo',
+    p1Desc: 'Flexibler monatlicher Zugang ohne Bindung. Jederzeit mit 1 Klick kündbar.',
+    p1Period: '/ Monat',
+    p1Note: '7 Tage kostenlos testen',
+    p1Btn: 'Monatsabo starten',
+    p2Ribbon: 'Beliebteste Wahl • -35%',
+    p2Name: 'Jahresplan Pro',
+    p2Desc: 'Voller Zugriff für ein ganzes Jahr inkl. Cloud-Sync für Paare & Familien.',
+    p2Period: '/ Jahr',
+    p2Note: 'Spare 35% gegenüber dem Monatsabo',
+    p2Btn: 'Jahresplan wählen',
+    p3Ribbon: 'Für immer • 1 Zahlung',
+    p3Name: 'Einmalkauf (Lifetime)',
+    p3Desc: 'Einmal zahlen und ShiftPay Pro dauerhaft besitzen – inkl. aller zukünftigen Updates.',
+    p3Period: 'einmalig',
+    p3Note: 'Nie wieder monatliche Gebühren',
+    p3Btn: 'Für immer kaufen',
+    fBase: [
+      'Gehaltsrechner (Netto / Brutto)',
+      'Schichtplaner (Früh/Spät/Nacht), Stunden & Abteilungen',
+      'Vorschüsse, Miete & Ausgaben im Blick',
+      'Zwei Währungen EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Firebase Cloud-Sync für Familien (2+ Personen)',
+      'Finanzprognosen bis 2050',
+      'CSV-Export & JSON-Backup'
+    ],
+    fLifeExtra: [
+      'Lebenslange Lizenz ohne Abo',
+      'Alle zukünftigen Funktionen kostenlos',
+      'Priorisierter E-Mail-Support'
+    ],
+    tr1: 'Sichere Zahlung (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Sofortige Aktivierung für die ganze Familie',
+    tr3: 'Läuft auf Android, iPhone, Tablet & PC (PWA)',
+    tr4: '14 Tage Geld-zurück-Garantie',
+    createdBy: 'Erstellt von',
+    contactLbl: 'Kontakt & Support E-Mail',
+    modalTitle: 'ShiftPay Pro aktivieren',
+    modalPlanLabel: 'Gewählter Plan:',
+    lblFullName: 'Vor- und Nachname',
+    lblEmail: 'E-Mail für Lizenzzustellung',
+    lblRoom: 'Raum-ID / Profil (optional)',
+    confirmPayBtn: '✅ Abschließen & aktivieren',
+    successMsg: 'Vielen Dank! Deine ShiftPay Pro Lizenz wurde aktiviert und per E-Mail gesendet.'
+  },
+  FR: {
+    navSubtitle: 'Contrôle total des équipes, salaires et budget',
+    backBtn: '← Retour à l’application',
+    heroBadge: '✨ 11 langues • Cloud Sync • Sans frais cachés',
+    heroTitle: 'Choisissez votre offre ShiftPay Pro',
+    heroDesc: 'Commencez avec un abonnement mensuel ou débloquez l’application à vie en un seul paiement. Équipes, salaires net/brut, acomptes et prévisions jusqu’en 2050.',
+    p1Name: 'Abonnement Mensuel',
+    p1Desc: 'Accès mensuel flexible sans engagement. Annulez à tout moment en 1 clic.',
+    p1Period: '/ mois',
+    p1Note: 'Essai gratuit de 7 jours inclus',
+    p1Btn: 'Démarrer le plan mensuel',
+    p2Ribbon: 'Le plus choisi • -35%',
+    p2Name: 'Forfait Annuel Pro',
+    p2Desc: 'Accès complet pendant 1 an avec synchronisation cloud pour couples.',
+    p2Period: '/ an',
+    p2Note: 'Économisez 35% par rapport au mensuel',
+    p2Btn: 'Choisir le forfait annuel',
+    p3Ribbon: 'À vie • 1 paiement',
+    p3Name: 'Achat Définitif (À vie)',
+    p3Desc: 'Payez une seule fois et possédez ShiftPay Pro à vie, mises à jour incluses.',
+    p3Period: 'paiement unique',
+    p3Note: 'Plus jamais de frais mensuels',
+    p3Btn: 'Acheter à vie',
+    fBase: [
+      'Calculateur de salaire (Net / Brut)',
+      'Suivi des équipes (1/2/3), heures et services',
+      'Suivi des acomptes, loyer et dépenses',
+      'Double devise EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Synchronisation Firebase Cloud famille (2+ personnes)',
+      'Prévisions financières jusqu’en 2050',
+      'Export CSV et sauvegarde JSON'
+    ],
+    fLifeExtra: [
+      'Licence à vie sans abonnement',
+      'Tous les futurs modules gratuits',
+      'Support prioritaire par e-mail'
+    ],
+    tr1: 'Paiement sécurisé (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Activation instantanée pour toute la famille',
+    tr3: 'Fonctionne sur Android, iPhone, tablette et PC (PWA)',
+    tr4: 'Garantie satisfait ou remboursé 14 jours',
+    createdBy: 'Créé par',
+    contactLbl: 'E-mail de contact et support',
+    modalTitle: 'Activer ShiftPay Pro',
+    modalPlanLabel: 'Offre choisie :',
+    lblFullName: 'Nom complet',
+    lblEmail: 'E-mail pour recevoir la licence',
+    lblRoom: 'Code salle / Profil (optionnel)',
+    confirmPayBtn: '✅ Valider et activer',
+    successMsg: 'Merci ! Votre licence ShiftPay Pro est activée et envoyée par e-mail.'
+  },
+  IT: {
+    navSubtitle: 'Controllo completo su turni, stipendi e budget',
+    backBtn: '← Torna all’app',
+    heroBadge: '✨ 11 lingue • Cloud Sync • Nessun costo nascosto',
+    heroTitle: 'Scegli il tuo piano ShiftPay Pro',
+    heroDesc: 'Inizia con un abbonamento mensile o sblocca l’app per sempre con un pagamento unico. Turni, stipendio netto/lordo, acconti e previsioni fino al 2050.',
+    p1Name: 'Abbonamento Mensile',
+    p1Desc: 'Accesso mensile flessibile senza vincoli. Disdici quando vuoi con 1 clic.',
+    p1Period: '/ mese',
+    p1Note: '7 giorni di prova gratuita',
+    p1Btn: 'Inizia piano mensile',
+    p2Ribbon: 'Più scelto • -35%',
+    p2Name: 'Piano Annuale Pro',
+    p2Desc: 'Accesso completo per un anno intero con sincronizzazione cloud per coppie.',
+    p2Period: '/ anno',
+    p2Note: 'Risparmi il 35% rispetto al mensile',
+    p2Btn: 'Scegli piano annuale',
+    p3Ribbon: 'Per sempre • 1 pagamento',
+    p3Name: 'Acquisto Unico (A vita)',
+    p3Desc: 'Paghi una volta sola e possiedi ShiftPay Pro per sempre, aggiornamenti inclusi.',
+    p3Period: 'una tantum',
+    p3Note: 'Mai più costi mensili',
+    p3Btn: 'Acquista per sempre',
+    fBase: [
+      'Calcolatore stipendio (Netto / Lordo)',
+      'Registro turni (1/2/3), ore e reparti',
+      'Gestione acconti, affitto e spese',
+      'Doppia valuta EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Sincronizzazione Firebase Cloud famiglia (2+ persone)',
+      'Previsioni finanziarie fino al 2050',
+      'Esportazione CSV e backup JSON'
+    ],
+    fLifeExtra: [
+      'Licenza a vita senza abbonamento',
+      'Tutti i futuri moduli gratuiti',
+      'Supporto prioritario via e-mail'
+    ],
+    tr1: 'Pagamento sicuro (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Attivazione immediata per tutta la famiglia',
+    tr3: 'Funziona su Android, iPhone, tablet e PC (PWA)',
+    tr4: 'Garanzia di rimborso di 14 giorni',
+    createdBy: 'Creato da',
+    contactLbl: 'E-mail di contatto e supporto',
+    modalTitle: 'Attiva ShiftPay Pro',
+    modalPlanLabel: 'Piano selezionato:',
+    lblFullName: 'Nome e cognome',
+    lblEmail: 'E-mail per ricevere la licenza',
+    lblRoom: 'Codice stanza / Profilo (opzionale)',
+    confirmPayBtn: '✅ Completa e attiva',
+    successMsg: 'Grazie! La tua licenza ShiftPay Pro è attiva ed è stata inviata alla tua e-mail.'
+  },
+  EL: {
+    navSubtitle: 'Πλήρης έλεγχος βαρδιών, μισθών και προϋπολογισμού',
+    backBtn: '← Επιστροφή στην εφαρμογή',
+    heroBadge: '✨ 11 γλώσσες • Cloud Sync • Χωρίς κρυφές χρεώσεις',
+    heroTitle: 'Επιλέξτε το πλάνο σας για το ShiftPay Pro',
+    heroDesc: 'Ξεκινήστε με μηνιαία συνδρομή ή ξεκλειδώστε την εφαρμογή για πάντα με μία πληρωμή. Βάρδιες, καθαρός/μικτός μισθός, προκαταβολές και προβλέψεις έως το 2050.',
+    p1Name: 'Μηνιαία Συνδρομή',
+    p1Desc: 'Ευέλικτη μηνιαία πρόσβαση χωρίς δέσμευση. Ακύρωση ανά πάσα στιγμή με 1 κλικ.',
+    p1Period: '/ μήνα',
+    p1Note: '7 ημέρες δωρεάν δοκιμή',
+    p1Btn: 'Έναρξη μηνιαίου πλάνου',
+    p2Ribbon: 'Δημοφιλές • -35%',
+    p2Name: 'Ετήσιο Πλάνο Pro',
+    p2Desc: 'Πλήρης πρόσβαση για έναν ολόκληρο χρόνο με cloud συγχρονισμό για ζευγάρια.',
+    p2Period: '/ έτος',
+    p2Note: 'Εξοικονομείτε 35% σε σχέση με το μηνιαίο',
+    p2Btn: 'Επιλογή ετήσιου πλάνου',
+    p3Ribbon: 'Για πάντα • 1 πληρωμή',
+    p3Name: 'Εφάπαξ Αγορά (Lifetime)',
+    p3Desc: 'Πληρώνετε μία φορά και αποκτάτε το ShiftPay Pro για πάντα, μαζί με όλες τις μελλοντικές αναβαθμίσεις.',
+    p3Period: 'εφάπαξ',
+    p3Note: 'Χωρίς μηνιαίες χρεώσεις ποτέ ξανά',
+    p3Btn: 'Αγορά για πάντα',
+    fBase: [
+      'Υπολογιστής μισθού (Καθαρά / Μικτά)',
+      'Καταγραφή βαρδιών (1/2/3), ωρών & τμημάτων',
+      'Παρακολούθηση προκαταβολών, ενοικίου & εξόδων',
+      'Διπλό νόμισμα EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Firebase Cloud συγχρονισμός οικογένειας (2+ άτομα)',
+      'Οικονομικές προβλέψεις έως το 2050',
+      'Εξαγωγή CSV & αντίγραφο JSON'
+    ],
+    fLifeExtra: [
+      'Άδεια εφ’ όρου ζωής χωρίς συνδρομή',
+      'Όλες οι μελλοντικές λειτουργίες δωρεάν',
+      'Προτεραιότητα υποστήριξης μέσω email'
+    ],
+    tr1: 'Ασφαλής πληρωμή (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Άμεση ενεργοποίηση άδειας για όλη την οικογένεια',
+    tr3: 'Λειτουργεί σε Android, iPhone, tablet & PC (PWA)',
+    tr4: 'Εγγύηση επιστροφής χρημάτων 14 ημερών',
+    createdBy: 'Δημιουργήθηκε από',
+    contactLbl: 'Email επικοινωνίας & υποστήριξης',
+    modalTitle: 'Ενεργοποίηση ShiftPay Pro',
+    modalPlanLabel: 'Επιλεγμένο πλάνο:',
+    lblFullName: 'Ονοματεπώνυμο',
+    lblEmail: 'Email αποστολής άδειας',
+    lblRoom: 'Κωδικός δωματίου / Προφίλ (προαιρετικό)',
+    confirmPayBtn: '✅ Ολοκλήρωση & Ενεργοποίηση',
+    successMsg: 'Ευχαριστούμε! Η άδεια ShiftPay Pro ενεργοποιήθηκε και στάλθηκε στο email σας.'
+  },
+  RO: {
+    navSubtitle: 'Control complet asupra turelor, salariilor și bugetului',
+    backBtn: '← Înapoi la aplicație',
+    heroBadge: '✨ 11 limbi • Cloud Sync • Fără taxe ascunse',
+    heroTitle: 'Alege planul tău ShiftPay Pro',
+    heroDesc: 'Începe cu un abonament lunar sau deblochează aplicația pe viață printr-o singură plată. Ture, salarii net/brut, avansuri și prognoze până în 2050.',
+    p1Name: 'Abonament Lunar',
+    p1Desc: 'Acces lunar flexibil fără obligații. Anulezi oricând cu 1 clic.',
+    p1Period: '/ lună',
+    p1Note: '7 zile perioadă de probă gratuită',
+    p1Btn: 'Începe planul lunar',
+    p2Ribbon: 'Cel mai ales • -35%',
+    p2Name: 'Plan Anual Pro',
+    p2Desc: 'Acces complet timp de un an cu sincronizare cloud pentru cupluri și familii.',
+    p2Period: '/ an',
+    p2Note: 'Economisești 35% față de plata lunară',
+    p2Btn: 'Alege planul anual',
+    p3Ribbon: 'Pe viață • 1 plată',
+    p3Name: 'Achiziție Unică (Pe viață)',
+    p3Desc: 'Plătești o singură dată și deții ShiftPay Pro pe viață, inclusiv toate actualizările viitoare.',
+    p3Period: 'plată unică',
+    p3Note: 'Fără abonamente lunare vreodată',
+    p3Btn: 'Cumpără pe viață',
+    fBase: [
+      'Calculator salariu (Net / Brut)',
+      'Evidență ture (1/2/3), ore și departamente',
+      'Monitorizare avansuri, chirie și cheltuieli',
+      'Suport dublă valută EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Sincronizare Firebase Cloud pentru familie (2+ persoane)',
+      'Prognoze financiare până în 2050',
+      'Export CSV și backup JSON'
+    ],
+    fLifeExtra: [
+      'Licență pe viață fără abonament',
+      'Toate modulele viitoare gratuite',
+      'Suport prioritar prin e-mail'
+    ],
+    tr1: 'Plată securizată (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Activare instantanee pentru întreaga familie',
+    tr3: 'Funcționează pe Android, iPhone, tabletă și PC (PWA)',
+    tr4: 'Garanție de returnare a banilor 14 zile',
+    createdBy: 'Creat de',
+    contactLbl: 'E-mail de contact și suport',
+    modalTitle: 'Activare ShiftPay Pro',
+    modalPlanLabel: 'Plan selectat:',
+    lblFullName: 'Nume și prenume',
+    lblEmail: 'E-mail pentru primirea licenței',
+    lblRoom: 'Cod cameră / Profil (opțional)',
+    confirmPayBtn: '✅ Finalizează și activează',
+    successMsg: 'Mulțumim! Licența ShiftPay Pro este activă și a fost trimisă pe e-mail.'
+  },
+  NL: {
+    navSubtitle: 'Volledige controle over diensten, salaris en budget',
+    backBtn: '← Terug naar de app',
+    heroBadge: '✨ 11 talen • Cloud Sync • Geen verborgen kosten',
+    heroTitle: 'Kies jouw ShiftPay Pro-abonnement',
+    heroDesc: 'Start met een maandelijks abonnement of ontgrendel de app voor altijd met één betaling. Diensten, netto/bruto salaris, voorschotten en prognoses tot 2050.',
+    p1Name: 'Maandabonnement',
+    p1Desc: 'Flexibele maandelijkse toegang zonder verplichtingen. Altijd opzegbaar met 1 klik.',
+    p1Period: '/ maand',
+    p1Note: '7 dagen gratis proefperiode',
+    p1Btn: 'Start maandplan',
+    p2Ribbon: 'Meest gekozen • -35%',
+    p2Name: 'Jaarplan Pro',
+    p2Desc: 'Volledige toegang voor een heel jaar inclusief cloud-sync voor koppels.',
+    p2Period: '/ jaar',
+    p2Note: 'Bespaar 35% ten opzichte van maandelijks',
+    p2Btn: 'Kies jaarplan',
+    p3Ribbon: 'Levenslang • 1 betaling',
+    p3Name: 'Eenmalige Aankoop (Lifetime)',
+    p3Desc: 'Betaal één keer en bezit ShiftPay Pro voor altijd, inclusief alle toekomstige updates.',
+    p3Period: 'eenmalig',
+    p3Note: 'Nooit meer maandelijkse kosten',
+    p3Btn: 'Koop voor altijd',
+    fBase: [
+      'Salariscalculator (Netto / Bruto)',
+      'Dienstenregistratie (1/2/3), uren & afdelingen',
+      'Beheer van voorschotten, huur & uitgaven',
+      'Dubbele valuta EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Firebase Cloud-sync voor gezin (2+ personen)',
+      'Financiële prognoses tot 2050',
+      'CSV-export & JSON-back-up'
+    ],
+    fLifeExtra: [
+      'Levenslange licentie zonder abonnement',
+      'Alle toekomstige modules gratis',
+      'Prioriteit e-mailondersteuning'
+    ],
+    tr1: 'Veilig betalen (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Directe licentie-activatie voor het hele gezin',
+    tr3: 'Werkt op Android, iPhone, tablet & pc (PWA)',
+    tr4: '14 dagen niet-goed-geld-terug-garantie',
+    createdBy: 'Gemaakt door',
+    contactLbl: 'Contact & Ondersteuning E-mail',
+    modalTitle: 'ShiftPay Pro activeren',
+    modalPlanLabel: 'Gekozen pakket:',
+    lblFullName: 'Volledige naam',
+    lblEmail: 'E-mail voor licentielevering',
+    lblRoom: 'Kamer-ID / Profiel (optioneel)',
+    confirmPayBtn: '✅ Voltooien & activeren',
+    successMsg: 'Bedankt! Je ShiftPay Pro-licentie is geactiveerd en naar je e-mail verzonden.'
+  },
+  HU: {
+    navSubtitle: 'Teljes kontroll a műszakok, fizetés és költségvetés felett',
+    backBtn: '← Vissza az alkalmazáshoz',
+    heroBadge: '✨ 11 nyelv • Cloud Sync • Rejtett költségek nélkül',
+    heroTitle: 'Válaszd ki a ShiftPay Pro csomagodat',
+    heroDesc: 'Kezdj havi előfizetéssel, vagy oldd fel az alkalmazást örökre egyetlen fizetéssel. Műszakok, nettó/bruttó bér, előlegek és előrejelzések 2050-ig.',
+    p1Name: 'Havi Előfizetés',
+    p1Desc: 'Rugalmas havi hozzáférés kötöttségek nélkül. Bármikor lemondható 1 kattintással.',
+    p1Period: '/ hó',
+    p1Note: '7 napos ingyenes próbaidőszak',
+    p1Btn: 'Havi csomag indítása',
+    p2Ribbon: 'Legnépszerűbb • -35%',
+    p2Name: 'Éves Pro Csomag',
+    p2Desc: 'Teljes hozzáférés egy egész évre, felhőszinkronizálással párok és családok számára.',
+    p2Period: '/ év',
+    p2Note: '35% megtakarítás a havi díjhoz képest',
+    p2Btn: 'Éves csomag választása',
+    p3Ribbon: 'Örökre • 1 fizetés',
+    p3Name: 'Egyszeri Vásárlás (Lifetime)',
+    p3Desc: 'Fizess egyszer, és birtokold a ShiftPay Pro-t örökre, minden jövőbeli frissítéssel együtt.',
+    p3Period: 'egyszeri díj',
+    p3Note: 'Soha többé havidíj',
+    p3Btn: 'Megvásárlás örökre',
+    fBase: [
+      'Bérkalkulátor (Nettó / Bruttó)',
+      'Műszaknyilvántartó (1/2/3), órák és részlegek',
+      'Előlegek, lakbér és kiadások követése',
+      'Kettős pénznem EUR ↔ CZK'
+    ],
+    fProExtra: [
+      'Firebase Cloud szinkronizálás családnak (2+ fő)',
+      'Pénzügyi előrejelzések 2050-ig',
+      'CSV exportálás és JSON mentés'
+    ],
+    fLifeExtra: [
+      'Élethosszig tartó licenc előfizetés nélkül',
+      'Minden jövőbeli modul ingyenes',
+      'Elsőbbségi e-mailes támogatás'
+    ],
+    tr1: 'Biztonságos fizetés (Visa, Mastercard, Apple Pay, Google Pay, Revolut)',
+    tr2: 'Azonnali licencaktiválás az egész családnak',
+    tr3: 'Működik Androidon, iPhone-on, tableten és PC-n (PWA)',
+    tr4: '14 napos pénzvisszafizetési garancia',
+    createdBy: 'Készítette',
+    contactLbl: 'Kapcsolat és támogatás e-mail',
+    modalTitle: 'ShiftPay Pro aktiválása',
+    modalPlanLabel: 'Választott csomag:',
+    lblFullName: 'Teljes név',
+    lblEmail: 'E-mail cím a licenchez',
+    lblRoom: 'Szobakód / Profil (opcionális)',
+    confirmPayBtn: '✅ Befejezés és aktiválás',
+    successMsg: 'Köszönjük! A ShiftPay Pro licenced aktiválva lett, és elküldtük az e-mail címedre.'
+  }
+};
+
+function fmtPrice(eurVal) {
+  if (currentCur === 'EUR') {
+    return eurVal.toFixed(2) + ' €';
+  }
+  return Math.round(eurVal * RATE).toLocaleString('cs-CZ') + ' Kč';
+}
+
+function renderPricing() {
+  const d = T[currentLang] || T.BG;
+  const ids = [
+    'navSubtitle','backBtn','heroBadge','heroTitle','heroDesc',
+    'p1Name','p1Desc','p1Period','p1Note','p1Btn',
+    'p2Ribbon','p2Name','p2Desc','p2Period','p2Note','p2Btn',
+    'p3Ribbon','p3Name','p3Desc','p3Period','p3Note','p3Btn',
+    'tr1','tr2','tr3','tr4','createdBy','contactLbl',
+    'modalTitle','modalPlanLabel','lblFullName','lblEmail','lblRoom','confirmPayBtn'
+  ];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && d[id]) el.textContent = d[id];
+  });
+
+  document.getElementById('p1Price').textContent = fmtPrice(PRICES_EUR.monthly);
+  document.getElementById('p2Price').textContent = fmtPrice(PRICES_EUR.yearly);
+  document.getElementById('p3Price').textContent = fmtPrice(PRICES_EUR.lifetime);
+
+  const renderList = (elId, arr) => {
+    document.getElementById(elId).innerHTML = arr.map(txt => `<li><span class="chk">✓</span><span>${txt}</span></li>`).join('');
+  };
+  renderList('p1Features', d.fBase);
+  renderList('p2Features', [...d.fBase, ...d.fProExtra]);
+  renderList('p3Features', [...d.fBase, ...d.fProExtra, ...d.fLifeExtra]);
+
+  document.getElementById('curEUR').classList.toggle('active', currentCur === 'EUR');
+  document.getElementById('curCZK').classList.toggle('active', currentCur === 'CZK');
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang.toLowerCase();
+  renderPricing();
+}
+
+function setCur(cur) {
+  currentCur = cur;
+  renderPricing();
+}
+
+function openCheckout(planKey) {
+  selectedPlan = planKey;
+  const d = T[currentLang] || T.BG;
+  const nameMap = { monthly: d.p1Name, yearly: d.p2Name, lifetime: d.p3Name };
+  document.getElementById('modalPlanName').textContent = nameMap[planKey];
+  document.getElementById('modalPlanPrice').textContent = fmtPrice(PRICES_EUR[planKey]);
+  document.getElementById('checkoutModal').classList.add('open');
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function selectPayMethod(btn) {
+  document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function completePurchase(e) {
+  e.preventDefault();
+  const d = T[currentLang] || T.BG;
+  localStorage.setItem('shiftpay_pro_license', JSON.stringify({
+    plan: selectedPlan,
+    email: document.getElementById('buyerEmail').value.trim(),
+    name: document.getElementById('buyerName').value.trim(),
+    activatedAt: new Date().toISOString()
+  }));
+  closeCheckout();
+  alert(d.successMsg);
+}
+
+renderPricing();
+</script>
+</body>
+</html>
