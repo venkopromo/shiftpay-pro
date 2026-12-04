@@ -1,14 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
   <defs>
-    <linearGradient id="spGrad192" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+    <linearGradient id="neonFrame" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="52%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="pulseLine" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="55%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#a3e635"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#070d19"/>
-  <rect x="4" y="4" width="56" height="56" rx="16" stroke="url(#spGrad192)" stroke-width="3.4"/>
-  <text x="12" y="34" fill="url(#spGrad192)" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="900" letter-spacing="-0.5">SP</text>
-  <path d="M13 43H22L26 37L31 48L36 41H51" stroke="url(#spGrad192)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="49" cy="17" r="4.2" fill="#fbbf24"/>
+  <rect x="10" y="10" width="172" height="172" rx="44" fill="#070d19" stroke="url(#neonFrame)" stroke-width="10"/>
+  <circle cx="142" cy="52" r="14" fill="#fbbf24"/>
+  <path d="M40 120 H72 L86 92 L104 142 L118 114 H152" fill="none" stroke="url(#pulseLine)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

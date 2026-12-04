@@ -69,15 +69,81 @@
     .kv-box { background:#091021; border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.5; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; word-break:break-all; }
     .qr-box { background:#ffffff; color:#070d19; border-radius:16px; padding:14px; display:inline-flex; flex-direction:column; align-items:center; gap:8px; border:2px solid rgba(56,189,248,0.55); }
-    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:50; background:rgba(9,15,30,0.96); backdrop-filter:blur(18px); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(7,1fr); padding:6px 2px; }
-    .nav-btn { background:transparent; border:0; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; font-weight:700; cursor:pointer; padding:4px 1px; }
-    .nav-btn.active { color:var(--primary); }
+
+    /* ФУТУРИСТИЧНА ДОЛНА НАВИГАЦИЯ (CYBER BRUSH DOCK) */
+    nav.bottom-nav {
+      position:fixed; bottom:10px; left:50%; transform:translateX(-50%);
+      width:min(980px, calc(100% - 16px)); z-index:50;
+      background:rgba(7, 13, 25, 0.78);
+      backdrop-filter:blur(22px) saturate(160%);
+      border:1px solid rgba(56, 189, 248, 0.28);
+      border-radius:24px;
+      box-shadow:0 14px 36px rgba(2, 6, 15, 0.75), inset 0 1px 0 rgba(255,255,255,0.08);
+      display:grid; grid-template-columns:repeat(7,1fr); gap:4px;
+      padding:6px;
+    }
+    .nav-btn {
+      position:relative; overflow:hidden;
+      background:linear-gradient(180deg, rgba(17,25,45,0.65), rgba(9,15,30,0.45));
+      border:1px solid rgba(148,163,184,0.12);
+      border-radius:16px;
+      color:var(--muted);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:3px; font-size:10px; font-weight:800; letter-spacing:0.02em;
+      cursor:pointer; padding:7px 2px 9px;
+      transition:transform 0.18s ease, color 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-btn::before {
+      content:""; position:absolute; left:16%; right:16%; bottom:2px; height:3px;
+      border-radius:999px;
+      background:linear-gradient(90deg, transparent, var(--primary), #10b981, transparent);
+      opacity:0.25; transform:scaleX(0.45); transition:all 0.22s ease;
+    }
+    .nav-btn::after {
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(circle at 50% 110%, rgba(56,189,248,0.22), transparent 70%);
+      opacity:0; transition:opacity 0.22s ease; pointer-events:none;
+    }
+    .nav-btn:hover {
+      transform:translateY(-2px); color:#e2e8f0;
+      border-color:rgba(56,189,248,0.4);
+    }
+    .nav-btn:hover::before { opacity:0.85; transform:scaleX(0.85); }
+    .nav-btn.active {
+      color:#ffffff;
+      background:linear-gradient(160deg, rgba(14,165,233,0.26), rgba(16,185,129,0.16));
+      border-color:rgba(56,189,248,0.75);
+      box-shadow:0 0 18px rgba(56,189,248,0.28), inset 0 0 10px rgba(56,189,248,0.14);
+      transform:translateY(-3px);
+    }
+    .nav-btn.active::before {
+      opacity:1; transform:scaleX(1); height:3.5px;
+      box-shadow:0 0 10px #38bdf8;
+    }
+    .nav-btn.active::after { opacity:1; }
+    .nav-icon { font-size:15px; line-height:1; filter:drop-shadow(0 0 6px rgba(56,189,248,0.25)); }
+
+    /* МОДЕРЕН БАНЕР И ЧИПОВЕ ЗА ПАЗАРУВАНЕ */
+    .market-hero {
+      background:linear-gradient(135deg, rgba(14,165,233,0.18), rgba(168,85,247,0.16) 55%, rgba(16,185,129,0.16));
+      border:1px solid rgba(56,189,248,0.32);
+      border-radius:16px; padding:12px 14px; margin-bottom:10px;
+    }
+    .market-stats-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    .market-quick-bar { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px; }
+    .market-quick-bar::-webkit-scrollbar { display:none; }
+    .m-chip {
+      flex:0 0 auto; background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.25);
+      color:#e2e8f0; border-radius:999px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;
+    }
+    .m-chip:hover { border-color:var(--primary); color:#fff; }
+
     .tab-pane { display:none; }
     .tab-pane.active { display:block; }
     .modal-backdrop { position:fixed; inset:0; z-index:90; background:rgba(2,6,15,0.82); backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:16px; }
     .modal-backdrop.open { display:flex; }
     .modal-box { width:100%; max-width:520px; background:#0d1528; border:1px solid rgba(56,189,248,0.3); border-radius:20px; padding:18px; max-height:90vh; overflow-y:auto; }
-    .fab-ai { position:fixed; right:16px; bottom:74px; z-index:60; background:linear-gradient(135deg,#0ea5e9,#a855f7); color:#fff; border:0; border-radius:999px; padding:11px 16px; font-size:13px; font-weight:800; box-shadow:0 10px 26px rgba(56,189,248,0.35); cursor:pointer; display:flex; align-items:center; gap:6px; }
+    .fab-ai { position:fixed; right:16px; bottom:78px; z-index:60; background:linear-gradient(135deg,#0ea5e9,#a855f7); color:#fff; border:0; border-radius:999px; padding:11px 16px; font-size:13px; font-weight:800; box-shadow:0 10px 26px rgba(56,189,248,0.35); cursor:pointer; display:flex; align-items:center; gap:6px; }
     .toast { position:fixed; top:70px; right:14px; z-index:140; background:#0f172a; border:1px solid var(--primary); color:#fff; padding:10px 14px; border-radius:12px; font-size:13px; font-weight:600; display:none; }
   </style>
 </head>
@@ -161,6 +227,27 @@
         </div>
       </div>
       <p class="hint" style="margin:0 0 10px;" data-t="marketSub">Умен списък за пазар, наличности вкъщи и идеи за вечеря (без гъби, дробчета и патладжан).</p>
+
+      <div class="market-hero">
+        <div class="market-stats-row">
+          <div>
+            <strong id="marketCountSummary" style="font-size:13px;">0 / 0 купени</strong>
+            <div class="hint" id="marketEstSummary" style="font-size:11px;">Очаквана сума: 0 Kč</div>
+          </div>
+          <button type="button" class="btn-sm" onclick="bookBoughtMarketToTx()">💸 Осчетоводи купеното</button>
+        </div>
+        <div class="progress-bar" style="margin:0;"><div class="progress-fill" id="marketProgressBar" style="width:0%"></div></div>
+      </div>
+
+      <div class="market-quick-bar">
+        <button type="button" class="m-chip" onclick="quickAddMarket('🥛 Мляко / Mléko', 'Kaufland 28 Kč', 28)">🥛 Мляко</button>
+        <button type="button" class="m-chip" onclick="quickAddMarket('🥖 Хляб / Chléb', 'Lidl 35 Kč', 35)">🥖 Хляб</button>
+        <button type="button" class="m-chip" onclick="quickAddMarket('🥚 Яйца (10 бр.)', 'Kaufland 65 Kč', 65)">🥚 Яйца</button>
+        <button type="button" class="m-chip" onclick="quickAddMarket('🍗 Пилешко филе', 'Kaufland 140 Kč', 140)">🍗 Пилешко</button>
+        <button type="button" class="m-chip" onclick="quickAddMarket('🐾 Храна кучета', 'Super Zoo 180 Kč', 180)">🐾 За кучетата</button>
+        <button type="button" class="m-chip" onclick="quickAddMarket('☕ Кафе', 'Lidl 120 Kč', 120)">☕ Кафе</button>
+      </div>
+
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <input type="text" id="marketNewItemInput" data-t-ph="addItemPh" placeholder="Продукт (напр. Мляко, Хляб, Кафе)..." style="flex:1;min-width:170px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addMarketItem();}" />
         <input type="text" id="marketStoreInput" placeholder="Магазин / Цена (напр. Kaufland 45 Kč)" style="width:190px;" />
@@ -405,13 +492,13 @@
 </main>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span>📊</span><span data-t="navDash">Табло</span></button>
-  <button class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')"><span>💸</span><span data-t="navTx">Движения</span></button>
-  <button class="nav-btn" data-tab="salary" onclick="switchTab('salary')"><span>💼</span><span data-t="navSal">Заплата</span></button>
-  <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')"><span>🎯</span><span data-t="navGoals">До 2050</span></button>
-  <button class="nav-btn" data-tab="kombajn" onclick="switchTab('kombajn')"><span>🏠</span><span data-t="navKombajn">Комбайн</span></button>
-  <button class="nav-btn" data-tab="plans" onclick="switchTab('plans')"><span>💎</span><span data-t="navPlans">Планове</span></button>
-  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span>⚙️</span><span data-t="navSet">Настройки</span></button>
+  <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="nav-icon">📊</span><span data-t="navDash">Табло</span></button>
+  <button class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')"><span class="nav-icon">💸</span><span data-t="navTx">Движения</span></button>
+  <button class="nav-btn" data-tab="salary" onclick="switchTab('salary')"><span class="nav-icon">💼</span><span data-t="navSal">Заплата</span></button>
+  <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')"><span class="nav-icon">🎯</span><span data-t="navGoals">До 2050</span></button>
+  <button class="nav-btn" data-tab="kombajn" onclick="switchTab('kombajn')"><span class="nav-icon">🏠</span><span data-t="navKombajn">Комбайн</span></button>
+  <button class="nav-btn" data-tab="plans" onclick="switchTab('plans')"><span class="nav-icon">💎</span><span data-t="navPlans">Планове</span></button>
+  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="nav-icon">⚙️</span><span data-t="navSet">Настройки</span></button>
 </nav>
 
 <!-- AI MODAL -->
@@ -568,9 +655,9 @@ let state = {
     { id: 'tpl3', name: 'Кафе & Закуска', amount: 150, currency: 'CZK', category: 'Храна и пазар', member: 'Emilia' }
   ],
   marketItems: [
-    { id: 'm1', name: 'Мляко / Mléko', store: 'Kaufland 24 Kč', stock: 'Свърши', bought: false },
-    { id: 'm2', name: 'Хляб / Chléb', store: 'Lidl 35 Kč', stock: 'На привършване', bought: false },
-    { id: 'm3', name: 'Кафе / Káva', store: 'Biedronka', stock: 'Има', bought: false }
+    { id: 'm1', name: 'Мляко / Mléko', store: 'Kaufland 24 Kč', priceCzk: 24, stock: 'Свърши', bought: false },
+    { id: 'm2', name: 'Хляб / Chléb', store: 'Lidl 35 Kč', priceCzk: 35, stock: 'На привършване', bought: false },
+    { id: 'm3', name: 'Кафе / Káva', store: 'Biedronka 120 Kč', priceCzk: 120, stock: 'Има', bought: false }
   ],
   shifts: [
     { id: 's1', date: new Date().toISOString().slice(0,10), member: 'Venko', hours: 8, mult: 1 }
@@ -629,7 +716,6 @@ function runSmartAi(inputId, replyId) {
   if (!text) return;
   const actions = [];
 
-  // 1. Detect expense/income amount
   const mAmt = text.match(/(\d+(?:[.,]\d+)?)\s*(kč|крони|czk|eur|€|евро|usd|\$)/i);
   if (mAmt) {
     const val = parseFloat(mAmt[1].replace(',', '.'));
@@ -640,18 +726,16 @@ function runSmartAi(inputId, replyId) {
     actions.push(`💸 Записан ${isInc ? 'приход' : 'разход'}: ${val} ${cur}`);
   }
 
-  // 2. Detect shopping list items ("купи ...", "добави ... в списъка", "buy ...")
   const mBuy = text.match(/(?:купи|добави|kup|buy)\s+([^,.!?]+)/i);
   if (mBuy) {
     const items = mBuy[1].replace(/в списъка|do seznamu|to list/gi, '').split(/\s+и\s+|\s+a\s+|,/i).map(s => s.trim()).filter(Boolean);
     items.forEach((it, idx) => {
-      state.marketItems.unshift({ id: 'm_' + Date.now() + '_' + idx, name: it, store: '', stock: 'Свърши', bought: false });
+      state.marketItems.unshift({ id: 'm_' + Date.now() + '_' + idx, name: it, store: '', priceCzk: 0, stock: 'Свърши', bought: false });
     });
     if (items.length) actions.push(`🛒 Добавено в пазар/хладилник: ${items.join(', ')}`);
   }
 
-  // 3. Detect work shift hours ("8 часа ...", "8h ...")
-  const mHrs = text.match(/(\d+(?:[.,]\d+)?)\s*(?:часа|часове|hodin|h|hours)/i);
+  const mHrs = text.match(/(\d+(?:[.,]\d+)?)\s*(?:часа|часове|hodin|h |hours)/i);
   if (mHrs) {
     const h = parseFloat(mHrs[1].replace(',', '.'));
     const mult = /нощ|noční|night/i.test(text) ? 1.2 : (/следоб|odpoled|afternoon/i.test(text) ? 1.1 : (/уикенд|извънред|víkend|overtime/i.test(text) ? 1.5 : 1));
@@ -659,7 +743,6 @@ function runSmartAi(inputId, replyId) {
     actions.push(`⏱️ Записана смяна: ${h} ч. (${mult}x)`);
   }
 
-  // 4. Fallback: add as family task
   if (!actions.length) {
     state.tasks.unshift({ id: 'k_' + Date.now(), text, assignee: 'Общо', done: false });
     actions.push(`📌 Добавено в Семеен Комбайн: "${text}"`);
@@ -672,12 +755,53 @@ function runSmartAi(inputId, replyId) {
 }
 
 // --- FAMILY MARKET & FRIDGE AI ---
+function extractPriceCzkFromStoreText(str) {
+  if (!str) return 0;
+  const m = str.match(/(\d+(?:[.,]\d+)?)\s*(kč|крони|czk|eur|€)/i);
+  if (!m) return 0;
+  const val = parseFloat(m[1].replace(',', '.')) || 0;
+  const isEur = /eur|€/i.test(m[2]);
+  return isEur ? val * (state.rates?.EUR || 25.2) : val;
+}
+
+function quickAddMarket(name, store, priceCzk) {
+  state.marketItems.unshift({ id: 'm_' + Date.now(), name, store, priceCzk: priceCzk || 0, stock: 'Свърши', bought: false });
+  saveState();
+  renderMarketItems();
+  showToast('🛒 ' + name);
+}
+
+function bookBoughtMarketToTx() {
+  const bought = state.marketItems.filter(x => x.bought);
+  if (!bought.length) return showToast('Първо отметни купени продукти');
+  let sumCzk = 0;
+  bought.forEach(it => {
+    sumCzk += Number(it.priceCzk) || extractPriceCzkFromStoreText(it.store);
+  });
+  if (sumCzk <= 0) return showToast('Добави цена към продуктите (напр. 45 Kč)');
+  state.transactions.unshift({
+    id: 't_' + Date.now(),
+    type: 'expense',
+    amount: Math.round(sumCzk),
+    currency: 'CZK',
+    category: 'Храна и пазар',
+    member: 'Общо',
+    date: new Date().toISOString().slice(0,10),
+    desc: `Пазар (${bought.length} арт.)`
+  });
+  state.marketItems = state.marketItems.filter(x => !x.bought);
+  saveState();
+  renderAll();
+  showToast('💸 Осчетоводена покупка: ' + fmt(sumCzk));
+}
+
 function addMarketItem() {
   const inp = document.getElementById('marketNewItemInput');
   const stInp = document.getElementById('marketStoreInput');
   const name = (inp?.value || '').trim();
   if (!name) return;
-  state.marketItems.unshift({ id: 'm_' + Date.now(), name, store: (stInp?.value || '').trim(), stock: 'Свърши', bought: false });
+  const storeText = (stInp?.value || '').trim();
+  state.marketItems.unshift({ id: 'm_' + Date.now(), name, store: storeText, priceCzk: extractPriceCzkFromStoreText(storeText), stock: 'Свърши', bought: false });
   inp.value = ''; if (stInp) stInp.value = '';
   saveState(); renderMarketItems();
 }
@@ -692,6 +816,17 @@ function moveFinishedToShopping() {
 function renderMarketItems() {
   const box = document.getElementById('marketItemsList');
   if (!box) return;
+  const total = state.marketItems.length;
+  const boughtCount = state.marketItems.filter(x => x.bought).length;
+  const pct = total > 0 ? Math.round((boughtCount / total) * 100) : 0;
+  const estCzk = state.marketItems.reduce((acc, it) => acc + (Number(it.priceCzk) || extractPriceCzkFromStoreText(it.store)), 0);
+  const sumEl = document.getElementById('marketCountSummary');
+  const estEl = document.getElementById('marketEstSummary');
+  const barEl = document.getElementById('marketProgressBar');
+  if (sumEl) sumEl.textContent = `${boughtCount} / ${total} купени`;
+  if (estEl) estEl.textContent = `Очаквана сума: ${fmt(estCzk)}`;
+  if (barEl) barEl.style.width = `${pct}%`;
+
   box.innerHTML = state.marketItems.map(it => {
     const cls = it.stock === 'Свърши' ? 'badge-red' : (it.stock === 'На привършване' ? 'badge-amber' : 'badge-green');
     return `<div class="tx-item"><div class="tx-left"><input type="checkbox" ${it.bought ? 'checked' : ''} onchange="toggleMarketBought('${it.id}')" style="width:18px;height:18px;cursor:pointer;" /><div><div class="tx-name" style="${it.bought ? 'text-decoration:line-through;opacity:0.6;' : ''}">${it.name}</div><div class="tx-meta"><button type="button" class="badge ${cls}" style="border:0;cursor:pointer;" onclick="cycleMarketStock('${it.id}')">${it.stock}</button> ${it.store ? '• ' + it.store : ''}</div></div></div><button type="button" class="btn-red" onclick="deleteMarketItem('${it.id}')">🗑️</button></div>`;
@@ -835,8 +970,7 @@ function refreshRevolutQr() {
   ctx.strokeStyle = '#070d19'; ctx.lineWidth = 4; ctx.strokeRect(12, 12, cv.width - 24, cv.height - 24);
 }
 function buildLicenseReq() {
-  return ['ShiftPay Pro License Request', 'Name: ' + document.getElementById('licName').value, 'Email: ' + document.getElementById('licEmail').value, 'Plan: ' + document.getElementById('licPlan').value, 'Ref: ' + document.getElementById('licRef').value, 'Note: ' + (document.getElementById('licNote').value || '-')].join('
-');
+  return ['ShiftPay Pro License Request', 'Name: ' + document.getElementById('licName').value, 'Email: ' + document.getElementById('licEmail').value, 'Plan: ' + document.getElementById('licPlan').value, 'Ref: ' + document.getElementById('licRef').value, 'Note: ' + (document.getElementById('licNote').value || '-')].join('\n');
 }
 function submitLicenseRequest(e) {
   e.preventDefault();
