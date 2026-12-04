@@ -3,1052 +3,431 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ShiftPay Pro — Смени, Заплати & Прогнози</title>
   <meta name="theme-color" content="#0b1120" />
-  <title>ShiftPay Pro — Финансов Компас, Смени &amp; Семеен пазар AI</title>
   <link rel="manifest" href="manifest.json" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <style>
-    :root { --bg:#070d19; --card:rgba(17,25,45,0.84); --card-solid:#11192d; --border:rgba(148,163,184,0.16); --text:#f1f5f9; --muted:#94a3b8; --primary:#38bdf8; --green:#10b981; --green-bg:rgba(16,185,129,0.15); --red:#f43f5e; --red-bg:rgba(244,63,94,0.15); --amber:#f59e0b; --amber-bg:rgba(245,158,11,0.15); --purple:#a855f7; --radius:18px; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(900px 420px at 12% -8%, rgba(56,189,248,0.16), transparent 60%), radial-gradient(800px 380px at 90% 0%, rgba(168,85,247,0.14), transparent 60%), var(--bg); color:var(--text); min-height:100vh; padding-bottom:96px; }
-    .container { max-width:1060px; margin:0 auto; padding:12px 14px; }
-    header { position:sticky; top:0; z-index:40; backdrop-filter:blur(16px); background:rgba(7,13,25,0.9); border-bottom:1px solid var(--border); padding:10px 14px; }
-    .header-inner { max-width:1060px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
-    .brand { display:flex; align-items:center; gap:10px; }
-    .logo { width:38px; height:38px; border-radius:12px; background:linear-gradient(145deg,#070d19,#132642); border:1px solid rgba(56,189,248,0.5); display:grid; place-items:center; padding:4px; }
-    .brand h1 { font-size:15px; margin:0; font-weight:800; }
-    .brand small { display:block; font-size:11px; color:var(--muted); }
-    .top-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .pill-toggle { display:inline-flex; background:var(--card-solid); border:1px solid var(--border); border-radius:999px; padding:3px; }
-    .pill-toggle button { border:0; background:transparent; color:var(--muted); font-weight:700; font-size:11px; padding:5px 9px; border-radius:999px; cursor:pointer; }
-    .pill-toggle button.active { background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; }
-    .btn-sm { border:1px solid var(--border); background:var(--card-solid); color:var(--text); border-radius:10px; padding:6px 9px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; text-decoration:none; }
-    .btn-primary { background:linear-gradient(135deg,#0ea5e9,#3b82f6); border:0; color:#fff; border-radius:12px; padding:10px 15px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px; text-decoration:none; }
-    .btn-green { background:linear-gradient(135deg,#10b981,#059669); border:0; color:#fff; border-radius:12px; padding:10px 15px; font-size:13px; font-weight:700; cursor:pointer; }
-    .btn-amber { background:linear-gradient(135deg,#f59e0b,#d97706); border:0; color:#070d19; border-radius:12px; padding:10px 15px; font-size:13px; font-weight:800; cursor:pointer; }
-    .btn-red { background:var(--red-bg); border:1px solid rgba(244,63,94,0.35); color:#fda4af; border-radius:9px; padding:5px 9px; font-size:12px; cursor:pointer; }
-    select, input, textarea { background:#0b1326; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:8px 10px; font-size:13px; outline:none; font-family:inherit; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:15px; margin-bottom:12px; }
-    .card-header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
-    .card-title { font-size:14px; font-weight:700; margin:0; display:flex; align-items:center; gap:7px; }
-    .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:12px; }
-    @media (min-width:680px) { .kpi-grid { grid-template-columns:repeat(4,1fr); } }
-    .kpi { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:13px; }
-    .kpi-label { font-size:11px; color:var(--muted); text-transform:uppercase; }
-    .kpi-val { font-size:19px; font-weight:800; margin-top:5px; }
-    .c-green { color:var(--green); } .c-red { color:var(--red); } .c-blue { color:var(--primary); } .c-amber { color:var(--amber); }
-    .grid-2 { display:grid; grid-template-columns:1fr; gap:12px; }
-    @media (min-width:740px) { .grid-2 { grid-template-columns:1fr 1fr; } }
-    .grid-3 { display:grid; grid-template-columns:1fr; gap:12px; }
-    @media (min-width:820px) { .grid-3 { grid-template-columns:repeat(3,1fr); } }
-    .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
-    .field { display:flex; flex-direction:column; gap:4px; }
-    .field label { font-size:11px; color:var(--muted); font-weight:600; }
-    .full { grid-column:1 / -1; }
-    .chips { display:flex; flex-wrap:wrap; gap:6px; }
-    .chip { background:#111d36; border:1px solid var(--border); color:var(--text); border-radius:999px; padding:6px 11px; font-size:12px; cursor:pointer; font-weight:600; }
-    .tx-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid rgba(148,163,184,0.1); }
-    .tx-item:last-child { border-bottom:0; }
-    .tx-left { display:flex; align-items:center; gap:10px; min-width:0; }
-    .tx-icon { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:16px; flex-shrink:0; }
-    .tx-name { font-size:13px; font-weight:700; }
-    .tx-meta { font-size:11px; color:var(--muted); }
-    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:700; }
-    .badge-green { background:var(--green-bg); color:var(--green); }
-    .badge-red { background:var(--red-bg); color:var(--red); }
-    .badge-amber { background:var(--amber-bg); color:var(--amber); }
-    .badge-blue { background:rgba(56,189,248,0.16); color:var(--primary); }
-    .progress-bar { width:100%; height:9px; background:#091021; border-radius:999px; overflow:hidden; border:1px solid var(--border); margin:6px 0; }
-    .progress-fill { height:100%; background:linear-gradient(90deg,#0ea5e9,#10b981); border-radius:999px; }
-    .chart-wrap { position:relative; height:220px; width:100%; }
-    .hint { font-size:12px; color:var(--muted); line-height:1.45; }
-    .plan-card { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:18px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
-    .plan-card.featured { border-color:var(--primary); }
-    .plan-price { font-size:24px; font-weight:900; color:#fff; margin:6px 0; }
-    .plan-list { list-style:none; padding:0; margin:0; font-size:12px; color:var(--muted); display:grid; gap:6px; }
-    .kv-box { background:#091021; border:1px solid rgba(148,163,184,0.18); border-radius:12px; padding:10px 12px; font-size:12px; line-height:1.5; }
-    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; word-break:break-all; }
-    .qr-box { background:#ffffff; color:#070d19; border-radius:16px; padding:14px; display:inline-flex; flex-direction:column; align-items:center; gap:8px; border:2px solid rgba(56,189,248,0.55); }
-
-    /* ФУТУРИСТИЧНА ДОЛНА НАВИГАЦИЯ (CYBER BRUSH DOCK) */
-    nav.bottom-nav {
-      position:fixed; bottom:10px; left:50%; transform:translateX(-50%);
-      width:min(980px, calc(100% - 16px)); z-index:50;
-      background:rgba(7, 13, 25, 0.78);
-      backdrop-filter:blur(22px) saturate(160%);
-      border:1px solid rgba(56, 189, 248, 0.28);
-      border-radius:24px;
-      box-shadow:0 14px 36px rgba(2, 6, 15, 0.75), inset 0 1px 0 rgba(255,255,255,0.08);
-      display:grid; grid-template-columns:repeat(7,1fr); gap:4px;
-      padding:6px;
-    }
-    .nav-btn {
-      position:relative; overflow:hidden;
-      background:linear-gradient(180deg, rgba(17,25,45,0.65), rgba(9,15,30,0.45));
-      border:1px solid rgba(148,163,184,0.12);
-      border-radius:16px;
-      color:var(--muted);
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      gap:3px; font-size:10px; font-weight:800; letter-spacing:0.02em;
-      cursor:pointer; padding:7px 2px 9px;
-      transition:transform 0.18s ease, color 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .nav-btn::before {
-      content:""; position:absolute; left:16%; right:16%; bottom:2px; height:3px;
-      border-radius:999px;
-      background:linear-gradient(90deg, transparent, var(--primary), #10b981, transparent);
-      opacity:0.25; transform:scaleX(0.45); transition:all 0.22s ease;
-    }
-    .nav-btn::after {
-      content:""; position:absolute; inset:0;
-      background:radial-gradient(circle at 50% 110%, rgba(56,189,248,0.22), transparent 70%);
-      opacity:0; transition:opacity 0.22s ease; pointer-events:none;
-    }
-    .nav-btn:hover {
-      transform:translateY(-2px); color:#e2e8f0;
-      border-color:rgba(56,189,248,0.4);
-    }
-    .nav-btn:hover::before { opacity:0.85; transform:scaleX(0.85); }
-    .nav-btn.active {
-      color:#ffffff;
-      background:linear-gradient(160deg, rgba(14,165,233,0.26), rgba(16,185,129,0.16));
-      border-color:rgba(56,189,248,0.75);
-      box-shadow:0 0 18px rgba(56,189,248,0.28), inset 0 0 10px rgba(56,189,248,0.14);
-      transform:translateY(-3px);
-    }
-    .nav-btn.active::before {
-      opacity:1; transform:scaleX(1); height:3.5px;
-      box-shadow:0 0 10px #38bdf8;
-    }
-    .nav-btn.active::after { opacity:1; }
-    .nav-icon { font-size:15px; line-height:1; filter:drop-shadow(0 0 6px rgba(56,189,248,0.25)); }
-
-    /* МОДЕРЕН БАНЕР И ЧИПОВЕ ЗА ПАЗАРУВАНЕ */
-    .market-hero {
-      background:linear-gradient(135deg, rgba(14,165,233,0.18), rgba(168,85,247,0.16) 55%, rgba(16,185,129,0.16));
-      border:1px solid rgba(56,189,248,0.32);
-      border-radius:16px; padding:12px 14px; margin-bottom:10px;
-    }
-    .market-stats-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-    .market-quick-bar { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px; }
-    .market-quick-bar::-webkit-scrollbar { display:none; }
-    .m-chip {
-      flex:0 0 auto; background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.25);
-      color:#e2e8f0; border-radius:999px; padding:5px 10px; font-size:11px; font-weight:700; cursor:pointer;
-    }
-    .m-chip:hover { border-color:var(--primary); color:#fff; }
-
-    .tab-pane { display:none; }
-    .tab-pane.active { display:block; }
-    .modal-backdrop { position:fixed; inset:0; z-index:90; background:rgba(2,6,15,0.82); backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:16px; }
-    .modal-backdrop.open { display:flex; }
-    .modal-box { width:100%; max-width:520px; background:#0d1528; border:1px solid rgba(56,189,248,0.3); border-radius:20px; padding:18px; max-height:90vh; overflow-y:auto; }
-    .fab-ai { position:fixed; right:16px; bottom:78px; z-index:60; background:linear-gradient(135deg,#0ea5e9,#a855f7); color:#fff; border:0; border-radius:999px; padding:11px 16px; font-size:13px; font-weight:800; box-shadow:0 10px 26px rgba(56,189,248,0.35); cursor:pointer; display:flex; align-items:center; gap:6px; }
-    .toast { position:fixed; top:70px; right:14px; z-index:140; background:#0f172a; border:1px solid var(--primary); color:#fff; padding:10px 14px; border-radius:12px; font-size:13px; font-weight:600; display:none; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <div class="logo"><img src="icon-192.svg" alt="SP" width="28" height="28" /></div>
-      <div>
-        <h1 id="appTitle">ShiftPay Pro</h1>
-        <small id="cloudStatus">Семеен пазар &amp; Хладилник AI • 13 Езика</small>
-      </div>
-    </div>
-    <div class="top-actions">
-      <select id="langSelect" onchange="setLang(this.value)">
-        <option value="BG">🇧🇬 BG — Български</option>
-        <option value="CZ">🇨🇿 CZ — Čeština</option>
-        <option value="EN">🇬🇧 EN — English</option>
-        <option value="EN-US">🇺🇸 EN-US — American English</option>
-        <option value="PL">🇵🇱 PL — Polski</option>
-        <option value="DE">🇩🇪 DE — Deutsch</option>
-        <option value="FR">🇫🇷 FR — Français</option>
-        <option value="ES">🇪🇸 ES — Español</option>
-        <option value="HU">🇭🇺 HU — Magyar</option>
-        <option value="NL-BE">🇧🇪 NL-BE — Nederlands</option>
-        <option value="EL">🇬🇷 EL — Ελληνικά</option>
-        <option value="RO">🇷🇴 RO — Română</option>
-        <option value="IT">🇮🇹 IT — Italiano</option>
-      </select>
-      <div class="pill-toggle">
-        <button id="curCZK" class="active" onclick="setCurrency('CZK')">CZK Kč</button>
-        <button id="curEUR" onclick="setCurrency('EUR')">EUR €</button>
-        <button id="curUSD" onclick="setCurrency('USD')">USD $</button>
-      </div>
-      <button class="btn-sm" onclick="openCloudModal()">☁️ <span data-t="cloud">Облак</span></button>
-      <button class="btn-sm" onclick="openInfoModal()">ℹ️</button>
-      <button class="btn-sm" onclick="openSecurityModal()">🛡️</button>
-    </div>
-  </div>
-</header>
-
-<div class="toast" id="toast"></div>
-<button type="button" class="fab-ai" onclick="openAiModal()">✨ AI</button>
-
-<main class="container">
-  <!-- 1. DASHBOARD -->
-  <section id="tab-dashboard" class="tab-pane active">
-    <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label" data-t="totalIncome">Общо Приходи</div><div class="kpi-val c-green" id="kpiIncome">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label" data-t="totalExpense">Общо Разходи</div><div class="kpi-val c-red" id="kpiExpense">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label" data-t="netBalance">Чист Баланс</div><div class="kpi-val c-blue" id="kpiBalance">0 Kč</div></div>
-      <div class="kpi"><div class="kpi-label" data-t="safeDaily">Дневен Лимит</div><div class="kpi-val c-amber" id="kpiSafeDaily">0 Kč</div></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3 class="card-title">🤖 <span data-t="aiBarTitle">Бърз AI Асистент (разходи, пазар, смени, задачи)</span></h3>
-        <button type="button" class="btn-sm" onclick="openAiModal()">✨ <span data-t="openAiBtn">Отвори AI</span></button>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input type="text" id="quickAiInput" data-t-ph="aiPlaceholder" placeholder="Напр.: Днес 1200 крони в Кауфланд, купи мляко и хляб, пиши 8 часа 1-ва смяна..." style="flex:1;min-width:210px;" onkeydown="if(event.key==='Enter'){event.preventDefault();runSmartAi('quickAiInput','quickAiReply');}" />
-        <button type="button" class="btn-primary" onclick="runSmartAi('quickAiInput','quickAiReply')">⚡ <span data-t="aiRunBtn">Изпълни</span></button>
-      </div>
-      <div id="quickAiReply" class="kv-box" style="display:none;margin-top:8px;border-left:4px solid var(--primary);"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h3 class="card-title">⚡ <span data-t="quickTemplates">Бързи шаблони (1 клик)</span></h3>
-        <button class="btn-sm" onclick="openTemplateModal()">+ <span data-t="newTemplate">Нов шаблон</span></button>
-      </div>
-      <div class="chips" id="quickChips"></div>
-    </div>
-
-    <div class="card" id="familyMarketAiCard">
-      <div class="card-header">
-        <h3 class="card-title" data-t="marketTitle">🛒 Семеен пазар &amp; Хладилник AI</h3>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn-sm" onclick="suggestDinnerFromFridge()" data-t="dinnerIdeaBtn">💡 AI Идея за вечеря</button>
-          <button type="button" class="btn-sm" onclick="moveFinishedToShopping()">🔄 <span data-t="restockBtn">Зареди свършилите</span></button>
-        </div>
-      </div>
-      <p class="hint" style="margin:0 0 10px;" data-t="marketSub">Умен списък за пазар, наличности вкъщи и идеи за вечеря (без гъби, дробчета и патладжан).</p>
-
-      <div class="market-hero">
-        <div class="market-stats-row">
-          <div>
-            <strong id="marketCountSummary" style="font-size:13px;">0 / 0 купени</strong>
-            <div class="hint" id="marketEstSummary" style="font-size:11px;">Очаквана сума: 0 Kč</div>
+<body class="bg-[#070b14] text-slate-100 antialiased selection:bg-emerald-500/30">
+  <div id="app" class="min-h-screen flex flex-col pb-28">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-400/30 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 12h4l3 7 4-14 3 7h4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
-          <button type="button" class="btn-sm" onclick="bookBoughtMarketToTx()">💸 Осчетоводи купеното</button>
-        </div>
-        <div class="progress-bar" style="margin:0;"><div class="progress-fill" id="marketProgressBar" style="width:0%"></div></div>
-      </div>
-
-      <div class="market-quick-bar">
-        <button type="button" class="m-chip" onclick="quickAddMarket('🥛 Мляко / Mléko', 'Kaufland 28 Kč', 28)">🥛 Мляко</button>
-        <button type="button" class="m-chip" onclick="quickAddMarket('🥖 Хляб / Chléb', 'Lidl 35 Kč', 35)">🥖 Хляб</button>
-        <button type="button" class="m-chip" onclick="quickAddMarket('🥚 Яйца (10 бр.)', 'Kaufland 65 Kč', 65)">🥚 Яйца</button>
-        <button type="button" class="m-chip" onclick="quickAddMarket('🍗 Пилешко филе', 'Kaufland 140 Kč', 140)">🍗 Пилешко</button>
-        <button type="button" class="m-chip" onclick="quickAddMarket('🐾 Храна кучета', 'Super Zoo 180 Kč', 180)">🐾 За кучетата</button>
-        <button type="button" class="m-chip" onclick="quickAddMarket('☕ Кафе', 'Lidl 120 Kč', 120)">☕ Кафе</button>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <input type="text" id="marketNewItemInput" data-t-ph="addItemPh" placeholder="Продукт (напр. Мляко, Хляб, Кафе)..." style="flex:1;min-width:170px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addMarketItem();}" />
-        <input type="text" id="marketStoreInput" placeholder="Магазин / Цена (напр. Kaufland 45 Kč)" style="width:190px;" />
-        <button type="button" class="btn-primary" onclick="addMarketItem()" data-t="addItemBtn">+ Добави</button>
-      </div>
-      <div id="marketItemsList"></div>
-      <div id="dinnerAiResult" class="kv-box" style="display:none;margin-top:10px;border-left:4px solid var(--green);"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">🤝 <span data-t="familySplit">Семеен Split (Venko &amp; Emilia)</span></h3><span class="badge badge-blue" id="splitStatus">50% / 50%</span></div>
-      <div class="grid-2" id="splitSummary"></div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card"><div class="card-header"><h3 class="card-title">📊 <span data-t="expenseChart">Разходи по категории</span></h3></div><div class="chart-wrap"><canvas id="donutChart"></canvas></div></div>
-      <div class="card"><div class="card-header"><h3 class="card-title">🕒 <span data-t="recentMoves">Последни движения</span></h3><button class="btn-sm" onclick="switchTab('transactions')" data-t="seeAll">Всички →</button></div><div id="recentTxList"></div></div>
-    </div>
-  </section>
-
-  <!-- 2. TRANSACTIONS -->
-  <section id="tab-transactions" class="tab-pane">
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">➕ <span data-t="addTx">Добави приход или разход</span></h3></div>
-      <form id="txForm" onsubmit="addTransaction(event)">
-        <div class="form-grid">
-          <div class="field"><label data-t="type">Тип</label><select id="txType"><option value="expense">Разход (-)</option><option value="income">Приход (+)</option></select></div>
-          <div class="field"><label data-t="amount">Сума</label><input type="number" step="0.01" id="txAmount" required placeholder="0.00" /></div>
-          <div class="field"><label data-t="currency">Валута</label><select id="txCurrency"><option value="CZK">CZK (Kč)</option><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option></select></div>
-          <div class="field"><label data-t="category">Категория</label><select id="txCategory"><option value="Храна и пазар">🛒 Храна и пазар</option><option value="Наем и сметки">🏠 Наем и сметки</option><option value="Кола и гориво">🚗 Кола и гориво</option><option value="Заплата и бонуси">💼 Заплата и бонуси</option><option value="Спестявания">🏦 Спестявания</option><option value="Други">📦 Други</option></select></div>
-          <div class="field"><label data-t="who">Кой плаща / получава</label><select id="txMember"><option value="Venko">Venko</option><option value="Emilia">Emilia</option><option value="Общо">Общо</option></select></div>
-          <div class="field"><label data-t="date">Дата</label><input type="date" id="txDate" required /></div>
-          <div class="field full"><label data-t="description">Описание</label><input type="text" id="txDesc" required placeholder="Напр. Kaufland, Заплата Plakor, Наем..." /></div>
-          <div class="full"><button type="submit" class="btn-primary">💾 <span data-t="save">Запази движението</span></button></div>
-        </div>
-      </form>
-    </div>
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">📋 <span data-t="history">История на движенията</span></h3></div>
-      <div id="allTxList"></div>
-    </div>
-  </section>
-
-  <!-- 3. SALARY & WORK HOURS -->
-  <section id="tab-salary" class="tab-pane">
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">⏱️ <span data-t="workHoursTitle">Работни часове и смяна (Plakor / Автомобилно производство)</span></h3></div>
-      <form onsubmit="addWorkShift(event)">
-        <div class="form-grid">
-          <div class="field"><label data-t="date">Дата</label><input type="date" id="shiftDate" required /></div>
-          <div class="field"><label data-t="who">Служител</label><select id="shiftMember"><option value="Venko">Venko</option><option value="Emilia">Emilia</option></select></div>
-          <div class="field"><label>Часове</label><input type="number" step="0.5" id="shiftHours" value="8" required /></div>
-          <div class="field"><label>Смяна / Надбавка</label><select id="shiftType"><option value="1">1-ва Сутрешна (1.0x)</option><option value="1.1">2-ра Следобедна (+10%)</option><option value="1.2">3-та Нощна (+20%)</option><option value="1.5">Извънреден / Уикенд (+50%)</option></select></div>
-          <div class="full"><button type="submit" class="btn-green">➕ Добави смяна</button></div>
-        </div>
-      </form>
-      <div id="shiftSummaryBox" class="kv-box" style="margin-top:10px;"></div>
-      <div id="shiftList" style="margin-top:8px;"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">💼 <span data-t="salaryCalc">Калкулатор заплата (Чехия Hrubá → Čistá mzda)</span></h3><button class="btn-sm" onclick="addSalaryToTx()">➕ <span data-t="bookSalary">Осчетоводи</span></button></div>
-      <div class="form-grid">
-        <div class="field"><label data-t="grossSalary">Брутна заплата (Kč)</label><input type="number" id="salGross" value="36000" oninput="calcSalary()" /></div>
-        <div class="field"><label data-t="bonus">Бонуси / Нощни / Извънредни (Kč)</label><input type="number" id="salBonus" value="4500" oninput="calcSalary()" /></div>
-        <div class="field"><label data-t="mealVoucher">Ваучери / Stravenkový paušál (Kč)</label><input type="number" id="salMeal" value="2200" oninput="calcSalary()" /></div>
-        <div class="field"><label data-t="taxRelief">Данъчно облекчение Poplatník (Kč)</label><input type="number" id="salRelief" value="2570" oninput="calcSalary()" /></div>
-      </div>
-      <div class="kpi-grid" style="margin-top:12px;margin-bottom:0;">
-        <div class="kpi"><div class="kpi-label" data-t="totalGross">Общо Бруто</div><div class="kpi-val" id="resGross">0 Kč</div></div>
-        <div class="kpi"><div class="kpi-label" data-t="socialHealth">Соц. + Здравни (11.6%)</div><div class="kpi-val c-red" id="resIns">0 Kč</div></div>
-        <div class="kpi"><div class="kpi-label" data-t="incomeTax">Данък 15% след отстъпка</div><div class="kpi-val c-red" id="resTax">0 Kč</div></div>
-        <div class="kpi"><div class="kpi-label" data-t="netSalary">Чиста Заплата (Нето)</div><div class="kpi-val c-green" id="resNet">0 Kč</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. GOALS & 2050 -->
-  <section id="tab-goals" class="tab-pane">
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">🎯 <span data-t="savingsGoals">Цели за спестяване</span></h3></div>
-      <form onsubmit="addGoal(event)" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <input type="text" id="goalTitle" required placeholder="Цел (напр. Семеен SUV, Къща, Резерв)" style="flex:1;min-width:170px;" />
-        <input type="number" id="goalTarget" required placeholder="Целева сума (Kč)" style="width:140px;" />
-        <input type="number" id="goalSaved" required placeholder="Събрани (Kč)" style="width:130px;" />
-        <button type="submit" class="btn-primary">+ Добави цел</button>
-      </form>
-      <div id="goalsList"></div>
-    </div>
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">🚀 <span data-t="proj2050">Прогноза до 2050 г. (Сложна лихва)</span></h3></div>
-      <div class="form-grid">
-        <div class="field"><label data-t="startCap">Начален капитал (Kč)</label><input type="number" id="pStart" value="50000" oninput="calc2050()" /></div>
-        <div class="field"><label data-t="monthlySave">Месечно спестяване (Kč)</label><input type="number" id="pMonthly" value="12000" oninput="calc2050()" /></div>
-        <div class="field"><label data-t="annualReturn">Годишна доходност (%)</label><input type="number" step="0.5" id="pRate" value="7" oninput="calc2050()" /></div>
-        <div class="field"><label data-t="targetYear">Крайна година</label><input type="number" id="pEndYear" value="2050" min="2027" max="2070" oninput="calc2050()" /></div>
-      </div>
-      <div class="kpi-grid" style="margin-top:12px;">
-        <div class="kpi"><div class="kpi-label" data-t="totalInvested">Общо Внесени</div><div class="kpi-val" id="pInvested">0 Kč</div></div>
-        <div class="kpi"><div class="kpi-label" data-t="compoundGain">Доходност от лихва</div><div class="kpi-val c-green" id="pGain">0 Kč</div></div>
-        <div class="kpi" style="grid-column:span 2;"><div class="kpi-label" data-t="futureWealth">Прогнозен Капитал в 2050 г.</div><div class="kpi-val c-blue" id="pTotal">0 Kč</div></div>
-      </div>
-      <div class="chart-wrap"><canvas id="growthChart"></canvas></div>
-    </div>
-  </section>
-
-  <!-- 5. KOMBAJN / FAMILY HUB -->
-  <section id="tab-kombajn" class="tab-pane">
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">🏠 <span data-t="navKombajn">Семеен Комбайн — Проекти и Задачи</span></h3></div>
-      <form onsubmit="addTaskItem(event)" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <input type="text" id="taskInput" required placeholder="Нова задача или проект (напр. Ремонт, Документи Чехия, Кола)..." style="flex:1;min-width:200px;" />
-        <select id="taskAssignee"><option value="Venko">Venko</option><option value="Emilia">Emilia</option><option value="Общо">Общо</option></select>
-        <button type="submit" class="btn-primary">+ Добави</button>
-      </form>
-      <div id="tasksList"></div>
-    </div>
-  </section>
-
-  <!-- 6. PLANS & CHECKOUT -->
-  <section id="tab-plans" class="tab-pane">
-    <div class="card" style="border-left:4px solid #f59e0b;">
-      <div class="card-header" style="margin-bottom:6px;">
-        <h3 class="card-title" data-t="plansTitle">💎 Планове и цени • Revolut Pay / Карта • Заявка за лиценз</h3>
-        <span class="badge badge-green" id="activeLicenseBadge">FREE / STARTER</span>
-      </div>
-      <p class="hint" style="margin:0;" data-t="plansDesc">Избери план на достъпна цена, сканирай QR кода или плати през Revolut / карта и изпрати заявка за лиценз.</p>
-    </div>
-
-    <div class="grid-3" style="margin-bottom:12px;">
-      <div class="plan-card">
-        <div>
-          <span class="badge badge-blue" data-t="plansStarterTitle">STARTER</span>
-          <div class="plan-price">0.00 €</div>
-          <ul class="plan-list">
-            <li data-t="plansStarterDesc1">✓ Табло, движения, заплати и работни часове</li>
-            <li data-t="plansStarterDesc2">✓ Семеен пазар, хладилник AI и 13 езика</li>
-            <li data-t="plansStarterDesc3">✓ Локално криптиране AES-256-GCM</li>
-          </ul>
-        </div>
-        <button type="button" class="btn-sm" onclick="selectPlanForCheckout('STARTER', 0)"><span data-t="plansStarterBtn">Избери Starter</span></button>
-      </div>
-
-      <div class="plan-card featured">
-        <div>
-          <span class="badge badge-green" data-t="plansMonthTitle">PRO MONTHLY</span>
-          <div class="plan-price" id="priceProMonthly">3.99 € <small style="font-size:12px;color:var(--muted);" data-t="perMonth">/ месец</small></div>
-          <ul class="plan-list">
-            <li data-t="plansMonthDesc1">✓ Достъпна месечна цена за домакинството</li>
-            <li data-t="plansMonthDesc2">✓ Семеен пазар, хладилник AI и идеи за вечеря</li>
-            <li data-t="plansMonthDesc3">✓ Облачна синхронизация + прогнози до 2050 г.</li>
-          </ul>
-        </div>
-        <button type="button" class="btn-primary" onclick="selectPlanForCheckout('PRO-MONTHLY', 3.99)"><span data-t="plansMonthBtn">Избери PRO Monthly (3.99 €)</span></button>
-      </div>
-
-      <div class="plan-card">
-        <div>
-          <span class="badge badge-amber" data-t="plansLifeTitle">PRO LIFETIME</span>
-          <div class="plan-price" id="priceProLifetime">19.90 € <small style="font-size:12px;color:var(--muted);" data-t="oneTime">/ еднократно</small></div>
-          <ul class="plan-list">
-            <li data-t="plansLifeDesc1">✓ Еднократна сносна цена без месечни такси</li>
-            <li data-t="plansLifeDesc2">✓ Пълна поддръжка за двама потребители</li>
-            <li data-t="plansLifeDesc3">✓ JSON/CSV архивиране и приоритетен ключ</li>
-          </ul>
-        </div>
-        <button type="button" class="btn-amber" onclick="selectPlanForCheckout('PRO-LIFETIME', 19.90)"><span data-t="plansLifeBtn">Избери PRO Lifetime (19.90 €)</span></button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title" data-t="checkoutTitle">📲 Бързо плащане — Revolut, Карта &amp; Wallet</h3>
-          <span class="badge badge-blue" id="checkoutPlanBadge">PRO-LIFETIME • 19.90 EUR</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;">
-          <div class="qr-box">
-            <canvas id="revolutQrCanvas" width="160" height="160"></canvas>
-            <span style="font-size:10px;font-weight:800;">REVOLUT.ME QR</span>
-          </div>
-          <div style="flex:1;min-width:210px;">
-            <div class="kv-box">
-              <div><strong data-t="revTagLabel">Revolut таг:</strong> <span class="mono">@venelin4dm</span></div>
-              <div><strong data-t="revLinkLabel">Директен линк:</strong> <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" style="color:#7dd3fc;">revolut.me/venelin4dm</a></div>
-              <div><strong data-t="revPrivacyLabel">Поверителност:</strong> <span data-t="revPrivacyVal">Без публичен IBAN, BIC или домашни данни</span></div>
-              <div><strong data-t="revRefLabel">Референция за бележка:</strong> <span class="mono" id="paymentRefDisplay">SP-LIC-2026-1990</span></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-bold tracking-tight text-white truncate" data-i18n="appTitle">ShiftPay Pro</h1>
+              <span id="cloudBadge" onclick="syncNow('manual')" class="cursor-pointer text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">☁️ Облак</span>
             </div>
-            <div style="display:grid;gap:8px;margin-top:10px;">
-              <a href="https://revolut.me/venelin4dm" target="_blank" rel="noopener" class="btn-primary" style="justify-content:center;"><span data-t="revPayBtn">⚡ Плати с Revolut или Карта (@venelin4dm)</span></a>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" class="btn-sm" onclick="showToast('Stripe — скоро')"><span data-t="stripeSoon">💳 Stripe (Скоро)</span></button>
-                <button type="button" class="btn-sm" onclick="showToast('PayPal — скоро')"><span data-t="paypalSoon">🅿️ PayPal (Скоро)</span></button>
+            <p class="text-xs text-slate-400 truncate" data-i18n="appSubtitle">Работни часове, заплати и прогнози • 13 езика</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="voiceToggleBtn" onclick="toggleVoiceAssistant()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-400/40 text-indigo-200 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95" title="Гласов AI асистент">
+            <span id="voiceIcon">🎙️</span>
+            <span data-i18n="voiceBtn">AI Глас</span>
+          </button>
+          <button id="openAiBtn" onclick="openAiAssistant()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 flex items-center gap-1.5 transition active:scale-95">
+            <span>✨ AI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Bar: Language + Currency -->
+      <div class="max-w-3xl mx-auto mt-3 flex flex-wrap items-center justify-between gap-2">
+        <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-slate-900/90 border border-slate-700/80 text-slate-100 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-400">
+          <option value="bg">🇧🇬 BG — Български</option>
+          <option value="cs">🇨🇿 CS — Čeština</option>
+          <option value="en">🇬🇧 EN — English</option>
+          <option value="de">🇩🇪 DE — Deutsch</option>
+          <option value="pl">🇵🇱 PL — Polski</option>
+          <option value="sk">🇸🇰 SK — Slovenčina</option>
+          <option value="uk">🇺🇦 UK — Українська</option>
+          <option value="ro">🇷🇴 RO — Română</option>
+          <option value="es">🇪🇸 ES — Español</option>
+          <option value="fr">🇫🇷 FR — Français</option>
+          <option value="it">🇮🇹 IT — Italiano</option>
+          <option value="tr">🇹🇷 TR — Türkçe</option>
+          <option value="el">🇬🇷 EL — Ελληνικά</option>
+        </select>
+
+        <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700/80">
+          <button data-curr="CZK" onclick="setCurrency('CZK')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">CZK Kč</button>
+          <button data-curr="EUR" onclick="setCurrency('EUR')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">EUR €</button>
+          <button data-curr="USD" onclick="setCurrency('USD')" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold transition">USD $</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Voice / AI Status Banner -->
+    <div id="aiLiveBar" class="hidden max-w-3xl w-full mx-auto px-4 pt-3">
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-950/90 to-slate-900/90 border border-indigo-500/40 p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="relative flex h-3 w-3 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-400"></span>
+          </span>
+          <div class="min-w-0">
+            <p id="aiLiveStatus" class="text-xs font-semibold text-indigo-200 truncate">AI асистентът е активен и говори...</p>
+            <p id="aiLiveTranscript" class="text-[11px] text-slate-400 truncate">Кажете команда или задайте въпрос за смени, заплати или прогнози.</p>
+          </div>
+        </div>
+        <button onclick="stopVoiceAndBanner()" class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0">Затвори</button>
+      </div>
+    </div>
+
+    <!-- Main Content Views -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 space-y-4">
+
+      <!-- TAB 1: SHIFTS / TABLO -->
+      <section id="view-shifts" class="tab-view space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="shiftsCardTitle">Работни часове и смени</h2>
+              <p class="text-xs text-slate-400" data-i18n="shiftsCardSub">Бързо въвеждане на смени, надбавки и изравнени часове</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-medium" id="shiftCountBadge">0 смени</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelDate">Дата</label>
+              <input id="shiftDate" type="date" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelPerson">Профил / Служител</label>
+              <input id="shiftPerson" type="text" value="Venko" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelHours">Часове</label>
+              <input id="shiftHours" type="number" step="0.5" min="0" max="24" value="8" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1" data-i18n="labelShiftType">Смяна / Надбавка</label>
+              <select id="shiftType" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                <option value="1.0|1-ва Сутрешна (1.0x)">1-ва Сутрешна (1.0x)</option>
+                <option value="1.15|2-ра Следобедна (1.15x)">2-ра Следобедна (1.15x)</option>
+                <option value="1.25|3-та Нощна (1.25x)">3-та Нощна (1.25x)</option>
+                <option value="1.5|Извънреден / Уикенд (1.5x)">Извънреден / Уикенд (1.5x)</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="addShiftEntry()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-[0.99]">
+            + <span data-i18n="btnAddShift">Добави смяна</span>
+          </button>
+
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-300" id="shiftSummaryText">Общо отработени часове: 0 ч. • Приравнени с надбавки: 0.0 ч.</span>
+            <span class="font-bold text-emerald-400" id="shiftEstimatedPay">Прогноза: 0 Kč</span>
+          </div>
+        </div>
+
+        <!-- Shift History List -->
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white" data-i18n="recentShiftsTitle">Записани смени</h3>
+            <button onclick="clearAllShifts()" class="text-xs text-rose-400 hover:text-rose-300" data-i18n="btnClear">Изчисти</button>
+          </div>
+          <div id="shiftsList" class="space-y-2 text-xs text-slate-400">
+            Няма добавени смени все още.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MOVEMENTS / SHOPPING CART -->
+      <section id="view-movements" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="cartTitle">Движения и Количка за пазаруване</h2>
+              <p class="text-xs text-slate-400" data-i18n="cartSub">Разходи, приходи и списък с покупки в количката</p>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-semibold" id="cartTotalBadge">Количка: 0 Kč</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="itemName" type="text" placeholder="Артикул / Описание..." class="sm:col-span-2 bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+            <input id="itemAmount" type="number" step="0.01" placeholder="Сума" class="bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+
+          <div class="flex gap-2">
+            <select id="itemType" class="bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+              <option value="cart">🛒 В количката (Разход)</option>
+              <option value="income">💵 Приход</option>
+              <option value="expense">💸 Друг разход</option>
+            </select>
+            <button onclick="addMovementItem()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
+              + <span data-i18n="btnAddCart">Добави в списъка</span>
+            </button>
+          </div>
+
+          <div id="movementsList" class="space-y-2 text-xs text-slate-400">
+            Няма записани артикули или движения.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SALARY & FORECASTS -->
+      <section id="view-salary" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-white" data-i18n="salaryTitle">Калкулатор заплата и прогнози</h2>
+            <p class="text-xs text-slate-400" data-i18n="salarySub">Изчисление на брутна/нетна заплата и месечна прогноза</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="hourlyRateLabel">Почасова ставка (базова)</label>
+              <input id="hourlyRate" type="number" value="165" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="bonusLabel">Бонуси / Надбавки</label>
+              <input id="bonusAmount" type="number" value="2500" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="targetHoursLabel">Целеви часове за месеца</label>
+              <input id="targetHours" type="number" value="168" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1" data-i18n="taxRateLabel">Осигуровки и данъци (%)</label>
+              <input id="taxPercent" type="number" value="22" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+              <p class="text-[11px] text-slate-400" data-i18n="grossLabel">Прогнозно бруто</p>
+              <p id="resGross" class="text-lg font-extrabold text-white mt-0.5">0 Kč</p>
+            </div>
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+              <p class="text-[11px] text-slate-400" data-i18n="netLabel">Прогнозно нето</p>
+              <p id="resNet" class="text-lg font-extrabold text-emerald-400 mt-0.5">0 Kč</p>
+            </div>
+            <div class="rounded-xl bg-slate-900 border border-slate-800 p-3.5">
+              <p class="text-[11px] text-slate-400" data-i18n="forecastDiffLabel">Натрупано до момента</p>
+              <p id="resEarnedNow" class="text-lg font-extrabold text-cyan-400 mt-0.5">0 Kč</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BUILT-IN CALCULATOR -->
+      <section id="view-calc" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="calcTitle">Вграден калкулатор</h2>
+              <p class="text-xs text-slate-400" data-i18n="calcSub">Бързи сметки за часове, надбавки, валути и разходи</p>
+            </div>
+            <button onclick="speakCalcResult()" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+              🔊 Прочети
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 text-right">
+            <div id="calcExpr" class="text-xs text-slate-400 min-h-[18px] break-all"></div>
+            <div id="calcDisplay" class="text-3xl font-extrabold text-white mt-1 truncate">0</div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2.5">
+            <button onclick="calcClear()" class="calc-btn bg-rose-500/20 text-rose-300 border-rose-500/30">C</button>
+            <button onclick="calcBackspace()" class="calc-btn bg-slate-800 text-slate-200 border-slate-700">⌫</button>
+            <button onclick="calcPercent()" class="calc-btn bg-slate-800 text-emerald-300 border-slate-700">%</button>
+            <button onclick="calcOp('/')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">÷</button>
+
+            <button onclick="calcDigit('7')" class="calc-btn bg-slate-900 text-white border-slate-800">7</button>
+            <button onclick="calcDigit('8')" class="calc-btn bg-slate-900 text-white border-slate-800">8</button>
+            <button onclick="calcDigit('9')" class="calc-btn bg-slate-900 text-white border-slate-800">9</button>
+            <button onclick="calcOp('*')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">×</button>
+
+            <button onclick="calcDigit('4')" class="calc-btn bg-slate-900 text-white border-slate-800">4</button>
+            <button onclick="calcDigit('5')" class="calc-btn bg-slate-900 text-white border-slate-800">5</button>
+            <button onclick="calcDigit('6')" class="calc-btn bg-slate-900 text-white border-slate-800">6</button>
+            <button onclick="calcOp('-')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">−</button>
+
+            <button onclick="calcDigit('1')" class="calc-btn bg-slate-900 text-white border-slate-800">1</button>
+            <button onclick="calcDigit('2')" class="calc-btn bg-slate-900 text-white border-slate-800">2</button>
+            <button onclick="calcDigit('3')" class="calc-btn bg-slate-900 text-white border-slate-800">3</button>
+            <button onclick="calcOp('+')" class="calc-btn bg-indigo-600/30 text-indigo-200 border-indigo-500/40">+</button>
+
+            <button onclick="calcToggleSign()" class="calc-btn bg-slate-900 text-slate-300 border-slate-800">±</button>
+            <button onclick="calcDigit('0')" class="calc-btn bg-slate-900 text-white border-slate-800">0</button>
+            <button onclick="calcDigit('.')" class="calc-btn bg-slate-900 text-white border-slate-800">.</button>
+            <button onclick="calcEquals()" class="calc-btn bg-emerald-500 text-slate-950 font-extrabold border-emerald-400">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: GOALS / FORECAST HORIZON -->
+      <section id="view-goals" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <h2 class="text-base font-bold text-white" data-i18n="goalsTitle">Дългосрочни цели и прогнози</h2>
+          <p class="text-xs text-slate-400" data-i18n="goalsSub">Следете напредъка си спрямо месечни и годишни цели</p>
+
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-300 font-semibold">Месечна цел за нетен доход</span>
+              <span id="goalProgressText" class="text-emerald-400 font-bold">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+              <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <input id="monthlyGoalInput" type="number" value="35000" oninput="recalcSalaryForecast()" class="mt-2 w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" placeholder="Целева сума (CZK)" />
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: AI ASSISTANT HUB -->
+      <section id="view-ai" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-white" data-i18n="aiHubTitle">AI Асистент с глас и съвети</h2>
+              <p class="text-xs text-slate-400" data-i18n="aiHubSub">Говори, изчислява смени, заплати и отговаря на въпроси</p>
+            </div>
+            <button onclick="toggleVoiceAssistant()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5">
+              <span>🎙️</span>
+              <span>Слушай / Говори</span>
+            </button>
+          </div>
+
+          <div id="aiChatLog" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-xs">
+            <div class="rounded-xl bg-indigo-950/50 border border-indigo-500/30 p-3 text-indigo-100">
+              Здравей! Аз съм твоят AI асистент в ShiftPay Pro. Мога да ти прочета прогнозата за заплатата, да добавя смяна чрез глас или текст и да сметна разходи. Как да помогна?
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="aiPromptInput" type="text" onkeydown="if(event.key==='Enter') sendAiPrompt()" placeholder="Напиши въпрос или команда (напр. 'прогноза за заплата' или 'добави 8 часа')..." class="flex-1 bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-400" />
+            <button onclick="sendAiPrompt()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+              Изпрати
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SETTINGS & CLOUD SYNC (FIREBASE + GITHUB) -->
+      <section id="view-settings" class="tab-view hidden space-y-4">
+        <div class="rounded-2xl bg-[#111827] border border-slate-800/90 p-4 space-y-4">
+          <h2 class="text-base font-bold text-white" data-i18n="settingsTitle">Настройки</h2>
+          <p class="text-xs text-slate-400" data-i18n="settingsSub">Гласов синтез, курсове на валутите и облачна синхронизация</p>
+
+          <label class="flex items-center justify-between rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 cursor-pointer">
+            <div>
+              <p class="text-xs font-semibold text-white">Автоматично гласово произнасяне на AI отговори</p>
+              <p class="text-[11px] text-slate-400">Асистентът произнася отговорите си на глас</p>
+            </div>
+            <input id="autoSpeakCheckbox" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Курс 1 EUR в CZK</label>
+              <input id="rateEurCzk" type="number" step="0.01" value="25.25" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Курс 1 USD в CZK</label>
+              <input id="rateUsdCzk" type="number" step="0.01" value="23.40" oninput="recalcSalaryForecast()" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+
+          <!-- Cloud Sync Configuration Card -->
+          <div class="rounded-2xl bg-slate-900/95 border border-cyan-500/30 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-cyan-300">☁️ Облачна синхронизация (Firebase / GitHub)</h3>
+                <p id="syncStatusText" class="text-[11px] text-slate-400">Статус: Локален режим (готово за Firebase Realtime Database)</p>
+              </div>
+              <button onclick="syncNow('manual')" class="px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold">
+                Синхронизирай
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Firebase Realtime Database URL (или път / ключ)</label>
+              <input id="firebaseDbUrl" type="text" placeholder="https://shiftpay-pro-vk-default-rtdb.europe-west1.firebasedatabase.app" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Семеен / Потребителски ключ (Room ID)</label>
+                <input id="syncRoomKey" type="text" value="venko-emilia-2026" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">GitHub Repo / Pages източник</label>
+                <input id="githubRepoInfo" type="text" value="venkopromo.github.io" oninput="saveCloudConfig()" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white" />
               </div>
             </div>
-          </div>
-        </div>
-        <div class="field">
-          <label data-t="eurAmtLabel">Сума за плащане в EUR (€)</label>
-          <input type="number" step="0.01" id="revolutEurAmount" value="19.90" oninput="refreshRevolutQr()" />
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title" data-t="licFormTitle">📝 Форма за заявка за лиценз</h3>
-          <span class="badge badge-amber">venelinkolev7@gmail.com</span>
-        </div>
-        <form id="licenseRequestForm" onsubmit="submitLicenseRequest(event)">
-          <div class="form-grid">
-            <div class="field"><label data-t="licNameLabel">Име и фамилия *</label><input type="text" id="licName" required data-t-ph="licNamePh" placeholder="Име и фамилия" /></div>
-            <div class="field"><label data-t="licEmailLabel">Имейл за лиценз *</label><input type="email" id="licEmail" required placeholder="client@example.com" /></div>
-            <div class="field"><label data-t="licPlanLabel">Избран план</label><select id="licPlan" onchange="onLicensePlanChange()"><option value="PRO-MONTHLY|3.99">PRO Monthly (3.99 €)</option><option value="PRO-LIFETIME|19.90" selected>PRO Lifetime (19.90 €)</option><option value="STARTER|0.00">Starter (0.00 €)</option></select></div>
-            <div class="field"><label data-t="licRefLabel">Референция / Транзакция</label><input type="text" id="licRef" readonly value="SP-LIC-2026-1990" /></div>
-            <div class="field full"><label data-t="licNoteLabel">Бележка към плащането (по избор)</label><input type="text" id="licNote" data-t-ph="licNotePh" placeholder="Платено през Revolut (@venelin4dm) / Карта..." /></div>
-            <div class="full" style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="submit" class="btn-green"><span data-t="licSendBtn">✉️ Изпрати заявка за лиценз</span></button>
-              <button type="button" class="btn-sm" onclick="copyLicenseRequestSummary()"><span data-t="licCopyBtn">📋 Копирай заявката</span></button>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="pullFromFirebase()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
+                ⬇️ Изтегли от облака
+              </button>
+              <button onclick="exportJsonBackup()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold">
+                📦 Експорт JSON
+              </button>
+              <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold cursor-pointer">
+                📂 Импорт JSON
+                <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
+              </label>
             </div>
           </div>
-        </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Larger icons & labels, NO names under tabs) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0b1120]/95 backdrop-blur-lg border-t border-slate-800/90 px-2 py-2">
+      <div class="max-w-3xl mx-auto grid grid-cols-7 gap-1">
+        <button data-tab="shifts" onclick="switchTab('shifts')" class="nav-tab-btn active flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">📊</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navTablo">Табло</span>
+        </button>
+
+        <button data-tab="movements" onclick="switchTab('movements')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🛒</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navCart">Количка</span>
+        </button>
+
+        <button data-tab="salary" onclick="switchTab('salary')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">💼</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navSalary">Заплата</span>
+        </button>
+
+        <button data-tab="calc" onclick="switchTab('calc')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🧮</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navCalc">Калкулатор</span>
+        </button>
+
+        <button data-tab="goals" onclick="switchTab('goals')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🎯</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navGoals">Прогнози</span>
+        </button>
+
+        <button data-tab="ai" onclick="switchTab('ai')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">🤖</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navAi">AI Глас</span>
+        </button>
+
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl transition">
+          <span class="text-xl leading-none">⚙️</span>
+          <span class="text-[11px] font-semibold mt-1 truncate max-w-full" data-i18n="navSettings">Настройки</span>
+        </button>
       </div>
-    </div>
-  </section>
-
-  <!-- 7. SETTINGS -->
-  <section id="tab-settings" class="tab-pane">
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">💱 <span data-t="fxRates">Валутни курсове и Декларация</span></h3></div>
-      <div class="form-grid">
-        <div class="field"><label>1 EUR = ? CZK</label><input type="number" step="0.01" id="rateEurCzk" value="25.20" onchange="saveRates()" /></div>
-        <div class="field"><label>1 USD = ? CZK</label><input type="number" step="0.01" id="rateUsdCzk" value="23.40" onchange="saveRates()" /></div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-        <button class="btn-sm" onclick="exportJSON()">📤 Експорт JSON</button>
-        <button class="btn-sm" onclick="openCloudModal()">☁️ Firebase Синхронизация</button>
-        <button class="btn-sm" onclick="openSecurityModal()">🛡️ Парола и криптиране</button>
-        <a class="btn-sm" href="./pricing.html">🏷️ Отвори Pricing страница</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="nav-icon">📊</span><span data-t="navDash">Табло</span></button>
-  <button class="nav-btn" data-tab="transactions" onclick="switchTab('transactions')"><span class="nav-icon">💸</span><span data-t="navTx">Движения</span></button>
-  <button class="nav-btn" data-tab="salary" onclick="switchTab('salary')"><span class="nav-icon">💼</span><span data-t="navSal">Заплата</span></button>
-  <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')"><span class="nav-icon">🎯</span><span data-t="navGoals">До 2050</span></button>
-  <button class="nav-btn" data-tab="kombajn" onclick="switchTab('kombajn')"><span class="nav-icon">🏠</span><span data-t="navKombajn">Комбайн</span></button>
-  <button class="nav-btn" data-tab="plans" onclick="switchTab('plans')"><span class="nav-icon">💎</span><span data-t="navPlans">Планове</span></button>
-  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="nav-icon">⚙️</span><span data-t="navSet">Настройки</span></button>
-</nav>
-
-<!-- AI MODAL -->
-<div class="modal-backdrop" id="aiModal">
-  <div class="modal-box">
-    <div class="card-header">
-      <h3 class="card-title">✨ ShiftPay Pro AI Асистент</h3>
-      <button class="btn-sm" onclick="closeModal('aiModal')">✕</button>
-    </div>
-    <p class="hint">Напиши или продиктувай на български, чешки или английски (разходи, покупки за пазар, отработени часове или задачи):</p>
-    <textarea id="modalAiInput" rows="3" style="width:100%;margin-bottom:8px;" placeholder="Напр.: Днес похарчих 850 крони в Lidl, добави яйца и масло в списъка, запиши 8 часа нощна смяна..."></textarea>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="btn-primary" onclick="runSmartAi('modalAiInput','modalAiReply')">⚡ Разпредели автоматично</button>
-      <button type="button" class="btn-sm" onclick="suggestDinnerFromFridge();closeModal('aiModal');">💡 Идея за вечеря</button>
-    </div>
-    <div id="modalAiReply" class="kv-box" style="display:none;margin-top:10px;border-left:4px solid var(--green);"></div>
+    </nav>
   </div>
-</div>
 
-<!-- CLOUD MODAL -->
-<div class="modal-backdrop" id="cloudModal">
-  <div class="modal-box">
-    <div class="card-header"><h3 class="card-title">☁️ Облачна синхронизация (Venko &amp; Emilia)</h3><button class="btn-sm" onclick="closeModal('cloudModal')">✕</button></div>
-    <div class="form-grid">
-      <div class="field full"><label>Firebase Realtime Database URL</label><input type="url" id="fbUrl" placeholder="https://your-project-default-rtdb.europe-west1.firebasedatabase.app" /></div>
-      <div class="field full"><label>Семеен код (Family ID)</label><input type="text" id="fbRoom" value="venko-emilia-2026" /></div>
-      <div class="full" style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-primary" onclick="saveCloudConfig()">💾 Запази</button>
-        <button class="btn-green" onclick="syncPush()">⬆️ Качи</button>
-        <button class="btn-sm" onclick="syncPull()">⬇️ Изтегли</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- INFO MODAL -->
-<div class="modal-backdrop" id="infoModal">
-  <div class="modal-box">
-    <div class="card-header"><h3 class="card-title">ℹ️ За ShiftPay Pro &amp; Защита</h3><button class="btn-sm" onclick="closeModal('infoModal')">✕</button></div>
-    <div class="kv-box">
-      <p style="margin-top:0;"><strong>ShiftPay Pro</strong> обединява личните финанси, сменната работа и заплатите в Чехия, семейния пазар и хладилник AI, както и прогнозите до 2050 г.</p>
-      <p style="margin-bottom:0;">Данните се пазят локално в устройството ти и по избор криптирани в твоя Firebase облак.</p>
-    </div>
-  </div>
-</div>
-
-<!-- SECURITY MODAL (NON-BLOCKING) -->
-<div class="modal-backdrop" id="securityModal">
-  <div class="modal-box">
-    <div class="card-header"><h3 class="card-title">🛡️ Сигурност и достъп</h3><button class="btn-sm" onclick="closeModal('securityModal')">← Назад</button></div>
-    <p class="hint">Приложението стартира свободно без да те блокира. По желание можеш да зададеш парола за архивиране.</p>
-    <div class="field"><label>Парола за архив (по избор)</label><input type="password" id="secPassInput" placeholder="Остави празно за свободен достъп" /></div>
-    <div style="display:flex;gap:8px;margin-top:10px;">
-      <button class="btn-primary" onclick="localStorage.setItem('sp_vault_hint', document.getElementById('secPassInput').value);closeModal('securityModal');showToast('🛡️ Запазено');">Запази</button>
-      <button class="btn-sm" onclick="closeModal('securityModal')">Продължи без парола</button>
-    </div>
-  </div>
-</div>
-
-<!-- TEMPLATE MODAL -->
-<div class="modal-backdrop" id="templateModal">
-  <div class="modal-box">
-    <div class="card-header"><h3 class="card-title">⚡ Нов бърз шаблон</h3><button class="btn-sm" onclick="closeModal('templateModal')">✕</button></div>
-    <form onsubmit="addTemplate(event)" class="form-grid">
-      <div class="field"><label>Име</label><input type="text" id="tplName" required placeholder="Напр. Kaufland" /></div>
-      <div class="field"><label>Сума</label><input type="number" step="0.01" id="tplAmount" required value="500" /></div>
-      <div class="field"><label>Валута</label><select id="tplCur"><option value="CZK">CZK</option><option value="EUR">EUR</option></select></div>
-      <div class="field"><label>Кой</label><select id="tplMember"><option value="Venko">Venko</option><option value="Emilia">Emilia</option></select></div>
-      <div class="full"><button type="submit" class="btn-primary">Запази шаблон</button></div>
-    </form>
-  </div>
-</div>
-
-<script>
-const STORAGE_KEY = 'finansov_kompas_pro_v4';
-const I18N = {
-  BG: {
-    cloud:'Облак', totalIncome:'Общо Приходи', totalExpense:'Общо Разходи', netBalance:'Чист Баланс', safeDaily:'Дневен Лимит',
-    aiBarTitle:'Бърз AI Асистент (разходи, пазар, смени, задачи)', openAiBtn:'Отвори AI', aiRunBtn:'Изпълни',
-    aiPlaceholder:'Напр.: Днес 1200 крони в Кауфланд, купи мляко и хляб, пиши 8 часа 1-ва смяна...',
-    quickTemplates:'Бързи шаблони (1 клик)', newTemplate:'Нов шаблон',
-    marketTitle:'🛒 Семеен пазар & Хладилник AI', marketSub:'Умен списък за пазар, наличности вкъщи и идеи за вечеря (без гъби, дробчета и патладжан).',
-    addItemPh:'Продукт (напр. Мляко, Хляб, Кафе)...', addItemBtn:'+ Добави', dinnerIdeaBtn:'💡 AI Идея за вечеря', restockBtn:'Зареди свършилите',
-    familySplit:'Семеен Split (Venko & Emilia)', expenseChart:'Разходи по категории', recentMoves:'Последни движения', seeAll:'Всички →',
-    addTx:'Добави приход или разход', type:'Тип', amount:'Сума', currency:'Валута', category:'Категория', who:'Кой плаща / получава', date:'Дата', description:'Описание', save:'Запази движението', history:'История на движенията',
-    workHoursTitle:'Работни часове и смяна (Plakor / Автомобилно производство)', salaryCalc:'Калкулатор заплата (Чехия Hrubá → Čistá mzda)', bookSalary:'Осчетоводи',
-    grossSalary:'Брутна заплата (Kč)', bonus:'Бонуси / Нощни / Извънредни (Kč)', mealVoucher:'Ваучери / Stravenkový paušál (Kč)', taxRelief:'Данъчно облекчение Poplatník (Kč)',
-    totalGross:'Общо Бруто', socialHealth:'Соц. + Здравни (11.6%)', incomeTax:'Данък 15% след отстъпка', netSalary:'Чиста Заплата (Нето)',
-    savingsGoals:'Цели за спестяване', proj2050:'Прогноза до 2050 г. (Сложна лихва)', startCap:'Начален капитал (Kč)', monthlySave:'Месечно спестяване (Kč)', annualReturn:'Годишна доходност (%)', targetYear:'Крайна година', totalInvested:'Общо Внесени', compoundGain:'Доходност от лихва', futureWealth:'Прогнозен Капитал в 2050 г.',
-    plansTitle:'💎 Планове и цени • Revolut Pay / Карта • Заявка за лиценз', plansDesc:'Избери план на достъпна цена, сканирай QR кода или плати през Revolut / карта и изпрати заявка за лиценз.',
-    plansStarterTitle:'STARTER', plansStarterDesc1:'✓ Табло, движения, заплати и работни часове', plansStarterDesc2:'✓ Семеен пазар, хладилник AI и 13 езика', plansStarterDesc3:'✓ Локално криптиране AES-256-GCM', plansStarterBtn:'Избери Starter',
-    plansMonthTitle:'PRO MONTHLY', perMonth:'/ месец', plansMonthDesc1:'✓ Достъпна месечна цена за домакинството', plansMonthDesc2:'✓ Семеен пазар, хладилник AI и идеи за вечеря', plansMonthDesc3:'✓ Облачна синхронизация + прогнози до 2050 г.', plansMonthBtn:'Избери PRO Monthly (3.99 €)',
-    plansLifeTitle:'PRO LIFETIME', oneTime:'/ еднократно', plansLifeDesc1:'✓ Еднократна сносна цена без месечни такси', plansLifeDesc2:'✓ Пълна поддръжка за двама потребители', plansLifeDesc3:'✓ JSON/CSV архивиране и приоритетен ключ', plansLifeBtn:'Избери PRO Lifetime (19.90 €)',
-    checkoutTitle:'📲 Бързо плащане — Revolut, Карта & Wallet', revTagLabel:'Revolut таг:', revLinkLabel:'Директен линк:', revPrivacyLabel:'Поверителност:', revPrivacyVal:'Без публичен IBAN, BIC или домашни данни', revRefLabel:'Референция за бележка:', revPayBtn:'⚡ Плати с Revolut или Карта (@venelin4dm)', stripeSoon:'💳 Stripe (Скоро)', paypalSoon:'🅿️ PayPal (Скоро)', eurAmtLabel:'Сума за плащане в EUR (€)',
-    licFormTitle:'📝 Форма за заявка за лиценз', licNameLabel:'Име и фамилия *', licNamePh:'Име и фамилия', licEmailLabel:'Имейл за лиценз *', licPlanLabel:'Избран план', licRefLabel:'Референция / Транзакция', licNoteLabel:'Бележка към плащането (по избор)', licNotePh:'Платено през Revolut (@venelin4dm) / Карта...', licSendBtn:'✉️ Изпрати заявка за лиценз', licCopyBtn:'📋 Копирай заявката',
-    fxRates:'Валутни курсове и Декларация', navDash:'Табло', navTx:'Движения', navSal:'Заплата', navGoals:'До 2050', navKombajn:'Комбайн', navPlans:'Планове', navSet:'Настройки'
-  },
-  CZ: {
-    cloud:'Cloud', totalIncome:'Celkové Příjmy', totalExpense:'Celkové Výdaje', netBalance:'Čistý Zůstatek', safeDaily:'Denní Limit',
-    aiBarTitle:'Rychlý AI Asistent (výdaje, nákup, směny, úkoly)', openAiBtn:'Otevřít AI', aiRunBtn:'Provést',
-    aiPlaceholder:'Např.: Dnes 1200 Kč v Kauflandu, kup mléko a chléb, zapiš 8 hodin ranní směny...',
-    quickTemplates:'Rychlé šablony (1 klik)', newTemplate:'Nová šablona',
-    marketTitle:'🛒 Rodinný nákup & Lednice AI', marketSub:'Chytrý nákupní seznam, zásoby doma a nápady na večeři (bez hub, jater a lilku).',
-    addItemPh:'Položka (např. Mléko, Chléb, Káva)...', addItemBtn:'+ Přidat', dinnerIdeaBtn:'💡 AI Tip na večeři', restockBtn:'Doplnit chybějící',
-    familySplit:'Rodinný Split (Venko & Emilia)', expenseChart:'Výdaje podle kategorií', recentMoves:'Poslední pohyby', seeAll:'Vše →',
-    addTx:'Přidat příjem nebo výdaj', type:'Typ', amount:'Částka', currency:'Měna', category:'Kategorie', who:'Kdo platí / přijímá', date:'Datum', description:'Popis', save:'Uložit pohyb', history:'Historie pohybů',
-    workHoursTitle:'Pracovní hodiny a směny (Plakor)', salaryCalc:'Kalkulačka mzdy (ČR Hrubá → Čistá mzda)', bookSalary:'Zaúčtovat',
-    grossSalary:'Hrubá mzda (Kč)', bonus:'Bonusy / Noční / Přesčasy (Kč)', mealVoucher:'Stravenkový paušál (Kč)', taxRelief:'Sleva na poplatníka (Kč)',
-    totalGross:'Celkem Hrubá', socialHealth:'Soc. + Zdrav. (11.6%)', incomeTax:'Daň 15% po slevě', netSalary:'Čistá Mzda',
-    savingsGoals:'Cíle spoření', proj2050:'Prognóza do roku 2050', startCap:'Počáteční kapitál (Kč)', monthlySave:'Měsíční spoření (Kč)', annualReturn:'Roční výnos (%)', targetYear:'Cílový rok', totalInvested:'Celkem Vloženo', compoundGain:'Výnos z úroků', futureWealth:'Odhadovaný Kapitál v r. 2050',
-    plansTitle:'💎 Plány a ceny • Revolut Pay / Karta • Žádost o licenci', plansDesc:'Vyberte plán za dostupnou cenu, naskenujte QR kód nebo zaplaťte přes Revolut / kartu a odešlete žádost o licenci.',
-    plansStarterTitle:'STARTER', plansStarterDesc1:'✓ Přehled, pohyby, mzdy a pracovní hodiny', plansStarterDesc2:'✓ Rodinný nákup, lednice AI a 13 jazyků', plansStarterDesc3:'✓ Lokální šifrování AES-256-GCM', plansStarterBtn:'Vybrat Starter',
-    plansMonthTitle:'PRO MONTHLY', perMonth:'/ měsíc', plansMonthDesc1:'✓ Příznivá měsíční cena pro celou domácnost', plansMonthDesc2:'✓ Rodinný nákup, lednice AI a tipy na večeři', plansMonthDesc3:'✓ Cloudová synchronizace + prognózy do r. 2050', plansMonthBtn:'Vybrat PRO Monthly (3.99 €)',
-    plansLifeTitle:'PRO LIFETIME', oneTime:'/ jednorázově', plansLifeDesc1:'✓ Jednorázová výhodná cena bez měsíčních poplatků', plansLifeDesc2:'✓ Plná podpora pro dva uživatele', plansLifeDesc3:'✓ Záloha JSON/CSV a prioritní klíč', plansLifeBtn:'Vybrat PRO Lifetime (19.90 €)',
-    checkoutTitle:'📲 Rychlá platba — Revolut, Karta & Wallet', revTagLabel:'Revolut tag:', revLinkLabel:'Přímý odkaz:', revPrivacyLabel:'Soukromí:', revPrivacyVal:'Bez zveřejnění IBAN, BIC nebo domácích údajů', revRefLabel:'Reference pro poznámku:', revPayBtn:'⚡ Zaplatit přes Revolut nebo Kartu (@venelin4dm)', stripeSoon:'💳 Stripe (Brzy)', paypalSoon:'🅿️ PayPal (Brzy)', eurAmtLabel:'Částka k úhradě v EUR (€)',
-    licFormTitle:'📝 Žádost o licenci', licNameLabel:'Jméno a příjmení *', licNamePh:'Jméno a příjmení', licEmailLabel:'E-mail pro licenci *', licPlanLabel:'Vybraný plán', licRefLabel:'Reference / Transakce', licNoteLabel:'Poznámka k platbě (nepovinné)', licNotePh:'Zaplaceno přes Revolut (@venelin4dm) / Kartu...', licSendBtn:'✉️ Odeslat žádost o licenci', licCopyBtn:'📋 Kopírovat žádost',
-    fxRates:'Měnové kurzy', navDash:'Přehled', navTx:'Pohyby', navSal:'Mzda', navGoals:'Do 2050', navKombajn:'Kombajn', navPlans:'Plány', navSet:'Nastavení'
-  },
-  EN: {
-    cloud:'Cloud', totalIncome:'Total Income', totalExpense:'Total Expenses', netBalance:'Net Balance', safeDaily:'Daily Limit',
-    aiBarTitle:'Quick AI Assistant (expenses, shopping, shifts, tasks)', openAiBtn:'Open AI', aiRunBtn:'Run',
-    aiPlaceholder:'E.g.: Spent 1200 CZK at Kaufland, buy milk and bread, log 8h morning shift...',
-    quickTemplates:'Quick Templates (1 click)', newTemplate:'New template',
-    marketTitle:'🛒 Family Market & Fridge AI', marketSub:'Smart shopping list, home stock, and dinner ideas (no mushrooms, liver, or eggplant).',
-    addItemPh:'Item (e.g. Milk, Bread, Coffee)...', addItemBtn:'+ Add', dinnerIdeaBtn:'💡 AI Dinner Idea', restockBtn:'Restock empty',
-    familySplit:'Family Split (Venko & Emilia)', expenseChart:'Expenses by Category', recentMoves:'Recent Movements', seeAll:'See all →',
-    addTx:'Add Income or Expense', type:'Type', amount:'Amount', currency:'Currency', category:'Category', who:'Member', date:'Date', description:'Description', save:'Save Movement', history:'Transaction History',
-    workHoursTitle:'Work Hours & Shifts (Plakor)', salaryCalc:'Salary Calculator (CZ Gross → Net)', bookSalary:'Book Salary',
-    grossSalary:'Gross Salary (Kč)', bonus:'Bonuses / Night / Overtime (Kč)', mealVoucher:'Meal Voucher (Kč)', taxRelief:'Tax Relief (Kč)',
-    totalGross:'Total Gross', socialHealth:'Social + Health (11.6%)', incomeTax:'Tax 15% after relief', netSalary:'Net Salary',
-    savingsGoals:'Savings Goals', proj2050:'Projection to 2050 (Compound Interest)', startCap:'Starting Capital (Kč)', monthlySave:'Monthly Savings (Kč)', annualReturn:'Annual Return (%)', targetYear:'Target Year', totalInvested:'Total Invested', compoundGain:'Compound Gain', futureWealth:'Projected Capital in 2050',
-    plansTitle:'💎 Plans & Pricing • Revolut Pay / Card • License Request', plansDesc:'Pick an affordable plan, scan the QR code or pay via Revolut / card, and submit your license request.',
-    plansStarterTitle:'STARTER', plansStarterDesc1:'✓ Dashboard, movements, salaries & work hours', plansStarterDesc2:'✓ Family market, fridge AI & 13 languages', plansStarterDesc3:'✓ Local AES-256-GCM encryption', plansStarterBtn:'Choose Starter',
-    plansMonthTitle:'PRO MONTHLY', perMonth:'/ month', plansMonthDesc1:'✓ Affordable monthly price for the household', plansMonthDesc2:'✓ Family market, fridge AI & dinner ideas', plansMonthDesc3:'✓ Cloud sync + projections to 2050', plansMonthBtn:'Choose PRO Monthly (3.99 €)',
-    plansLifeTitle:'PRO LIFETIME', oneTime:'/ one-time', plansLifeDesc1:'✓ Fair one-time price with no recurring fees', plansLifeDesc2:'✓ Full support for two users', plansLifeDesc3:'✓ JSON/CSV backup & priority license key', plansLifeBtn:'Choose PRO Lifetime (19.90 €)',
-    checkoutTitle:'📲 Quick Payment — Revolut, Card & Wallet', revTagLabel:'Revolut tag:', revLinkLabel:'Direct link:', revPrivacyLabel:'Privacy:', revPrivacyVal:'No public IBAN, BIC, or home details', revRefLabel:'Payment reference:', revPayBtn:'⚡ Pay with Revolut or Card (@venelin4dm)', stripeSoon:'💳 Stripe (Soon)', paypalSoon:'🅿️ PayPal (Soon)', eurAmtLabel:'Amount in EUR (€)',
-    licFormTitle:'📝 License Request Form', licNameLabel:'Full name *', licNamePh:'Full name', licEmailLabel:'License email *', licPlanLabel:'Selected plan', licRefLabel:'Reference / Transaction', licNoteLabel:'Payment note (optional)', licNotePh:'Paid via Revolut (@venelin4dm) / Card...', licSendBtn:'✉️ Send license request', licCopyBtn:'📋 Copy request',
-    fxRates:'Exchange Rates', navDash:'Dashboard', navTx:'Movements', navSal:'Salary', navGoals:'To 2050', navKombajn:'Hub', navPlans:'Plans', navSet:'Settings'
-  }
-};
-const ALL_LANGS = { ...I18N };
-['EN-US','PL','DE','FR','ES','HU','NL-BE','EL','RO','IT'].forEach(c => { ALL_LANGS[c] = I18N.EN; });
-
-let state = {
-  lang: 'BG', currency: 'CZK', rates: { CZK: 1, EUR: 25.20, USD: 23.40 },
-  transactions: [
-    { id: 't1', type: 'income', amount: 34500, currency: 'CZK', category: 'Заплата и бонуси', member: 'Venko', date: new Date().toISOString().slice(0,10), desc: 'Заплата Plakor Mošnov' },
-    { id: 't2', type: 'expense', amount: 12500, currency: 'CZK', category: 'Наем и сметки', member: 'Общо', date: new Date().toISOString().slice(0,10), desc: 'Наем Bílovec' },
-    { id: 't3', type: 'expense', amount: 2450, currency: 'CZK', category: 'Храна и пазар', member: 'Emilia', date: new Date().toISOString().slice(0,10), desc: 'Kaufland Ostrava' }
-  ],
-  templates: [
-    { id: 'tpl1', name: 'Kaufland Пазар', amount: 1200, currency: 'CZK', category: 'Храна и пазар', member: 'Общо' },
-    { id: 'tpl2', name: 'Гориво / Дизел', amount: 1000, currency: 'CZK', category: 'Кола и гориво', member: 'Venko' },
-    { id: 'tpl3', name: 'Кафе & Закуска', amount: 150, currency: 'CZK', category: 'Храна и пазар', member: 'Emilia' }
-  ],
-  marketItems: [
-    { id: 'm1', name: 'Мляко / Mléko', store: 'Kaufland 24 Kč', priceCzk: 24, stock: 'Свърши', bought: false },
-    { id: 'm2', name: 'Хляб / Chléb', store: 'Lidl 35 Kč', priceCzk: 35, stock: 'На привършване', bought: false },
-    { id: 'm3', name: 'Кафе / Káva', store: 'Biedronka 120 Kč', priceCzk: 120, stock: 'Има', bought: false }
-  ],
-  shifts: [
-    { id: 's1', date: new Date().toISOString().slice(0,10), member: 'Venko', hours: 8, mult: 1 }
-  ],
-  goals: [
-    { id: 'g1', title: 'Семеен SUV (7 места)', target: 250000, saved: 65000 },
-    { id: 'g2', title: 'Авариен фонд Чехия', target: 120000, saved: 48000 }
-  ],
-  tasks: [
-    { id: 'k1', text: 'Проверка на масло и чистачки на Citroën C3', assignee: 'Venko', done: false },
-    { id: 'k2', text: 'Седмично пазаруване и меню', assignee: 'Emilia', done: false }
-  ],
-  cloud: { url: '', room: 'venko-emilia-2026' }
-};
-
-let donutChart = null, growthChart = null;
-function t(k) { const d = ALL_LANGS[state.lang] || ALL_LANGS.BG; return d[k] || I18N.EN[k] || k; }
-function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => el.style.display = 'none', 2500); }
-function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-function toCZK(amt, cur) { return cur === 'EUR' ? amt * state.rates.EUR : (cur === 'USD' ? amt * state.rates.USD : amt); }
-function fromCZK(czk) { return state.currency === 'EUR' ? czk / state.rates.EUR : (state.currency === 'USD' ? czk / state.rates.USD : czk); }
-function fmt(czk) {
-  const v = fromCZK(czk);
-  if (state.currency === 'EUR') return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-  if (state.currency === 'USD') return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return Math.round(v).toLocaleString('cs-CZ') + ' Kč';
-}
-
-function setLang(l) { state.lang = l; saveState(); applyTranslations(); renderAll(); }
-function setCurrency(c) { state.currency = c; ['curCZK','curEUR','curUSD'].forEach(id => document.getElementById(id)?.classList.toggle('active', id === 'cur' + c)); saveState(); renderAll(); }
-function switchTab(id) {
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
-  if (id === 'plans') refreshRevolutQr();
-  if (id === 'goals') calc2050();
-}
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function openAiModal() { openModal('aiModal'); }
-function openCloudModal() { document.getElementById('fbUrl').value = state.cloud.url || ''; document.getElementById('fbRoom').value = state.cloud.room || 'venko-emilia-2026'; openModal('cloudModal'); }
-function openInfoModal() { openModal('infoModal'); }
-function openSecurityModal() { openModal('securityModal'); }
-function openTemplateModal() { openModal('templateModal'); }
-
-function applyTranslations() {
-  document.querySelectorAll('[data-t]').forEach(el => { const k = el.getAttribute('data-t'); if (k) el.textContent = t(k); });
-  document.querySelectorAll('[data-t-ph]').forEach(el => { const k = el.getAttribute('data-t-ph'); if (k) el.setAttribute('placeholder', t(k)); });
-}
-
-// --- SMART AI PARSER ---
-function runSmartAi(inputId, replyId) {
-  const inp = document.getElementById(inputId);
-  const out = document.getElementById(replyId);
-  const text = (inp?.value || '').trim();
-  if (!text) return;
-  const actions = [];
-
-  const mAmt = text.match(/(\d+(?:[.,]\d+)?)\s*(kč|крони|czk|eur|€|евро|usd|\$)/i);
-  if (mAmt) {
-    const val = parseFloat(mAmt[1].replace(',', '.'));
-    const rawCur = mAmt[2].toLowerCase();
-    const cur = (rawCur.includes('eur') || rawCur.includes('€') || rawCur.includes('евро')) ? 'EUR' : ((rawCur.includes('usd') || rawCur.includes('$')) ? 'USD' : 'CZK');
-    const isInc = /заплата|приход|výplata|mzda|salary|income/i.test(text);
-    state.transactions.unshift({ id: 't_' + Date.now(), type: isInc ? 'income' : 'expense', amount: val, currency: cur, category: isInc ? 'Заплата и бонуси' : 'Храна и пазар', member: 'Venko', date: new Date().toISOString().slice(0,10), desc: text.slice(0, 42) });
-    actions.push(`💸 Записан ${isInc ? 'приход' : 'разход'}: ${val} ${cur}`);
-  }
-
-  const mBuy = text.match(/(?:купи|добави|kup|buy)\s+([^,.!?]+)/i);
-  if (mBuy) {
-    const items = mBuy[1].replace(/в списъка|do seznamu|to list/gi, '').split(/\s+и\s+|\s+a\s+|,/i).map(s => s.trim()).filter(Boolean);
-    items.forEach((it, idx) => {
-      state.marketItems.unshift({ id: 'm_' + Date.now() + '_' + idx, name: it, store: '', priceCzk: 0, stock: 'Свърши', bought: false });
-    });
-    if (items.length) actions.push(`🛒 Добавено в пазар/хладилник: ${items.join(', ')}`);
-  }
-
-  const mHrs = text.match(/(\d+(?:[.,]\d+)?)\s*(?:часа|часове|hodin|h |hours)/i);
-  if (mHrs) {
-    const h = parseFloat(mHrs[1].replace(',', '.'));
-    const mult = /нощ|noční|night/i.test(text) ? 1.2 : (/следоб|odpoled|afternoon/i.test(text) ? 1.1 : (/уикенд|извънред|víkend|overtime/i.test(text) ? 1.5 : 1));
-    state.shifts.unshift({ id: 's_' + Date.now(), date: new Date().toISOString().slice(0,10), member: 'Venko', hours: h, mult });
-    actions.push(`⏱️ Записана смяна: ${h} ч. (${mult}x)`);
-  }
-
-  if (!actions.length) {
-    state.tasks.unshift({ id: 'k_' + Date.now(), text, assignee: 'Общо', done: false });
-    actions.push(`📌 Добавено в Семеен Комбайн: "${text}"`);
-  }
-
-  inp.value = '';
-  saveState();
-  renderAll();
-  if (out) { out.style.display = 'block'; out.innerHTML = '<strong>🤖 AI Готово:</strong><br>' + actions.join('<br>'); }
-}
-
-// --- FAMILY MARKET & FRIDGE AI ---
-function extractPriceCzkFromStoreText(str) {
-  if (!str) return 0;
-  const m = str.match(/(\d+(?:[.,]\d+)?)\s*(kč|крони|czk|eur|€)/i);
-  if (!m) return 0;
-  const val = parseFloat(m[1].replace(',', '.')) || 0;
-  const isEur = /eur|€/i.test(m[2]);
-  return isEur ? val * (state.rates?.EUR || 25.2) : val;
-}
-
-function quickAddMarket(name, store, priceCzk) {
-  state.marketItems.unshift({ id: 'm_' + Date.now(), name, store, priceCzk: priceCzk || 0, stock: 'Свърши', bought: false });
-  saveState();
-  renderMarketItems();
-  showToast('🛒 ' + name);
-}
-
-function bookBoughtMarketToTx() {
-  const bought = state.marketItems.filter(x => x.bought);
-  if (!bought.length) return showToast('Първо отметни купени продукти');
-  let sumCzk = 0;
-  bought.forEach(it => {
-    sumCzk += Number(it.priceCzk) || extractPriceCzkFromStoreText(it.store);
-  });
-  if (sumCzk <= 0) return showToast('Добави цена към продуктите (напр. 45 Kč)');
-  state.transactions.unshift({
-    id: 't_' + Date.now(),
-    type: 'expense',
-    amount: Math.round(sumCzk),
-    currency: 'CZK',
-    category: 'Храна и пазар',
-    member: 'Общо',
-    date: new Date().toISOString().slice(0,10),
-    desc: `Пазар (${bought.length} арт.)`
-  });
-  state.marketItems = state.marketItems.filter(x => !x.bought);
-  saveState();
-  renderAll();
-  showToast('💸 Осчетоводена покупка: ' + fmt(sumCzk));
-}
-
-function addMarketItem() {
-  const inp = document.getElementById('marketNewItemInput');
-  const stInp = document.getElementById('marketStoreInput');
-  const name = (inp?.value || '').trim();
-  if (!name) return;
-  const storeText = (stInp?.value || '').trim();
-  state.marketItems.unshift({ id: 'm_' + Date.now(), name, store: storeText, priceCzk: extractPriceCzkFromStoreText(storeText), stock: 'Свърши', bought: false });
-  inp.value = ''; if (stInp) stInp.value = '';
-  saveState(); renderMarketItems();
-}
-function toggleMarketBought(id) { const it = state.marketItems.find(x => x.id === id); if (it) { it.bought = !it.bought; saveState(); renderMarketItems(); } }
-function cycleMarketStock(id) { const ord = ['Свърши','На привършване','Има']; const it = state.marketItems.find(x => x.id === id); if (it) { it.stock = ord[(ord.indexOf(it.stock) + 1) % ord.length]; saveState(); renderMarketItems(); } }
-function deleteMarketItem(id) { state.marketItems = state.marketItems.filter(x => x.id !== id); saveState(); renderMarketItems(); }
-function moveFinishedToShopping() {
-  let c = 0;
-  state.marketItems.forEach(it => { if (it.stock !== 'Има' && it.bought) { it.bought = false; c++; } });
-  saveState(); renderMarketItems(); showToast(`🔄 Активирани ${c} продукта за пазар`);
-}
-function renderMarketItems() {
-  const box = document.getElementById('marketItemsList');
-  if (!box) return;
-  const total = state.marketItems.length;
-  const boughtCount = state.marketItems.filter(x => x.bought).length;
-  const pct = total > 0 ? Math.round((boughtCount / total) * 100) : 0;
-  const estCzk = state.marketItems.reduce((acc, it) => acc + (Number(it.priceCzk) || extractPriceCzkFromStoreText(it.store)), 0);
-  const sumEl = document.getElementById('marketCountSummary');
-  const estEl = document.getElementById('marketEstSummary');
-  const barEl = document.getElementById('marketProgressBar');
-  if (sumEl) sumEl.textContent = `${boughtCount} / ${total} купени`;
-  if (estEl) estEl.textContent = `Очаквана сума: ${fmt(estCzk)}`;
-  if (barEl) barEl.style.width = `${pct}%`;
-
-  box.innerHTML = state.marketItems.map(it => {
-    const cls = it.stock === 'Свърши' ? 'badge-red' : (it.stock === 'На привършване' ? 'badge-amber' : 'badge-green');
-    return `<div class="tx-item"><div class="tx-left"><input type="checkbox" ${it.bought ? 'checked' : ''} onchange="toggleMarketBought('${it.id}')" style="width:18px;height:18px;cursor:pointer;" /><div><div class="tx-name" style="${it.bought ? 'text-decoration:line-through;opacity:0.6;' : ''}">${it.name}</div><div class="tx-meta"><button type="button" class="badge ${cls}" style="border:0;cursor:pointer;" onclick="cycleMarketStock('${it.id}')">${it.stock}</button> ${it.store ? '• ' + it.store : ''}</div></div></div><button type="button" class="btn-red" onclick="deleteMarketItem('${it.id}')">🗑️</button></div>`;
-  }).join('');
-}
-function suggestDinnerFromFridge() {
-  const ideas = [
-    '🍗 Пилешки гърди с картофено пюре и шопска салата (без гъби, дробчета и патладжан)',
-    '🍲 Домашно приготвена супа топчета с фиде и препечена пърленка (без гъби, дробчета и патладжан)',
-    '🥩 Татарско кюфте на скара с пържени картофи със сирене (без гъби, дробчета и патладжан)',
-    '🍝 Спагети Болонезе с доматен сос, кайма и кашкавал (без гъби, дробчета и патладжан)'
-  ];
-  const box = document.getElementById('dinnerAiResult');
-  box.style.display = 'block';
-  box.innerHTML = `<strong>🤖 AI Предложение за вечеря:</strong><div style="margin-top:4px;">${ideas[Math.floor(Math.random() * ideas.length)]}</div>`;
-}
-
-// --- TRANSACTIONS & TEMPLATES ---
-function addTransaction(e) {
-  e.preventDefault();
-  state.transactions.unshift({ id: 't_' + Date.now(), type: document.getElementById('txType').value, amount: parseFloat(document.getElementById('txAmount').value) || 0, currency: document.getElementById('txCurrency').value, category: document.getElementById('txCategory').value, member: document.getElementById('txMember').value, date: document.getElementById('txDate').value, desc: document.getElementById('txDesc').value });
-  document.getElementById('txAmount').value = ''; document.getElementById('txDesc').value = '';
-  saveState(); renderAll(); showToast('💾 Запазено');
-}
-function deleteTx(id) { state.transactions = state.transactions.filter(x => x.id !== id); saveState(); renderAll(); }
-function addTemplate(e) {
-  e.preventDefault();
-  state.templates.push({ id: 'tpl_' + Date.now(), name: document.getElementById('tplName').value, amount: parseFloat(document.getElementById('tplAmount').value) || 0, currency: document.getElementById('tplCur').value, category: 'Храна и пазар', member: document.getElementById('tplMember').value });
-  saveState(); closeModal('templateModal'); renderTemplates();
-}
-function useTemplate(id) {
-  const tp = state.templates.find(x => x.id === id); if (!tp) return;
-  state.transactions.unshift({ id: 't_' + Date.now(), type: 'expense', amount: tp.amount, currency: tp.currency, category: tp.category, member: tp.member, date: new Date().toISOString().slice(0,10), desc: tp.name });
-  saveState(); renderAll(); showToast('⚡ ' + tp.name);
-}
-function renderTemplates() {
-  document.getElementById('quickChips').innerHTML = state.templates.map(tp => `<button type="button" class="chip" onclick="useTemplate('${tp.id}')">⚡ ${tp.name} (${tp.amount} ${tp.currency})</button>`).join('');
-}
-
-// --- WORK SHIFTS & SALARY ---
-function addWorkShift(e) {
-  e.preventDefault();
-  state.shifts.unshift({ id: 's_' + Date.now(), date: document.getElementById('shiftDate').value, member: document.getElementById('shiftMember').value, hours: parseFloat(document.getElementById('shiftHours').value) || 8, mult: parseFloat(document.getElementById('shiftType').value) || 1 });
-  saveState(); renderShifts(); showToast('⏱️ Смяната е добавена');
-}
-function deleteShift(id) { state.shifts = state.shifts.filter(x => x.id !== id); saveState(); renderShifts(); }
-function renderShifts() {
-  const totalH = state.shifts.reduce((a, b) => a + b.hours, 0);
-  const effH = state.shifts.reduce((a, b) => a + b.hours * b.mult, 0);
-  document.getElementById('shiftSummaryBox').innerHTML = `<strong>Общо отработени часове:</strong> ${totalH} ч. • <strong>Приравнени с надбавки:</strong> ${effH.toFixed(1)} ч.`;
-  document.getElementById('shiftList').innerHTML = state.shifts.slice(0, 8).map(s => `<div class="tx-item"><div class="tx-left"><div><div class="tx-name">${s.member} — ${s.hours} ч. (${s.mult}x)</div><div class="tx-meta">${s.date}</div></div></div><button class="btn-red" onclick="deleteShift('${s.id}')">🗑️</button></div>`).join('');
-}
-function calcSalary() {
-  const gross = (parseFloat(document.getElementById('salGross').value) || 0) + (parseFloat(document.getElementById('salBonus').value) || 0);
-  const meal = parseFloat(document.getElementById('salMeal').value) || 0;
-  const relief = parseFloat(document.getElementById('salRelief').value) || 0;
-  const ins = Math.round(gross * 0.116);
-  const tax = Math.max(0, Math.round(gross * 0.15) - relief);
-  const net = gross - ins - tax + meal;
-  document.getElementById('resGross').textContent = fmt(gross);
-  document.getElementById('resIns').textContent = fmt(ins);
-  document.getElementById('resTax').textContent = fmt(tax);
-  document.getElementById('resNet').textContent = fmt(net);
-  window._lastNetCzk = net;
-}
-function addSalaryToTx() {
-  state.transactions.unshift({ id: 't_' + Date.now(), type: 'income', amount: window._lastNetCzk || 32000, currency: 'CZK', category: 'Заплата и бонуси', member: 'Venko', date: new Date().toISOString().slice(0,10), desc: 'Нетна заплата (Калкулатор)' });
-  saveState(); renderAll(); showToast('💼 Заплатата е осчетоводена');
-}
-
-// --- GOALS & 2050 ---
-function addGoal(e) {
-  e.preventDefault();
-  state.goals.push({ id: 'g_' + Date.now(), title: document.getElementById('goalTitle').value, target: parseFloat(document.getElementById('goalTarget').value) || 10000, saved: parseFloat(document.getElementById('goalSaved').value) || 0 });
-  document.getElementById('goalTitle').value = ''; saveState(); renderGoals();
-}
-function renderGoals() {
-  document.getElementById('goalsList').innerHTML = state.goals.map(g => {
-    const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
-    return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:13px;"><strong>${g.title}</strong><span>${fmt(g.saved)} / ${fmt(g.target)} (${pct}%)</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
-  }).join('');
-}
-function calc2050() {
-  const start = parseFloat(document.getElementById('pStart').value) || 0;
-  const monthly = parseFloat(document.getElementById('pMonthly').value) || 0;
-  const rate = (parseFloat(document.getElementById('pRate').value) || 0) / 100;
-  const endY = parseInt(document.getElementById('pEndYear').value) || 2050;
-  const years = Math.max(1, endY - 2026);
-  let bal = start, inv = start;
-  const labels = ['2026'], vals = [Math.round(fromCZK(bal))];
-  for (let y = 1; y <= years; y++) {
-    for (let m = 0; m < 12; m++) { bal = (bal + monthly) * (1 + rate / 12); inv += monthly; }
-    labels.push(String(2026 + y)); vals.push(Math.round(fromCZK(bal)));
-  }
-  document.getElementById('pInvested').textContent = fmt(inv);
-  document.getElementById('pGain').textContent = fmt(bal - inv);
-  document.getElementById('pTotal').textContent = fmt(bal);
-  const ctx = document.getElementById('growthChart');
-  if (ctx && window.Chart) {
-    if (growthChart) growthChart.destroy();
-    growthChart = new Chart(ctx, { type: 'line', data: { labels, datasets: [{ label: String(endY), data: vals, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.18)', fill: true, tension: 0.3 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
-  }
-}
-
-// --- KOMBAJN TASKS ---
-function addTaskItem(e) {
-  e.preventDefault();
-  state.tasks.unshift({ id: 'k_' + Date.now(), text: document.getElementById('taskInput').value, assignee: document.getElementById('taskAssignee').value, done: false });
-  document.getElementById('taskInput').value = ''; saveState(); renderTasks();
-}
-function toggleTask(id) { const it = state.tasks.find(x => x.id === id); if (it) { it.done = !it.done; saveState(); renderTasks(); } }
-function renderTasks() {
-  document.getElementById('tasksList').innerHTML = state.tasks.map(tk => `<div class="tx-item"><div class="tx-left"><input type="checkbox" ${tk.done ? 'checked' : ''} onchange="toggleTask('${tk.id}')" style="width:18px;height:18px;" /><div><div class="tx-name" style="${tk.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${tk.text}</div><div class="tx-meta">${tk.assignee}</div></div></div></div>`).join('');
-}
-
-// --- PLANS & REVOLUT QR ---
-function selectPlanForCheckout(code, eur) {
-  if (eur > 0) {
-    document.getElementById('revolutEurAmount').value = eur.toFixed(2);
-    const sel = document.getElementById('licPlan');
-    const opt = Array.from(sel.options).find(o => o.value.startsWith(code + '|'));
-    if (opt) sel.value = opt.value;
-  }
-  refreshRevolutQr(); showToast(code + ' • ' + eur.toFixed(2) + ' €');
-}
-function onLicensePlanChange() {
-  const p = parseFloat(document.getElementById('licPlan').value.split('|')[1]) || 0;
-  if (p > 0) document.getElementById('revolutEurAmount').value = p.toFixed(2);
-  refreshRevolutQr();
-}
-function refreshRevolutQr() {
-  const amt = Math.max(0.01, Number(document.getElementById('revolutEurAmount')?.value) || 19.90);
-  const plan = (document.getElementById('licPlan')?.value || 'PRO-LIFETIME|19.90').split('|')[0];
-  document.getElementById('checkoutPlanBadge').textContent = `${plan} • ${amt.toFixed(2)} EUR`;
-  const cv = document.getElementById('revolutQrCanvas');
-  if (!cv) return;
-  const ctx = cv.getContext('2d');
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
-  ctx.fillStyle = '#070d19'; ctx.font = 'bold 12px monospace';
-  ctx.fillText('revolut.me/', 28, 72); ctx.fillText('venelin4dm', 34, 92);
-  ctx.strokeStyle = '#070d19'; ctx.lineWidth = 4; ctx.strokeRect(12, 12, cv.width - 24, cv.height - 24);
-}
-function buildLicenseReq() {
-  return ['ShiftPay Pro License Request', 'Name: ' + document.getElementById('licName').value, 'Email: ' + document.getElementById('licEmail').value, 'Plan: ' + document.getElementById('licPlan').value, 'Ref: ' + document.getElementById('licRef').value, 'Note: ' + (document.getElementById('licNote').value || '-')].join('\n');
-}
-function submitLicenseRequest(e) {
-  e.preventDefault();
-  window.location.href = `mailto:venelinkolev7@gmail.com?subject=${encodeURIComponent('ShiftPay Pro License — ' + document.getElementById('licRef').value)}&body=${encodeURIComponent(buildLicenseReq())}`;
-}
-function copyLicenseRequestSummary() { navigator.clipboard?.writeText(buildLicenseReq()).catch(() => {}); showToast('📋 Копирано'); }
-
-// --- CLOUD & RATES ---
-function saveRates() { state.rates.EUR = parseFloat(document.getElementById('rateEurCzk').value) || 25.2; state.rates.USD = parseFloat(document.getElementById('rateUsdCzk').value) || 23.4; saveState(); renderAll(); }
-function saveCloudConfig() { state.cloud.url = document.getElementById('fbUrl').value.trim().replace(/\/$/, ''); state.cloud.room = document.getElementById('fbRoom').value.trim() || 'venko-emilia-2026'; saveState(); showToast('☁️ Запазено'); }
-async function syncPush() {
-  if (!state.cloud.url) return showToast('Въведи Firebase URL');
-  await fetch(`${state.cloud.url}/shiftpay/${encodeURIComponent(state.cloud.room)}.json`, { method: 'PUT', body: JSON.stringify(state) });
-  showToast('⬆️ Данните са качени');
-}
-async function syncPull() {
-  if (!state.cloud.url) return showToast('Въведи Firebase URL');
-  const r = await fetch(`${state.cloud.url}/shiftpay/${encodeURIComponent(state.cloud.room)}.json`);
-  const d = await r.json();
-  if (d) { state = { ...state, ...d }; saveState(); renderAll(); showToast('⬇️ Данните са изтеглени'); }
-}
-function exportJSON() {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-  a.download = 'shiftpay-pro-backup.json'; a.click();
-}
-
-// --- RENDER ALL ---
-function renderAll() {
-  let inc = 0, exp = 0, venkoExp = 0, emiliaExp = 0;
-  const catMap = {};
-  state.transactions.forEach(tx => {
-    const czk = toCZK(tx.amount, tx.currency);
-    if (tx.type === 'income') inc += czk;
-    else {
-      exp += czk;
-      catMap[tx.category] = (catMap[tx.category] || 0) + czk;
-      if (tx.member === 'Venko') venkoExp += czk;
-      if (tx.member === 'Emilia') emiliaExp += czk;
-    }
-  });
-  const bal = inc - exp;
-  document.getElementById('kpiIncome').textContent = fmt(inc);
-  document.getElementById('kpiExpense').textContent = fmt(exp);
-  document.getElementById('kpiBalance').textContent = fmt(bal);
-  document.getElementById('kpiSafeDaily').textContent = fmt(Math.max(0, bal / 25));
-
-  document.getElementById('splitSummary').innerHTML = `<div class="kv-box"><strong>Venko:</strong> ${fmt(venkoExp)}</div><div class="kv-box"><strong>Emilia:</strong> ${fmt(emiliaExp)}</div>`;
-
-  const renderTxRow = tx => `<div class="tx-item"><div class="tx-left"><div class="tx-icon" style="background:${tx.type==='income'?'var(--green-bg)':'var(--red-bg)'}">${tx.type==='income'?'💰':'🧾'}</div><div><div class="tx-name">${tx.desc}</div><div class="tx-meta">${tx.category} • ${tx.member} • ${tx.date}</div></div></div><div style="display:flex;align-items:center;gap:8px;"><strong class="${tx.type==='income'?'c-green':'c-red'}">${tx.type==='income'?'+':'-'}${fmt(toCZK(tx.amount, tx.currency))}</strong><button class="btn-red" onclick="deleteTx('${tx.id}')">✕</button></div></div>`;
-  document.getElementById('recentTxList').innerHTML = state.transactions.slice(0, 5).map(renderTxRow).join('');
-  document.getElementById('allTxList').innerHTML = state.transactions.map(renderTxRow).join('');
-
-  const ctx = document.getElementById('donutChart');
-  if (ctx && window.Chart) {
-    if (donutChart) donutChart.destroy();
-    donutChart = new Chart(ctx, { type: 'doughnut', data: { labels: Object.keys(catMap), datasets: [{ data: Object.values(catMap).map(v => Math.round(fromCZK(v))), backgroundColor: ['#38bdf8','#10b981','#f59e0b','#a855f7','#f43f5e','#64748b'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 11 } } } } } });
-  }
-
-  renderTemplates();
-  renderMarketItems();
-  renderShifts();
-  calcSalary();
-  renderGoals();
-  renderTasks();
-}
-
-(function init() {
-  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = { ...state, ...JSON.parse(raw) }; } catch (e) {}
-  document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
-  document.getElementById('shiftDate').value = new Date().toISOString().slice(0, 10);
-  document.getElementById('langSelect').value = state.lang || 'BG';
-  setCurrency(state.currency || 'CZK');
-  applyTranslations();
-  renderAll();
-  refreshRevolutQr();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-})();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>

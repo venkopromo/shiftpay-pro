@@ -1,23 +1,16 @@
 {
   "name": "ShiftPay Pro",
   "short_name": "ShiftPay Pro",
-  "description": "ShiftPay Pro — Personal finance, work hours, salaries, family market & fridge AI, and projections to 2050.",
+  "description": "Работни часове, заплати, прогнози, количка и вграден калкулатор с AI глас и облачна синхронизация",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#070d19",
+  "background_color": "#070b14",
   "theme_color": "#0b1120",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.svg",
-      "sizes": "512x512",
+      "src": "icon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }

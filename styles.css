@@ -1,0 +1,47 @@
+/* ShiftPay Pro Stylesheet */
+:root {
+  color-scheme: dark;
+}
+
+.nav-tab-btn {
+  color: #94a3b8;
+  border: 1px solid transparent;
+}
+
+.nav-tab-btn:hover {
+  color: #f8fafc;
+  background-color: rgba(30, 41, 59, 0.65);
+}
+
+.nav-tab-btn.active {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border-color: rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.16);
+}
+
+.curr-btn {
+  color: #94a3b8;
+}
+
+.curr-btn.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.calc-btn {
+  height: 52px;
+  border-radius: 14px;
+  border-width: 1px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.calc-btn:active {
+  transform: scale(0.96);
+  filter: brightness(1.15);
+}
